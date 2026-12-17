@@ -8,9 +8,9 @@
   <meta name="google-site-verification" content="AROBIseTJXtLDKQj2cz5VRAk7FczspbHhmzBw72xfSE" />
   <meta name="robots" content="index, follow">
   <title>LearningPath | Learn Coding the Easy Way</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <style>
     /* ===================================================
@@ -1238,14 +1238,14 @@
   <!-- Hamburger Sidebar Menu (Matching Screenshot: Home, Roadmap, Continue Learning, Quiz, Practice Coding, Projects, AI Tutor, Settings, Logout, Owner Access) -->
   <aside id="navDrawerMenu" class="nav-drawer-menu" role="menu">
     <div class="drawer-header">
-      <a href="/" class="drawer-brand">
+      <a href="index.html" class="drawer-brand">
         <span style="font-size: 20px;">🎓</span>
         <span>Learning<span style="color: #3b82f6;">Path</span></span>
       </a>
       <button type="button" id="drawerCloseBtn" class="drawer-close-btn" aria-label="Close menu">✕</button>
     </div>
     <div class="drawer-links-list">
-      <a href="/" class="drawer-link active" role="menuitem">
+      <a href="index.html" class="drawer-link active" role="menuitem">
         <span class="drawer-link-icon">🏠</span>
         <span>Home</span>
       </a>
@@ -1300,7 +1300,7 @@
           <span class="hamburger-bar"></span>
         </button>
 
-        <a href="/" class="brand-logo-left">
+        <a href="index.html" class="brand-logo-left">
           <div class="logo-cap-badge" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff">
               <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
@@ -1603,7 +1603,7 @@
   <footer class="site-footer">
     <div class="footer-inner-flex">
       <!-- Left: Logo -->
-      <a href="/" class="footer-brand">
+      <a href="index.html" class="footer-brand">
         <div class="logo-cap-badge" style="width: 28px; height: 28px;" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="#ffffff">
             <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
@@ -1614,7 +1614,7 @@
 
       <!-- Center: Nav links -->
       <div class="footer-nav-links">
-        <a href="/">Home</a>
+        <a href="index.html">Home</a>
         <a href="pages/learning/roadmap.html">Courses</a>
         <a href="pages/learning/roadmap.html">Roadmap</a>
         <a href="pages/projects/projects.html">Projects</a>
@@ -1856,7 +1856,7 @@
       navDrawerMenu.querySelectorAll('.drawer-link').forEach(link => {
         link.addEventListener('click', (e) => {
           const href = link.getAttribute('href') || '';
-          if (href === '/' || href.includes('login.html') || href.startsWith('javascript:')) {
+          if (href === '/' || href === 'index.html' || href.includes('login.html') || href.startsWith('javascript:')) {
             return;
           }
           if (!isUserAuthenticated()) {
