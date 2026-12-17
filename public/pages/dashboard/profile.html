@@ -15,7 +15,7 @@
   <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
   <link rel="apple-touch-icon" href="../../favicon.png">
 
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../../style.css">
 
     <style>
 
@@ -256,6 +256,73 @@
 
         }
 
+    
+        .emoji-picker-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .emoji-opt-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .emoji-opt-btn.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        .profile-editor-panel {
+            display: none;
+            margin-top: 24px;
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+        .editor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .editor-field label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+        .editor-field input, .editor-field select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .save-success-msg {
+            display: none;
+            margin-top: 16px;
+            padding: 13px 16px;
+            background: #ecfdf5;
+            border: 1.5px solid #10b981;
+            color: #065f46;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        @media (max-width: 700px) {
+            .editor-grid { grid-template-columns: 1fr; }
+        }
+
     </style>
 
 </head>
@@ -287,19 +354,19 @@
             >
 
                 <li>
-                    <a href="../index.html">
+                    <a href="../../index.html">
                         Home
                     </a>
                 </li>
 
                 <li>
-                    <a href="roadmap.html">
+                    <a href="../learning/roadmap.html">
                         Roadmap
                     </a>
                 </li>
 
                 <li>
-                    <a href="continue-learning.html">
+                    <a href="../learning/c.html">
                         Continue Learning
                     </a>
                 </li>
@@ -342,15 +409,11 @@
 
             <div class="profile-top">
 
-                <div class="profile-avatar">
-                    M
-                </div>
+                <div class="profile-avatar" id="profileEmojiAvatar">🧑‍💻</div>
 
                 <div class="profile-info">
 
-                    <h2 id="profileName">
-                        Mohan
-                    </h2>
+                    <h2 id="profileName">Mohan Babu</h2>
 
                     <p id="profileEmail">
                         user@example.com
@@ -380,9 +443,7 @@
                         Name
                     </label>
 
-                    <strong id="nameDetail">
-                        Mohan
-                    </strong>
+                    <strong id="nameDetail">Mohan Babu</strong>
 
                 </div>
 
@@ -393,11 +454,19 @@
                         Email
                     </label>
 
-                    <strong id="emailDetail">
-                        user@example.com
-                    </strong>
-
+                    <strong id="emailDetail">user@example.com</strong>
                 </div>
+
+                <div class="detail-box">
+                    <label>Age</label>
+                    <strong id="ageDetail">--</strong>
+                </div>
+
+                <div class="detail-box">
+                    <label>Gender</label>
+                    <strong id="genderDetail">--</strong>
+                </div>
+
 
 
                 <div class="detail-box">
@@ -431,10 +500,63 @@
 
             <button
                 class="edit-btn"
-                onclick="editProfile()"
-            >
+                onclick="toggleProfileEditor()">
                 ✏️ Edit Profile
             </button>
+
+            <div id="profileEditorPanel" class="profile-editor-panel">
+                <h3 style="margin-top: 0; color: #0f172a;">✏️ Edit Profile</h3>
+
+                <div style="margin-top: 10px;">
+                    <label style="font-weight: 600; font-size: 14px; color: #1e293b;">Choose Profile Emoji</label>
+                    <div class="emoji-picker-row" id="profileEmojiPicker">
+                        <button type="button" class="emoji-opt-btn selected" data-emoji="🧑‍💻" onclick="pickProfileEmoji(this)">🧑‍💻</button>
+                        <button type="button" class="emoji-opt-btn" data-emoji="👨‍💻" onclick="pickProfileEmoji(this)">👨‍💻</button>
+                        <button type="button" class="emoji-opt-btn" data-emoji="👩‍💻" onclick="pickProfileEmoji(this)">👩‍💻</button>
+                        <button type="button" class="emoji-opt-btn" data-emoji="🎓" onclick="pickProfileEmoji(this)">🎓</button>
+                        <button type="button" class="emoji-opt-btn" data-emoji="🚀" onclick="pickProfileEmoji(this)">🚀</button>
+                        <button type="button" class="emoji-opt-btn" data-emoji="😎" onclick="pickProfileEmoji(this)">😎</button>
+                        <button type="button" class="emoji-opt-btn" data-emoji="🤖" onclick="pickProfileEmoji(this)">🤖</button>
+                        <button type="button" class="emoji-opt-btn" data-emoji="🦊" onclick="pickProfileEmoji(this)">🦊</button>
+                        <button type="button" class="emoji-opt-btn" data-emoji="🦁" onclick="pickProfileEmoji(this)">🦁</button>
+                        <button type="button" class="emoji-opt-btn" data-emoji="🌟" onclick="pickProfileEmoji(this)">🌟</button>
+                    </div>
+                </div>
+
+                <div class="editor-grid">
+                    <div class="editor-field">
+                        <label for="editFullName">Full Name (Example: Mohan Babu)</label>
+                        <input type="text" id="editFullName" value="Mohan Babu" placeholder="Example: Mohan Babu">
+                    </div>
+                    <div class="editor-field">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" value="user@example.com" placeholder="Example: mohanbabu@example.com">
+                    </div>
+                    <div class="editor-field">
+                        <label for="editAge">Age</label>
+                        <input type="number" id="editAge" min="5" max="120" placeholder="Example: 21">
+                    </div>
+                    <div class="editor-field">
+                        <label for="editGender">Gender</label>
+                        <select id="editGender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button type="button" class="edit-btn" style="margin-top: 0;" onclick="saveProfileChanges()">💾 Save Profile</button>
+                    <button type="button" class="edit-btn" style="margin-top: 0; background: #64748b;" onclick="toggleProfileEditor(false)">Cancel</button>
+                </div>
+            </div>
+
+            <div id="profileSavedSuccessBanner" class="save-success-msg" role="status">
+                ✅ Your profile saved successful
+            </div>
+
 
 
         </section>
@@ -678,37 +800,96 @@
 
     <!-- JavaScript -->
 
-    <script src="../script.js"></script>
+    <script src="../../script.js"></script>
 
     <script>
 
-        function editProfile() {
+        
+        let currentEmojiAvatar = '🧑‍💻';
 
-            const currentName =
-                document.getElementById(
-                    "profileName"
-                ).textContent;
-
-            const newName =
-                prompt(
-                    "Enter your name:",
-                    currentName
-                );
-
-
-            if (
-                newName !== null
-                &&
-                newName.trim() !== ""
-            ) {
-
-                const name =
-                    newName.trim();
-
-                document.getElementById(
-                    "nameDetail"
-                ).textContent = name;
+        function toggleProfileEditor(forceState) {
+            const panel = document.getElementById('profileEditorPanel');
+            if (!panel) return;
+            const show = (typeof forceState === 'boolean') ? forceState : (panel.style.display !== 'block');
+            panel.style.display = show ? 'block' : 'none';
+            if (show) {
+                document.getElementById('editFullName').focus();
             }
+        }
+
+        function pickProfileEmoji(btn) {
+            currentEmojiAvatar = btn.getAttribute('data-emoji') || '🧑‍💻';
+            document.querySelectorAll('#profileEmojiPicker .emoji-opt-btn').forEach(b => {
+                b.classList.toggle('selected', b.getAttribute('data-emoji') === currentEmojiAvatar);
+            });
+            const av = document.getElementById('profileEmojiAvatar');
+            if (av) av.textContent = currentEmojiAvatar;
+        }
+
+        function saveProfileChanges() {
+            const name = document.getElementById('editFullName').value.trim() || 'Mohan Babu';
+            const email = document.getElementById('editEmail').value.trim() || 'user@example.com';
+            const age = document.getElementById('editAge').value.trim();
+            const gender = document.getElementById('editGender').value;
+
+            localStorage.setItem('learningEmoji', currentEmojiAvatar);
+            localStorage.setItem('learningName', name);
+            localStorage.setItem('learningEmail', email);
+            localStorage.setItem('learningAge', age);
+            localStorage.setItem('learningGender', gender);
+
+            try {
+                const existing = JSON.parse(localStorage.getItem('learningUser') || '{}');
+                localStorage.setItem('learningUser', JSON.stringify({
+                    ...existing, emoji: currentEmojiAvatar, name, email, age, gender
+                }));
+            } catch (e) {}
+
+            applySavedProfileToPage();
+            toggleProfileEditor(false);
+
+            const banner = document.getElementById('profileSavedSuccessBanner');
+            if (banner) {
+                banner.textContent = '✅ Your profile saved successful';
+                banner.style.display = 'block';
+            }
+        }
+
+        function applySavedProfileToPage() {
+            let userObj = {};
+            try {
+                userObj = JSON.parse(localStorage.getItem('learningUser') || localStorage.getItem('currentUser') || '{}') || {};
+            } catch (e) {}
+
+            const emoji = localStorage.getItem('learningEmoji') || userObj.emoji || '🧑‍💻';
+            const name = localStorage.getItem('learningName') || userObj.name || userObj.fullName || 'Mohan Babu';
+            const email = localStorage.getItem('learningEmail') || userObj.email || 'user@example.com';
+            const age = localStorage.getItem('learningAge') || userObj.age || '';
+            const gender = localStorage.getItem('learningGender') || userObj.gender || '';
+
+            currentEmojiAvatar = emoji;
+            const av = document.getElementById('profileEmojiAvatar');
+            if (av) av.textContent = emoji;
+
+            document.querySelectorAll('#profileEmojiPicker .emoji-opt-btn').forEach(b => {
+                b.classList.toggle('selected', b.getAttribute('data-emoji') === emoji);
+            });
+
+            document.getElementById('profileName').textContent = name;
+            document.getElementById('nameDetail').textContent = name;
+            document.getElementById('profileEmail').textContent = email;
+            document.getElementById('emailDetail').textContent = email;
+            document.getElementById('ageDetail').textContent = age || '--';
+            document.getElementById('genderDetail').textContent = gender || '--';
+
+            const nameInp = document.getElementById('editFullName');
+            const emailInp = document.getElementById('editEmail');
+            const ageInp = document.getElementById('editAge');
+            const genderSel = document.getElementById('editGender');
+            if (nameInp) nameInp.value = name;
+            if (emailInp) emailInp.value = email;
+            if (ageInp) ageInp.value = age;
+            if (genderSel) genderSel.value = gender;
         }
 
         function loadQuizProgress() {
@@ -746,7 +927,7 @@
             }
         }
 
-        document.addEventListener("DOMContentLoaded", loadQuizProgress);
+        document.addEventListener("DOMContentLoaded", () => { applySavedProfileToPage(); loadQuizProgress(); });
     </script>
 
 

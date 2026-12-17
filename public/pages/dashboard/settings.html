@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Settings - LearningPath</title>
-  <link rel="icon" type="image/png" href="../../favicon.png">
-  <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
-  <link rel="apple-touch-icon" href="../../favicon.png">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" href="../../favicon.png">
+    <link rel="stylesheet" href="../../style.css">
     <style>
         :root {
             --bg-color: #0b0f19;
@@ -74,14 +74,15 @@
         }
 
         .user-avatar {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             background: var(--accent-gradient);
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 20px;
             font-weight: bold;
         }
 
@@ -182,6 +183,107 @@
             font-weight: 600;
         }
 
+        /* Profile Emoji Avatar & Picker */
+        .profile-summary-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 20px;
+            border-radius: 14px;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid var(--border-color);
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .profile-summary-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .profile-emoji-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.28);
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .profile-summary-meta h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 4px;
+        }
+
+        .profile-summary-meta p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .btn-edit-inline {
+            background: rgba(99, 102, 241, 0.14);
+            color: var(--accent-color);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit-inline:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .emoji-picker-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .emoji-choice-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.08);
+            font-size: 22px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+
+        body.light-theme .emoji-choice-btn {
+            background: #f8fafc;
+        }
+
+        .emoji-choice-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--accent-color);
+        }
+
+        .emoji-choice-btn.selected {
+            border-color: var(--accent-color);
+            background: rgba(99, 102, 241, 0.22);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+            transform: scale(1.08);
+        }
+
         /* Form elements */
         .form-group {
             margin-bottom: 20px;
@@ -199,7 +301,7 @@
             padding: 12px 16px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
-            background: rgba(0, 0, 0, 0.1);
+            background: rgba(0, 0, 0, 0.15);
             color: var(--text-color);
             font-size: 15px;
             outline: none;
@@ -207,11 +309,49 @@
 
         body.light-theme .form-control {
             background: #f9fafb;
+            color: #111827;
+        }
+
+        select.form-control option {
+            background: #111827;
+            color: #f3f4f6;
+        }
+
+        body.light-theme select.form-control option {
+            background: #ffffff;
+            color: #111827;
         }
 
         .form-control:focus {
             border-color: var(--accent-color);
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-row-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field-hint {
+            display: block;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .profile-save-banner {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background: #ecfdf5;
+            border: 1.5px solid #10b981;
+            color: #065f46;
+            font-weight: 600;
+            font-size: 15px;
         }
 
         /* Radio Group for Theme */
@@ -341,6 +481,9 @@
             .radio-group {
                 flex-direction: column;
             }
+            .form-row-two {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -352,9 +495,9 @@
             🚀 LearningPath
         </a>
         <div class="user-nav-info">
-            <a href="learn/profile.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
-                <div class="user-avatar">M</div>
-                <span style="font-weight: 500;">Mohan</span>
+            <a href="profile.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                <div class="user-avatar" id="topNavAvatar">🧑‍💻</div>
+                <span id="topNavUserName" style="font-weight: 500;">Mohan Babu</span>
             </a>
         </div>
     </header>
@@ -370,55 +513,113 @@
             
             <ul class="tree-menu">
                 <li class="tree-menu-item">
-                    <a href="#profileSection" class="tree-menu-link active" onclick="setActiveTab(this)">
+                    <a href="#profileSection" class="tree-menu-link active" data-section="profileSection" onclick="setActiveTab(event, this, 'profileSection')">
                         <span class="tree-connector">├──</span> 👤 Profile
                     </a>
                 </li>
                 <li class="tree-menu-item">
-                    <a href="#appearanceSection" class="tree-menu-link" onclick="setActiveTab(this)">
+                    <a href="#appearanceSection" class="tree-menu-link" data-section="appearanceSection" onclick="setActiveTab(event, this, 'appearanceSection')">
                         <span class="tree-connector">├──</span> 🎨 Appearance
                     </a>
                 </li>
                 <li class="tree-menu-item">
-                    <a href="#notificationsSection" class="tree-menu-link" onclick="setActiveTab(this)">
+                    <a href="#notificationsSection" class="tree-menu-link" data-section="notificationsSection" onclick="setActiveTab(event, this, 'notificationsSection')">
                         <span class="tree-connector">├──</span> 🔔 Notifications
                     </a>
                 </li>
                 <li class="tree-menu-item">
-                    <a href="#logoutSection" class="tree-menu-link" onclick="setActiveTab(this)">
+                    <a href="#logoutSection" class="tree-menu-link" data-section="logoutSection" onclick="setActiveTab(event, this, 'logoutSection')">
                         <span class="tree-connector">└──</span> 🚪 Logout
                     </a>
                 </li>
             </ul>
         </aside>
 
-        <!-- Settings Content Panels -->
+        <!-- Settings Content Panels (Only active panel is visible) -->
         <main class="settings-content">
 
-            <!-- Profile Section -->
+            <!-- Profile / Edit Profile Section -->
             <section id="profileSection" class="settings-card">
-                <div class="card-header">
-                    <span style="font-size: 24px;">👤</span>
-                    <h2>Profile</h2>
+                <div class="card-header" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span id="profileHeaderEmoji" style="font-size: 24px;">🧑‍💻</span>
+                        <h2>Profile / Edit Profile</h2>
+                    </div>
+                    <button type="button" class="btn-edit-inline" onclick="focusProfileEditor()">
+                        ✏️ Edit Profile
+                    </button>
+                </div>
+
+                <!-- Profile Emoji & Live Summary -->
+                <div class="profile-summary-banner">
+                    <div class="profile-summary-left">
+                        <div class="profile-emoji-avatar" id="profileEmojiPreview">🧑‍💻</div>
+                        <div class="profile-summary-meta">
+                            <h3 id="profilePreviewName">Mohan Babu</h3>
+                            <p id="profilePreviewDetails">Age: --  |  Gender: --</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emoji Avatar Selector (Emojis only, no photos) -->
+                <div class="form-group">
+                    <label>Choose Profile Emoji</label>
+                    <div class="emoji-picker-grid" id="emojiPickerGrid">
+                        <button type="button" class="emoji-choice-btn selected" data-emoji="🧑‍💻" onclick="selectProfileEmoji(this)">🧑‍💻</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="👨‍💻" onclick="selectProfileEmoji(this)">👨‍💻</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="👩‍💻" onclick="selectProfileEmoji(this)">👩‍💻</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="🎓" onclick="selectProfileEmoji(this)">🎓</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="🚀" onclick="selectProfileEmoji(this)">🚀</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="😎" onclick="selectProfileEmoji(this)">😎</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="🤖" onclick="selectProfileEmoji(this)">🤖</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="🦊" onclick="selectProfileEmoji(this)">🦊</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="🦁" onclick="selectProfileEmoji(this)">🦁</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="🌟" onclick="selectProfileEmoji(this)">🌟</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="🔥" onclick="selectProfileEmoji(this)">🔥</button>
+                        <button type="button" class="emoji-choice-btn" data-emoji="🏆" onclick="selectProfileEmoji(this)">🏆</button>
+                    </div>
                 </div>
                 
                 <div class="form-group">
                     <label for="fullName">Full Name</label>
-                    <input type="text" id="fullName" class="form-control" value="Mohan">
+                    <input type="text" id="fullName" class="form-control" value="Mohan Babu" placeholder="Example: Mohan Babu">
+                    <span class="field-hint">Example: Mohan Babu</span>
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" class="form-control" value="user@example.com">
+                    <input type="email" id="email" class="form-control" value="user@example.com" placeholder="Example: mohanbabu@example.com">
                 </div>
 
-                <button class="btn-primary" onclick="saveProfile()">
+                <div class="form-row-two">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" class="form-control" min="5" max="120" placeholder="Example: 21">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" class="form-control">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="saveProfile()">
                     💾 Save Profile
                 </button>
+
+                <!-- On-Screen Save Success Message -->
+                <div id="profileSaveMessage" class="profile-save-banner" role="status" aria-live="polite">
+                    ✅ Your profile saved successful
+                </div>
             </section>
 
             <!-- Appearance Section -->
-            <section id="appearanceSection" class="settings-card">
+            <section id="appearanceSection" class="settings-card" style="display: none;">
                 <div class="card-header">
                     <span style="font-size: 24px;">🎨</span>
                     <h2>Appearance</h2>
@@ -440,7 +641,7 @@
             </section>
 
             <!-- Notifications Section -->
-            <section id="notificationsSection" class="settings-card">
+            <section id="notificationsSection" class="settings-card" style="display: none;">
                 <div class="card-header">
                     <span style="font-size: 24px;">🔔</span>
                     <h2>Notifications</h2>
@@ -465,7 +666,7 @@
             </section>
 
             <!-- Logout Section -->
-            <section id="logoutSection" class="settings-card">
+            <section id="logoutSection" class="settings-card" style="display: none;">
                 <div class="card-header">
                     <span style="font-size: 24px;">🚪</span>
                     <h2>Logout</h2>
@@ -475,7 +676,7 @@
                     Sign out of your LearningPath account on this device.
                 </p>
 
-                <button class="btn-danger" onclick="confirmLogout()">
+                <button type="button" class="btn-danger" onclick="confirmLogout()">
                     🚪 Logout Account
                 </button>
             </section>
@@ -489,10 +690,73 @@
     </div>
 
     <script>
-        // Set Active Tree Link
-        function setActiveTab(element) {
-            document.querySelectorAll('.tree-menu-link').forEach(link => link.classList.remove('active'));
-            element.classList.add('active');
+        let selectedProfileEmoji = '🧑‍💻';
+
+        // Show ONLY the selected section (Profile OR Appearance OR Notifications OR Logout)
+        function showOnlySection(sectionId) {
+            document.querySelectorAll('.settings-card').forEach(card => {
+                card.style.display = (card.id === sectionId) ? 'block' : 'none';
+            });
+            document.querySelectorAll('.tree-menu-link').forEach(link => {
+                const target = link.getAttribute('data-section');
+                if (target === sectionId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Set Active Tree Link & Isolate Panel
+        function setActiveTab(event, element, sectionId) {
+            if (event) event.preventDefault();
+            showOnlySection(sectionId);
+            if (history.replaceState) {
+                history.replaceState(null, '', '#' + sectionId);
+            }
+        }
+
+        function focusProfileEditor() {
+            const nameInput = document.getElementById('fullName');
+            if (nameInput) {
+                nameInput.focus();
+                nameInput.select();
+            }
+        }
+
+        function selectProfileEmoji(btn) {
+            const emoji = btn.getAttribute('data-emoji') || '🧑‍💻';
+            selectedProfileEmoji = emoji;
+            applyEmojiSelection(emoji);
+        }
+
+        function applyEmojiSelection(emoji) {
+            selectedProfileEmoji = emoji || '🧑‍💻';
+            document.querySelectorAll('.emoji-choice-btn').forEach(b => {
+                b.classList.toggle('selected', b.getAttribute('data-emoji') === selectedProfileEmoji);
+            });
+            const previewEl = document.getElementById('profileEmojiPreview');
+            const headerEmojiEl = document.getElementById('profileHeaderEmoji');
+            const topAvatarEl = document.getElementById('topNavAvatar');
+            if (previewEl) previewEl.textContent = selectedProfileEmoji;
+            if (headerEmojiEl) headerEmojiEl.textContent = selectedProfileEmoji;
+            if (topAvatarEl) topAvatarEl.textContent = selectedProfileEmoji;
+        }
+
+        function updateProfileSummaryUI(name, age, gender) {
+            const previewName = document.getElementById('profilePreviewName');
+            const previewDetails = document.getElementById('profilePreviewDetails');
+            const topNavName = document.getElementById('topNavUserName');
+
+            const displayName = (name && name.trim()) ? name.trim() : 'Mohan Babu';
+            if (previewName) previewName.textContent = displayName;
+            if (topNavName) topNavName.textContent = displayName;
+
+            const ageText = age ? age : '--';
+            const genderText = gender ? gender : '--';
+            if (previewDetails) {
+                previewDetails.textContent = 'Age: ' + ageText + '  |  Gender: ' + genderText;
+            }
         }
 
         // Toggle Theme
@@ -509,13 +773,43 @@
 
         // Save Profile
         function saveProfile() {
-            const name = document.getElementById('fullName').value.trim();
+            const name = document.getElementById('fullName').value.trim() || 'Mohan Babu';
             const email = document.getElementById('email').value.trim();
-            
-            if (name) localStorage.setItem('learningName', name);
-            if (email) localStorage.setItem('learningEmail', email);
+            const age = document.getElementById('age').value.trim();
+            const gender = document.getElementById('gender').value;
 
-            showToast('Profile saved successfully!');
+            document.getElementById('fullName').value = name;
+
+            localStorage.setItem('learningEmoji', selectedProfileEmoji);
+            localStorage.setItem('learningName', name);
+            if (email) localStorage.setItem('learningEmail', email);
+            localStorage.setItem('learningAge', age);
+            localStorage.setItem('learningGender', gender);
+
+            try {
+                const existingUser = JSON.parse(localStorage.getItem('learningUser') || '{}');
+                const updatedUser = {
+                    ...existingUser,
+                    emoji: selectedProfileEmoji,
+                    name: name,
+                    email: email || existingUser.email || '',
+                    age: age,
+                    gender: gender || existingUser.gender || ''
+                };
+                localStorage.setItem('learningUser', JSON.stringify(updatedUser));
+                localStorage.setItem('lastCreatedUser', JSON.stringify({ name: name, email: updatedUser.email, gender: updatedUser.gender, age: age, emoji: selectedProfileEmoji }));
+            } catch (e) {}
+
+            updateProfileSummaryUI(name, age, gender);
+            applyEmojiSelection(selectedProfileEmoji);
+
+            const saveBanner = document.getElementById('profileSaveMessage');
+            if (saveBanner) {
+                saveBanner.textContent = '✅ Your profile saved successful';
+                saveBanner.style.display = 'flex';
+            }
+
+            showToast('Your profile saved successful');
         }
 
         // Save Notifications
@@ -538,19 +832,31 @@
             toast.style.display = 'flex';
             setTimeout(() => {
                 toast.style.display = 'none';
-            }, 2500);
+            }, 3000);
         }
 
         // Confirm Logout
         function confirmLogout() {
             if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('accountCompleted');
+                localStorage.removeItem('learningUser');
+                localStorage.removeItem('lastCreatedUser');
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('token');
+                localStorage.removeItem('authToken');
                 localStorage.removeItem('learningPathUser');
-                window.location.href = 'learn/login.html';
+                window.location.href = '../../login.html';
             }
         }
 
         // Initialize saved settings on page load
         document.addEventListener('DOMContentLoaded', () => {
+            // Show ONLY the active panel on load
+            const validSections = ['profileSection', 'appearanceSection', 'notificationsSection', 'logoutSection'];
+            const hashSection = window.location.hash ? window.location.hash.replace('#', '') : '';
+            const initialSection = validSections.includes(hashSection) ? hashSection : 'profileSection';
+            showOnlySection(initialSection);
+
             // Saved Theme
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'light') {
@@ -561,11 +867,24 @@
             }
 
             // Saved Profile
-            const savedName = localStorage.getItem('learningName');
-            if (savedName) document.getElementById('fullName').value = savedName;
+            let userObj = {};
+            try {
+                userObj = JSON.parse(localStorage.getItem('learningUser') || localStorage.getItem('currentUser') || '{}') || {};
+            } catch (e) {}
 
-            const savedEmail = localStorage.getItem('learningEmail');
-            if (savedEmail) document.getElementById('email').value = savedEmail;
+            const savedEmoji = localStorage.getItem('learningEmoji') || userObj.emoji || '🧑‍💻';
+            const savedName = localStorage.getItem('learningName') || userObj.name || userObj.fullName || 'Mohan Babu';
+            const savedEmail = localStorage.getItem('learningEmail') || userObj.email || 'user@example.com';
+            const savedAge = localStorage.getItem('learningAge') || userObj.age || '';
+            const savedGender = localStorage.getItem('learningGender') || userObj.gender || '';
+
+            applyEmojiSelection(savedEmoji);
+            document.getElementById('fullName').value = savedName;
+            document.getElementById('email').value = savedEmail;
+            if (savedAge) document.getElementById('age').value = savedAge;
+            if (savedGender) document.getElementById('gender').value = savedGender;
+
+            updateProfileSummaryUI(savedName, savedAge, savedGender);
 
             // Saved Notifications
             if (localStorage.getItem('quizReminders') !== null) {
@@ -581,4 +900,3 @@
     </script>
 </body>
 </html>
-
