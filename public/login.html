@@ -13,8 +13,7 @@
   <link rel="stylesheet" href="style.css">
   <style>
     /* ========================================================
-       Login / Welcome Page (Screen 4)
-       Matches User Reference Image (media_1791963138327_2d70a2ff)
+       LearningPath - Realistic Cosmic Glassmorphism Login UI
        ======================================================== */
     * {
       box-sizing: border-box;
@@ -25,32 +24,69 @@
     body.login-screen-body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      background: radial-gradient(ellipse at 50% 20%, #172554 0%, #0a0f29 60%, #030712 100%);
-      color: #0f172a;
+      background:
+        radial-gradient(circle at 18% 82%, rgba(147, 51, 234, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
+        linear-gradient(105deg, rgba(6, 9, 24, 0.94) 0%, rgba(9, 13, 34, 0.82) 48%, rgba(8, 11, 28, 0.56) 100%),
+        url('assets/images/login-studio-bg.jpg') center right / cover no-repeat fixed;
+      color: #f8fafc;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 30px 14px;
+      padding: 32px clamp(16px, 5vw, 72px);
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Crisp White Standalone Card with Neon Border Glow */
+    @media (min-width: 1024px) {
+      body.login-screen-body {
+        align-items: flex-start;
+        padding-left: clamp(56px, 10vw, 150px);
+      }
+      .login-stage-wrap {
+        width: 100%;
+        max-width: 440px;
+      }
+    }
+
+    .login-stage-wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Realistic Dark Frosted Studio Glass Card */
     .login-card-white {
       width: 100%;
-      max-width: 410px;
-      border: 2px solid #3b82f6;
-      border-radius: 26px;
-      background: #ffffff;
-      padding: 32px 24px 26px;
-      box-shadow: 
-        0 12px 45px rgba(0, 0, 0, 0.35),
-        0 0 25px rgba(59, 130, 246, 0.4),
-        0 0 50px rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(17, 24, 52, 0.82) 0%, rgba(9, 13, 32, 0.9) 100%);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      padding: 34px 28px 28px;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(139, 92, 246, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
       position: relative;
-      animation: frame-appear 0.45s ease-out both;
-      margin: 0 auto;
+      animation: frame-appear 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
       text-align: center;
+    }
+
+    .login-card-white::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 28px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.5), rgba(56, 189, 248, 0.25), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
     @keyframes frame-appear {
@@ -68,9 +104,9 @@
     .login-brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       text-decoration: none;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       transition: transform 0.2s;
     }
 
@@ -78,37 +114,54 @@
       transform: scale(1.03);
     }
 
-    .cap-icon-svg {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
+    .login-logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.48);
+    }
+
+    .login-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-text {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.3px;
+      color: #ffffff;
+      letter-spacing: -0.4px;
     }
 
     .brand-text .brand-purple {
-      color: #7c3aed;
+      background: linear-gradient(135deg, #c084fc, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     /* Heading & Subtitle */
     .login-heading {
-      font-size: 26px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-top: 6px;
-      margin-bottom: 4px;
-      letter-spacing: -0.3px;
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 4px;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
     }
 
     .login-subtitle {
       font-size: 14px;
-      color: #475467;
-      margin-bottom: 22px;
+      color: #cbd5e1;
+      margin-bottom: 24px;
     }
 
     /* Form Layout */
@@ -122,33 +175,42 @@
 
     .input-label {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
+      color: #e2e8f0;
+      margin-bottom: 7px;
+      letter-spacing: 0.2px;
     }
 
     .input-box-wrapper {
       display: flex;
       align-items: center;
       gap: 10px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 11px 14px;
-      background: #ffffff;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      border: 1.5px solid rgba(148, 163, 184, 0.26);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: rgba(2, 6, 23, 0.62);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
     .input-box-wrapper:focus-within {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      border-color: #38bdf8;
+      background: rgba(2, 6, 23, 0.85);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), inset 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
     .input-icon {
-      font-size: 16px;
-      color: #64748b;
+      color: #94a3b8;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       user-select: none;
+    }
+
+    .input-box-wrapper:focus-within .input-icon {
+      color: #38bdf8;
     }
 
     .native-input {
@@ -157,12 +219,12 @@
       outline: none;
       background: transparent;
       font-size: 14.5px;
-      color: #0f172a;
+      color: #f8fafc;
       font-family: inherit;
     }
 
     .native-input::placeholder {
-      color: #94a3b8;
+      color: #64748b;
     }
 
     /* Password Eye Toggle */
@@ -170,7 +232,7 @@
       background: transparent;
       border: none;
       cursor: pointer;
-      color: #64748b;
+      color: #94a3b8;
       font-size: 16px;
       padding: 2px;
       display: flex;
@@ -180,7 +242,7 @@
     }
 
     .eye-btn-toggle:hover {
-      color: #2563eb;
+      color: #38bdf8;
     }
 
     /* Remember Me & Forgot Password Row */
@@ -188,7 +250,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 14px 0 20px;
+      margin: 14px 0 22px;
       font-size: 13.5px;
     }
 
@@ -197,7 +259,7 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      color: #475467;
+      color: #cbd5e1;
       font-weight: 500;
       user-select: none;
     }
@@ -205,13 +267,13 @@
     .remember-checkbox {
       width: 17px;
       height: 17px;
-      accent-color: #1d4ed8;
+      accent-color: #8b5cf6;
       cursor: pointer;
       border-radius: 4px;
     }
 
     .forgot-link {
-      color: #1d4ed8;
+      color: #38bdf8;
       font-weight: 600;
       text-decoration: none;
       transition: color 0.15s;
@@ -219,32 +281,35 @@
 
     .forgot-link:hover {
       text-decoration: underline;
-      color: #1e40af;
+      color: #7dd3fc;
     }
 
-    /* Big Blue Submit Button */
+    /* Luminous Gradient Submit Button */
     .btn-login-blue {
       width: 100%;
-      min-height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #1e40af 100%);
+      min-height: 50px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9333ea 0%, #6366f1 52%, #0ea5e9 100%);
       color: #ffffff;
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
-      transition: all 0.2s ease;
+      box-shadow:
+        0 10px 28px rgba(147, 51, 234, 0.45),
+        0 0 18px rgba(14, 165, 233, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: all 0.22s ease;
     }
 
     .btn-login-blue:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.45);
-      filter: brightness(1.05);
+      box-shadow: 0 14px 34px rgba(147, 51, 234, 0.6), 0 0 24px rgba(56, 189, 248, 0.35);
+      filter: brightness(1.08);
     }
 
     .btn-login-blue:active {
@@ -264,8 +329,9 @@
     /* Message Alert Box */
     .login-message-alert {
       margin-top: 14px;
+      margin-bottom: 14px;
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 13.5px;
       font-weight: 600;
       display: none;
@@ -275,21 +341,22 @@
 
     /* Bottom Prompt Link */
     .bottom-signup-prompt {
-      margin-top: 18px;
+      margin-top: 20px;
       font-size: 14px;
-      color: #475467;
+      color: #cbd5e1;
       text-align: center;
     }
 
     .bottom-signup-prompt a {
-      color: #1d4ed8;
+      color: #c084fc;
       font-weight: 700;
       text-decoration: none;
-      margin-left: 3px;
+      margin-left: 4px;
     }
 
     .bottom-signup-prompt a:hover {
       text-decoration: underline;
+      color: #e9d5ff;
     }
 
     /* Bottom Navigation Buttons (Back & Home) */
@@ -306,26 +373,26 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 9px 20px;
-      border-radius: 20px;
-      font-size: 14px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.2s ease;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      color: #cbd5e1;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
     .btn-bottom-pill:hover {
-      background: rgba(30, 58, 138, 0.9);
-      border-color: #60a5fa;
+      background: rgba(147, 51, 234, 0.28);
+      border-color: rgba(192, 132, 252, 0.7);
       color: #ffffff;
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+      box-shadow: 0 8px 22px rgba(147, 51, 234, 0.35);
     }
 
     .btn-bottom-pill:active {
@@ -333,110 +400,119 @@
     }
 
     @media (max-width: 480px) {
-      .login-card-white {
-        max-width: 100%;
-        border-radius: 22px;
-        padding: 26px 18px 22px;
+      body.login-screen-body {
+        padding: 20px 14px;
       }
-
+      .login-card-white {
+        border-radius: 24px;
+        padding: 28px 20px 24px;
+      }
       .login-heading {
-        font-size: 23px;
+        font-size: 24px;
       }
     }
   </style>
 </head>
 <body class="login-screen-body">
 
-  <!-- Crisp White Standalone Card -->
-  <main class="login-card-white">
+  <div class="login-stage-wrap">
+    <!-- Realistic Dark Frosted Studio Card -->
+    <main class="login-card-white">
 
-    <!-- Brand Logo: LearningPath -->
-    <a href="index.html" class="login-brand-link" title="LearningPath Home">
-      <img src="assets/icons/learningpath-logo.png" alt="LearningPath" style="width: 34px; height: 34px; border-radius: 8px; background: #fff; padding: 2px;">
-      <span class="brand-text">Learning<span class="brand-purple">Path</span></span>
-    </a>
+      <!-- Brand Logo: LearningPath -->
+      <a href="index.html" class="login-brand-link" title="LearningPath Home">
+        <span class="login-logo-badge">
+          <img src="assets/icons/learningpath-logo.png" alt="LearningPath">
+        </span>
+        <span class="brand-text">Learning<span class="brand-purple">Path</span></span>
+      </a>
 
-    <!-- Heading & Subtitle -->
-    <h1 class="login-heading">Welcome Back!</h1>
-    <p class="login-subtitle">Login to continue your learning</p>
+      <!-- Heading & Subtitle -->
+      <h1 class="login-heading">Welcome Back!</h1>
+      <p class="login-subtitle">Login to continue your learning</p>
 
-    <!-- Login Form -->
-    <form id="loginForm" class="login-form-body" onsubmit="return handleLogin(event)" novalidate>
+      <!-- Login Form -->
+      <form id="loginForm" class="login-form-body" onsubmit="return handleLogin(event)" novalidate>
 
-      <!-- Email Address Field -->
-      <div class="input-group">
-        <label for="loginEmail" class="input-label">Email Address</label>
-        <div class="input-box-wrapper">
-          <span class="input-icon">👤</span>
-          <input 
-            type="email" 
-            id="loginEmail" 
-            name="email" 
-            class="native-input" 
-            placeholder="mohan@example.com" 
-            autocomplete="email" 
-            required
-          >
+        <!-- Email Address Field -->
+        <div class="input-group">
+          <label for="loginEmail" class="input-label">Email Address</label>
+          <div class="input-box-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input 
+              type="email" 
+              id="loginEmail" 
+              name="email" 
+              class="native-input" 
+              placeholder="mohan@example.com" 
+              autocomplete="email" 
+              required
+            >
+          </div>
         </div>
-      </div>
 
-      <!-- Password Field -->
-      <div class="input-group">
-        <label for="loginPassword" class="input-label">Password</label>
-        <div class="input-box-wrapper">
-          <span class="input-icon">🔒</span>
-          <input 
-            type="password" 
-            id="loginPassword" 
-            name="password" 
-            class="native-input" 
-            placeholder="••••••••" 
-            autocomplete="current-password" 
-            required
-          >
-          <button type="button" class="eye-btn-toggle" id="togglePasswordBtn" aria-label="Toggle password visibility">
-            👁
-          </button>
+        <!-- Password Field -->
+        <div class="input-group">
+          <label for="loginPassword" class="input-label">Password</label>
+          <div class="input-box-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input 
+              type="password" 
+              id="loginPassword" 
+              name="password" 
+              class="native-input" 
+              placeholder="••••••••" 
+              autocomplete="current-password" 
+              required
+            >
+            <button type="button" class="eye-btn-toggle" id="togglePasswordBtn" aria-label="Toggle password visibility">
+              👁
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Remember Me & Forgot Password Row -->
-      <div class="options-row">
-        <label class="remember-label">
-          <input type="checkbox" id="rememberMeCheckbox" class="remember-checkbox" checked>
-          <span>Remember me</span>
-        </label>
-        <a href="pages/auth/forgot-password.html" class="forgot-link">Forgot Password?</a>
-      </div>
+        <!-- Remember Me & Forgot Password Row -->
+        <div class="options-row">
+          <label class="remember-label">
+            <input type="checkbox" id="rememberMeCheckbox" class="remember-checkbox" checked>
+            <span>Remember me</span>
+          </label>
+          <a href="pages/auth/forgot-password.html" class="forgot-link">Forgot Password?</a>
+        </div>
 
-      <!-- Status Message Alert Box -->
-      <div id="loginMessage" class="login-message-alert" role="alert"></div>
+        <!-- Status Message Alert Box -->
+        <div id="loginMessage" class="login-message-alert" role="alert"></div>
 
-      <!-- Big Blue Login Button -->
-      <button type="submit" class="btn-login-blue" id="loginSubmitBtn">
-        Login <span class="btn-arrow">→</span>
+        <!-- Luminous Login Button -->
+        <button type="submit" class="btn-login-blue" id="loginSubmitBtn">
+          Login <span class="btn-arrow">→</span>
+        </button>
+
+        <!-- Bottom Create Account Link -->
+        <p class="bottom-signup-prompt">
+          Don't have an account? <a href="create-account.html">Create Account</a>
+        </p>
+
+      </form>
+
+    </main>
+
+    <!-- Bottom Back and Home Navigation Buttons -->
+    <nav class="bottom-nav-buttons" aria-label="Page navigation">
+      <button type="button" class="btn-bottom-pill btn-nav-back" id="bottomBackBtn" title="Go back">
+        <span class="nav-arrow">←</span>
+        <span>Back</span>
       </button>
-
-      <!-- Bottom Create Account Link -->
-      <p class="bottom-signup-prompt">
-        Don't have an account? <a href="create-account.html">Create Account</a>
-      </p>
-
-    </form>
-
-  </main>
-
-  <!-- Bottom Back and Home Navigation Buttons -->
-  <nav class="bottom-nav-buttons" aria-label="Page navigation">
-    <button type="button" class="btn-bottom-pill btn-nav-back" id="bottomBackBtn" title="Go back">
-      <span class="nav-arrow">←</span>
-      <span>Back</span>
-    </button>
-    <a href="index.html" class="btn-bottom-pill btn-nav-home" id="bottomHomeBtn" title="Go to Home page">
-      <span class="nav-icon">🏠</span>
-      <span>Home</span>
-    </a>
-  </nav>
+      <a href="index.html" class="btn-bottom-pill btn-nav-home" id="bottomHomeBtn" title="Go to Home page">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+    </nav>
+  </div>
 
   <script src="script.js"></script>
   <script>

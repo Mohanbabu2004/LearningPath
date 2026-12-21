@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const fs = require("fs");
 const path = require("path");
 require("dotenv").config();
 const { initMySQL, isDbReady } = require("./backend/config/mysql");
@@ -27,6 +28,16 @@ app.get("/", (req, res) => {
 app.get("/.well-known/assetlinks.json", (req, res) => {
   res.header("Content-Type", "application/json");
   res.sendFile(path.join(__dirname, "public", ".well-known", "assetlinks.json"));
+});
+
+// Direct Android APK Download Route for Google Chrome on Mobile (Wi-Fi update)
+app.get("/download/learningpath.apk", (req, res) => {
+  const apkPath = path.join(__dirname, "android", "app", "build", "outputs", "apk", "debug", "app-debug.apk");
+  if (!fs.existsSync(apkPath)) {
+    return res.status(404).send("APK build not found.");
+  }
+  res.header("Content-Type", "application/vnd.android.package-archive");
+  res.download(apkPath, "LearningPath-v1.1.apk");
 });
 
 // SEO Sitemap & Robots Routes
