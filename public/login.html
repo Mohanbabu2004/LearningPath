@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a0f29">
   <title>Login | LearningPath</title>
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="favicon.png">
+  <script src="js/config.js"></script>
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
@@ -348,12 +350,9 @@
   <!-- Crisp White Standalone Card -->
   <main class="login-card-white">
 
-    <!-- Brand Logo: Blue Cap 🎓 + LearningPath -->
+    <!-- Brand Logo: LearningPath -->
     <a href="index.html" class="login-brand-link" title="LearningPath Home">
-      <svg class="cap-icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3Z" fill="#2563eb"/>
-        <path d="M5 13.18V17.18C5 19.39 8.13 21.18 12 21.18C15.87 21.18 19 19.39 19 17.18V13.18L12 17L5 13.18Z" fill="#1d4ed8"/>
-      </svg>
+      <img src="assets/icons/learningpath-logo.png" alt="LearningPath" style="width: 34px; height: 34px; border-radius: 8px; background: #fff; padding: 2px;">
       <span class="brand-text">Learning<span class="brand-purple">Path</span></span>
     </a>
 
@@ -580,6 +579,18 @@
             })
           }).catch(() => {});
         } catch (err) {}
+      }
+
+      // Enforce Owner role for verified owner emails
+      const OWNER_EMAILS = ['rmohanbabu817@gmail.com', 'mohan@example.com', 'admin@learningpath.com'];
+      const isOwnerLogin = OWNER_EMAILS.includes((email || '').toLowerCase().trim());
+      if (isOwnerLogin) {
+        loggedInUser.role = 'admin';
+        loggedInUser.name = 'R. Mohan Babu';
+        localStorage.setItem('ownerAccessGranted', 'true');
+      } else {
+        loggedInUser.role = 'student';
+        localStorage.removeItem('ownerAccessGranted');
       }
 
       // 4. Save active session & sync to multi-user registry

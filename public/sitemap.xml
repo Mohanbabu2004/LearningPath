@@ -8,16 +8,106 @@
   <url>
     <loc>https://learningpath-m83v.onrender.com/pages/learning/roadmap.html</loc>
     <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/c.html</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://learningpath-m83v.onrender.com/pages/auth/login.html</loc>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/cpp.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/python.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/java.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/javascript.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/html.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/css.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/typescript.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/php.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/ruby.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/r.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learning/cuda.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/learn/sql.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/practice/practice.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/projects/projects.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/projects/code-editor.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/pages/quiz/select-language.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/login.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://learningpath-m83v.onrender.com/pages/auth/create-account.html</loc>
+    <loc>https://learningpath-m83v.onrender.com/create-account.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://learningpath-m83v.onrender.com/privacy-policy.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>

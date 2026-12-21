@@ -1,17 +1,32 @@
 const express = require("express");
+const cors = require("cors");
 const path = require("path");
 require("dotenv").config();
+const { initMySQL, isDbReady } = require("./backend/config/mysql");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Protect backend, database, and mobile build folders from static exposure
+app.use(["/backend", "/database", "/android", "/www", "/scripts", "/play-store-assets"], (req, res) => {
+  res.status(403).send("Forbidden");
+});
+
 app.use(express.static(path.join(__dirname, "public")));
 
 // Root Route
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+// Android App Links verification (serve before express.static, which ignores dotfiles)
+app.get("/.well-known/assetlinks.json", (req, res) => {
+  res.header("Content-Type", "application/json");
+  res.sendFile(path.join(__dirname, "public", ".well-known", "assetlinks.json"));
 });
 
 // SEO Sitemap & Robots Routes
@@ -59,6 +74,7 @@ app.get("/api/status", (req, res) => {
   res.json({
     success: true,
     message: "Learning-Path backend API is active!",
+    database: isDbReady() ? "mysql" : "memory-fallback",
     version: "1.0.0"
   });
 });
@@ -80,18 +96,20 @@ app.use("/api/quiz", quizRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/admin", adminRoutes);
 
-// Server initialization & graceful port fallback handling
+// Server initialization & MySQL connection
 const HOST = process.env.HOST || "0.0.0.0";
-const server = app.listen(PORT, HOST, () => {
-  console.log(`🚀 LearningPath running on http://localhost:${PORT} and http://127.0.0.1:${PORT}`);
-});
+initMySQL().then(() => {
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`🚀 LearningPath running on http://localhost:${PORT} and http://127.0.0.1:${PORT}`);
+  });
 
-server.on("error", (error) => {
-  if (error.code === "EADDRINUSE") {
-    console.error(`Port ${PORT} is already in use.`);
-    console.error("Set PORT to another value before running npm start, for example: $env:PORT=8080; npm start");
-  } else {
-    console.error("Unable to start the LearningPath server:", error.message);
-  }
-  process.exitCode = 1;
+  server.on("error", (error) => {
+    if (error.code === "EADDRINUSE") {
+      console.error(`Port ${PORT} is already in use.`);
+      console.error("Set PORT to another value before running npm start, for example: $env:PORT=8080; npm start");
+    } else {
+      console.error("Unable to start the LearningPath server:", error.message);
+    }
+    process.exitCode = 1;
+  });
 });

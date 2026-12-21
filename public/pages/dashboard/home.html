@@ -6,6 +6,7 @@
     <meta name="google-site-verification" content="AROBIseTJXtLDKQj2cz5VRAk7FczspbHhmzBw72xfSE" />
     <meta name="robots" content="index, follow">
     <title>Home Dashboard - LearningPath</title>
+    <script src="../../js/owner-guard.js"></script>
     <link rel="icon" type="image/png" href="../../favicon.png">
     <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
     <link rel="apple-touch-icon" href="../../favicon.png">
@@ -695,7 +696,8 @@
             <a href="../projects/projects.html">📁 Projects</a>
             <a href="#ai-tutor" onclick="alert('AI Tutor is active! Ask any coding question.')">🤖 AI Tutor</a>
             <a href="settings.html">⚙️ Settings</a>
-            <a href="../auth/login.html" style="color: #ff5268; margin-top: auto;">🚪 Logout</a>
+            <a href="../admin/dashboard.html" id="ownerDashboardSidebarLink" style="display: none; color: #c084fc;">👑 Owner Admin Panel</a>
+            <a href="../../index.html" id="homeLogoutLink" style="color: #ff5268; margin-top: auto;">🚪 Logout</a>
             <a href="javascript:void(0)" onclick="unlockOwnerMobile()" style="color: #475569; font-size: 11.5px; padding: 6px 16px; margin-top: 4px; text-decoration: none; opacity: 0.8;" title="Owner Mobile Authentication">🔐 Owner Mobile Access</a>
         </aside>
 
@@ -970,10 +972,26 @@
                 topbarAvatar.textContent = initial;
             }
 
+            const homeLogout = document.getElementById("homeLogoutLink");
+            if (homeLogout) {
+                homeLogout.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    if (window.LPAuth && typeof window.LPAuth.clearSession === "function") {
+                        window.LPAuth.clearSession();
+                    }
+                    window.location.href = "../../index.html";
+                });
+            }
+
             // 2. Check if current user is Website Owner / Admin
             const email = (currentUser && currentUser.email) ? currentUser.email.toLowerCase().trim() : "";
             const role = (currentUser && currentUser.role) ? currentUser.role.toLowerCase().trim() : "";
-            const isOwner = (role === "admin" || role === "owner" || email === "mohan@example.com" || email === "admin@learningpath.com" || (userName.toLowerCase() === "mohan" && (!email || email.includes("mohan"))));
+            const isOwner = (window.LPAuth && window.LPAuth.isOwnerActive()) || role === "admin" || role === "owner" || ["rmohanbabu817@gmail.com", "mohan@example.com", "admin@learningpath.com"].includes(email);
+
+            const ownerAdminSide = document.getElementById("ownerDashboardSidebarLink");
+            if (ownerAdminSide) {
+                ownerAdminSide.style.display = isOwner ? "block" : "none";
+            }
 
             const ownerSection = document.getElementById("ownerUsersSection");
             if (!ownerSection) return;
@@ -1116,14 +1134,16 @@
 
 <script>
     function checkLearningAccess() {
+        if (window.LPAuth && typeof window.LPAuth.isAccountCompleted === "function") {
+            return window.LPAuth.isAccountCompleted();
+        }
         try {
-            if (localStorage.getItem('accountCompleted') === 'true') return true;
+            if (localStorage.getItem('ownerAccessGranted') === 'true') return true;
+            if (localStorage.getItem('accountCompleted') !== 'true') return false;
             const user = JSON.parse(localStorage.getItem('learningUser') || 'null');
             if (user && (user.email || user.name || user.id)) return true;
             const lastCreated = JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');
             if (lastCreated && (lastCreated.email || lastCreated.name)) return true;
-            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
-            if (currentUser && (currentUser.email || currentUser.name || currentUser.fullName)) return true;
             const token = localStorage.getItem('token') || localStorage.getItem('authToken');
             if (token) return true;
         } catch(e) {}

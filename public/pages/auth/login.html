@@ -587,8 +587,10 @@
       if (OWNER_EMAILS.includes((email || '').toLowerCase().trim())) {
         loggedInUser.role = 'admin';
         loggedInUser.name = 'R. Mohan Babu';
+        localStorage.setItem('ownerAccessGranted', 'true');
       } else {
         loggedInUser.role = 'student';
+        localStorage.removeItem('ownerAccessGranted');
       }
 
       // 4. Save active session & sync to multi-user registry

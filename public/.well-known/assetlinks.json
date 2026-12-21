@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mohanbabu.learningpath",
+      "sha256_cert_fingerprints": [
+        "C0:DB:C1:93:65:7C:5A:A4:29:FB:E0:E8:72:D7:47:BB:54:4C:BF:AB:06:61:CC:25:CE:6A:2E:13:AD:01:26:AF"
+      ]
+    }
+  }
+]

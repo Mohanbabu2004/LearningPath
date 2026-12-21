@@ -237,6 +237,11 @@ function initSignup() {
       learningProgress: "0%"
     }));
     localStorage.setItem('accountCompleted', 'true');
+    if (userData.role === 'admin') {
+      localStorage.setItem('ownerAccessGranted', 'true');
+    } else {
+      localStorage.removeItem('ownerAccessGranted');
+    }
 
     // Send to backend API
     try {

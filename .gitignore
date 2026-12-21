@@ -3,3 +3,11 @@ node_modules/
 *.log
 .DS_Store
 scratch/
+www/
+android/.gradle/
+android/build/
+android/app/build/
+android/keystore.properties
+*.jks
+*.apk
+*.aab
