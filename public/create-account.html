@@ -237,9 +237,21 @@
       font-weight: 500;
     }
 
-    /* Interactive Gender Selector */
+    /* Interactive Custom Dark Glass Select Option Dropdown */
+    .gender-select-wrap {
+      position: relative;
+      z-index: 25;
+    }
+
     .gender-card {
       cursor: pointer;
+      user-select: none;
+    }
+
+    .gender-card.is-open {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), inset 0 2px 6px rgba(0, 0, 0, 0.5);
+      background: rgba(2, 6, 23, 0.88);
     }
 
     .field-display-val {
@@ -249,14 +261,17 @@
       line-height: 1.25;
     }
 
+    .field-display-val.is-placeholder {
+      color: #64748b;
+      font-weight: 500;
+    }
+
     .gender-native-select {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 1px;
+      height: 1px;
       opacity: 0;
-      cursor: pointer;
-      z-index: 10;
+      pointer-events: none;
     }
 
     .select-chevron-icon {
@@ -265,6 +280,76 @@
       font-weight: bold;
       pointer-events: none;
       margin-left: auto;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .gender-card.is-open .select-chevron-icon {
+      transform: rotate(180deg);
+      color: #38bdf8;
+    }
+
+    .gender-options-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: linear-gradient(160deg, rgba(15, 23, 52, 0.98) 0%, rgba(7, 11, 28, 0.99) 100%);
+      backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      border-radius: 14px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(139, 92, 246, 0.22);
+      z-index: 60;
+      animation: menuSlideIn 0.16s ease-out;
+    }
+
+    .gender-options-menu.is-open {
+      display: flex;
+    }
+
+    @keyframes menuSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gender-option-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      text-align: left;
+    }
+
+    .gender-option-item:hover {
+      background: rgba(99, 102, 241, 0.22);
+      color: #ffffff;
+    }
+
+    .gender-option-item.is-selected {
+      background: linear-gradient(90deg, rgba(147, 51, 234, 0.32), rgba(56, 189, 248, 0.22));
+      color: #38bdf8;
+    }
+
+    .gender-option-check {
+      opacity: 0;
+      font-size: 12px;
+    }
+
+    .gender-option-item.is-selected .gender-option-check {
+      opacity: 1;
     }
 
     /* Show password eye button */
@@ -503,21 +588,38 @@
             </div>
           </div>
 
-          <!-- 3. Working Interactive Gender Selector -->
-          <div class="form-input-card gender-card" id="genderCard" tabindex="0">
-            <span class="input-icon-glyph" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
-            </span>
-            <div class="input-field-body">
-              <label for="gender" class="field-tag-label">Gender</label>
-              <div id="genderDisplay" class="field-display-val">Male</div>
+          <!-- 3. Custom Dark Glass Gender Select Option Dropdown -->
+          <div class="gender-select-wrap" id="genderSelectWrap">
+            <div class="form-input-card gender-card" id="genderCard" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="genderOptionsMenu">
+              <span class="input-icon-glyph" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+              </span>
+              <div class="input-field-body">
+                <label for="gender" class="field-tag-label">Gender</label>
+                <div id="genderDisplay" class="field-display-val is-placeholder">Select Gender</div>
+              </div>
+              <span class="select-chevron-icon">▼</span>
+              <select id="gender" name="gender" class="gender-native-select" aria-label="Gender" tabindex="-1" required>
+                <option value="" selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
-            <span class="select-chevron-icon">▼</span>
-            <select id="gender" name="gender" class="gender-native-select" aria-label="Gender" required>
-              <option value="Male" selected>Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
-            </select>
+            <div id="genderOptionsMenu" class="gender-options-menu" role="listbox" aria-label="Select Gender">
+              <button type="button" class="gender-option-item" data-value="Male" role="option">
+                <span>👨 Male</span>
+                <span class="gender-option-check">✔</span>
+              </button>
+              <button type="button" class="gender-option-item" data-value="Female" role="option">
+                <span>👩 Female</span>
+                <span class="gender-option-check">✔</span>
+              </button>
+              <button type="button" class="gender-option-item" data-value="Other" role="option">
+                <span>🧑 Other</span>
+                <span class="gender-option-check">✔</span>
+              </button>
+            </div>
           </div>
 
           <!-- 4. Password -->
@@ -596,5 +698,63 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    (function () {
+      const wrap = document.getElementById('genderSelectWrap');
+      const card = document.getElementById('genderCard');
+      const menu = document.getElementById('genderOptionsMenu');
+      const select = document.getElementById('gender');
+      const display = document.getElementById('genderDisplay');
+      const msgEl = document.getElementById('formMessage');
+      if (!wrap || !card || !menu || !select || !display) return;
+
+      function setOpen(open) {
+        menu.classList.toggle('is-open', open);
+        card.classList.toggle('is-open', open);
+        card.setAttribute('aria-expanded', String(open));
+      }
+
+      function chooseValue(val) {
+        select.value = val;
+        display.textContent = val || 'Select Gender';
+        display.classList.toggle('is-placeholder', !val);
+        menu.querySelectorAll('.gender-option-item').forEach(btn => {
+          btn.classList.toggle('is-selected', btn.dataset.value === val);
+        });
+        if (msgEl && msgEl.textContent && msgEl.textContent.toLowerCase().includes('gender')) {
+          msgEl.textContent = '';
+        }
+        setOpen(false);
+      }
+
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(!menu.classList.contains('is-open'));
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setOpen(!menu.classList.contains('is-open'));
+        } else if (e.key === 'Escape') {
+          setOpen(false);
+        }
+      });
+
+      menu.querySelectorAll('.gender-option-item').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          chooseValue(btn.dataset.value);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -184,7 +184,17 @@ function initSignup() {
     }
 
     const genderEl = document.getElementById("gender");
-    const selectedGender = genderEl ? genderEl.value : "Male";
+    const selectedGender = genderEl ? genderEl.value.trim() : "Male";
+
+    if (genderEl && !selectedGender) {
+      if (message) {
+        message.style.color = "#ef4444";
+        message.textContent = "Please select your gender.";
+      }
+      const genderCardEl = document.getElementById("genderCard");
+      if (genderCardEl) genderCardEl.focus();
+      return;
+    }
 
     const userData = {
       id: "user_" + Date.now(),
