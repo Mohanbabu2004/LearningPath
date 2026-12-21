@@ -11,8 +11,7 @@
   <link rel="stylesheet" href="../../style.css">
   <style>
     /* ========================================================
-       Create Account - Clean Modern Design Matching User Spec
-       (Top bezel removed, fully working interactive gender selector)
+       LearningPath - Realistic Cosmic Glassmorphism Signup UI
        ======================================================== */
     * {
       box-sizing: border-box;
@@ -23,29 +22,75 @@
     body.create-acc-page {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      background: radial-gradient(ellipse at 50% 20%, #172554 0%, #0a0f29 60%, #030712 100%);
-      color: #0f172a;
+      background:
+        radial-gradient(circle at 18% 82%, rgba(147, 51, 234, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
+        linear-gradient(105deg, rgba(6, 9, 24, 0.94) 0%, rgba(9, 13, 34, 0.82) 48%, rgba(8, 11, 28, 0.56) 100%),
+        url('../../assets/images/login-studio-bg.jpg') center right / cover no-repeat fixed;
+      color: #f8fafc;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 30px 14px;
+      padding: 28px clamp(16px, 5vw, 72px);
+      overflow-x: hidden;
     }
 
-    /* Crisp White Standalone Card with subtle neon glow */
+    .signup-stage-wrap {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      body.create-acc-page {
+        align-items: flex-start;
+        padding-left: clamp(56px, 10vw, 150px);
+      }
+    }
+
+    /* Realistic Dark Frosted Studio Glass Card */
     .create-card-white {
       width: 100%;
-      max-width: 430px;
-      background: #ffffff;
-      border: 2px solid #3b82f6;
-      border-radius: 26px;
-      padding: 28px 24px 24px;
+      background: linear-gradient(160deg, rgba(17, 24, 52, 0.84) 0%, rgba(9, 13, 32, 0.92) 100%);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      border-radius: 28px;
+      padding: 28px 26px 24px;
       text-align: center;
-      box-shadow: 
-        0 10px 40px rgba(0, 0, 0, 0.3),
-        0 0 25px rgba(59, 130, 246, 0.35);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(139, 92, 246, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
       position: relative;
-      margin: 0 auto;
+      animation: frame-appear 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .create-card-white::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 28px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.5), rgba(56, 189, 248, 0.25), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes frame-appear {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     /* Brand Logo */
@@ -54,41 +99,63 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      transition: transform 0.2s;
     }
 
-    .cap-svg-icon {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
+    .card-brand-logo:hover {
+      transform: scale(1.03);
+    }
+
+    .signup-logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.48);
+    }
+
+    .signup-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-text-label {
       font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
     }
 
     .brand-text-label .part-learn {
-      color: #0f172a;
+      color: #ffffff;
     }
 
     .brand-text-label .part-path {
-      color: #8b5cf6;
+      background: linear-gradient(135deg, #c084fc, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     /* Headings */
     .card-heading-title {
-      font-size: 23px;
-      font-weight: 800;
-      color: #0f172a;
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffffff;
       margin-bottom: 4px;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.5px;
     }
 
     .card-subtitle-desc {
       font-size: 13.5px;
-      color: #64748b;
+      color: #cbd5e1;
       margin-bottom: 20px;
       font-weight: 500;
     }
@@ -102,33 +169,36 @@
     }
 
     .form-input-card {
-      background: #ffffff;
-      border: 1.5px solid #dbeafe;
-      border-radius: 12px;
-      padding: 7px 14px;
+      background: rgba(2, 6, 23, 0.62);
+      border: 1.5px solid rgba(148, 163, 184, 0.26);
+      border-radius: 14px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: all 0.2s ease;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
       position: relative;
     }
 
     .form-input-card:focus-within {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-      background: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), inset 0 2px 6px rgba(0, 0, 0, 0.5);
+      background: rgba(2, 6, 23, 0.85);
     }
 
     .input-icon-glyph {
-      font-size: 17px;
-      color: #1e293b;
+      color: #94a3b8;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 20px;
       flex-shrink: 0;
       user-select: none;
+    }
+
+    .form-input-card:focus-within .input-icon-glyph {
+      color: #38bdf8;
     }
 
     .input-field-body {
@@ -141,9 +211,10 @@
     .field-tag-label {
       font-size: 11px;
       font-weight: 700;
-      color: #64748b;
-      margin-bottom: 1px;
+      color: #94a3b8;
+      margin-bottom: 2px;
       line-height: 1.2;
+      letter-spacing: 0.2px;
     }
 
     .form-input-card input {
@@ -152,7 +223,7 @@
       background: transparent;
       font-size: 14.5px;
       font-weight: 600;
-      color: #0f172a;
+      color: #f8fafc;
       width: 100%;
       font-family: inherit;
       padding: 0;
@@ -160,11 +231,11 @@
     }
 
     .form-input-card input::placeholder {
-      color: #94a3b8;
+      color: #64748b;
       font-weight: 500;
     }
 
-    /* Working Interactive Gender Selector */
+    /* Interactive Gender Selector */
     .gender-card {
       cursor: pointer;
     }
@@ -172,8 +243,8 @@
     .field-display-val {
       font-size: 14.5px;
       font-weight: 600;
-      color: #0f172a;
-      line-height: 1.2;
+      color: #f8fafc;
+      line-height: 1.25;
     }
 
     .gender-native-select {
@@ -187,7 +258,7 @@
     }
 
     .select-chevron-icon {
-      color: #64748b;
+      color: #94a3b8;
       font-size: 11px;
       font-weight: bold;
       pointer-events: none;
@@ -198,7 +269,7 @@
     .eye-toggle-btn {
       background: transparent;
       border: none;
-      color: #64748b;
+      color: #94a3b8;
       font-size: 15px;
       cursor: pointer;
       padding: 4px;
@@ -210,45 +281,55 @@
     }
 
     .eye-toggle-btn:hover {
-      color: #2563eb;
+      color: #38bdf8;
     }
 
-    /* Password Requirements - 4 Green Circles with checkmarks */
+    /* Password Requirements */
     .password-rules-box {
       margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
       text-align: left;
+      background: rgba(2, 6, 23, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 11px 12px;
     }
 
     .rule-item-row {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 13px;
-      color: #475569;
+      gap: 7px;
+      font-size: 12px;
+      color: #e2e8f0;
       font-weight: 600;
     }
 
+    .rule-item-row.invalid {
+      color: #94a3b8;
+    }
+
     .rule-check-circle {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #10b981;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
       transition: all 0.2s ease;
     }
 
     .rule-item-row.invalid .rule-check-circle {
-      background: #e2e8f0;
-      color: #94a3b8;
+      background: rgba(148, 163, 184, 0.22);
+      color: #64748b;
+      box-shadow: none;
     }
 
     /* Form Message Alert */
@@ -260,55 +341,65 @@
       min-height: 18px;
     }
 
-    /* Big Blue Submit Button */
+    /* Luminous Gradient Submit Button */
     .btn-create-account-blue {
       width: 100%;
-      background: #1d4ed8;
+      min-height: 50px;
+      background: linear-gradient(90deg, #9333ea 0%, #6366f1 52%, #0ea5e9 100%);
       color: #ffffff;
-      border: none;
-      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
       padding: 13.5px 20px;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
-      transition: all 0.2s ease;
-      margin-top: 14px;
-      margin-bottom: 14px;
+      box-shadow:
+        0 10px 28px rgba(147, 51, 234, 0.45),
+        0 0 18px rgba(14, 165, 233, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: all 0.22s ease;
+      margin-top: 10px;
+      margin-bottom: 16px;
     }
 
     .btn-create-account-blue:hover {
-      background: #1e40af;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.45);
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(147, 51, 234, 0.6), 0 0 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-create-account-blue:active {
+      transform: translateY(0);
     }
 
     /* Bottom Link: Already have an account? Login */
     .bottom-login-prompt {
       font-size: 14px;
-      color: #1e293b;
+      color: #cbd5e1;
       font-weight: 500;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .bottom-login-prompt a {
-      color: #1d4ed8;
+      color: #c084fc;
       font-weight: 700;
-      text-decoration: underline;
+      text-decoration: none;
+      margin-left: 4px;
       transition: color 0.15s;
     }
 
     .bottom-login-prompt a:hover {
-      color: #1e40af;
+      color: #e9d5ff;
+      text-decoration: underline;
     }
 
     /* Bottom Navigation Buttons (Back & Home) */
     .bottom-nav-buttons {
-      margin-top: 20px;
+      margin-top: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -320,159 +411,187 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 9px 20px;
-      border-radius: 20px;
-      font-size: 14px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.2s ease;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      color: #cbd5e1;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
     .btn-bottom-pill:hover {
-      background: rgba(30, 58, 138, 0.9);
-      border-color: #60a5fa;
+      background: rgba(147, 51, 234, 0.28);
+      border-color: rgba(192, 132, 252, 0.7);
       color: #ffffff;
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+      box-shadow: 0 8px 22px rgba(147, 51, 234, 0.35);
     }
 
     .btn-bottom-pill:active {
       transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      body.create-acc-page {
+        padding: 18px 14px;
+      }
+      .create-card-white {
+        border-radius: 24px;
+        padding: 24px 18px 20px;
+      }
+      .card-heading-title {
+        font-size: 23px;
+      }
+      .password-rules-box {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 
 <body class="create-acc-page">
 
-  <!-- Crisp White Card Matching Reference Design (Top Bezel Removed) -->
-  <div class="create-card-white">
+  <div class="signup-stage-wrap">
+    <!-- Realistic Dark Frosted Studio Card -->
+    <div class="create-card-white">
 
-    <!-- Logo: Blue Cap 🎓 + LearningPath -->
-    <a href="index.html" class="card-brand-logo">
-      <svg class="cap-svg-icon" viewBox="0 0 24 24" fill="#2563eb">
-        <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
-      </svg>
-      <span class="brand-text-label">
-        <span class="part-learn">Learning</span><span class="part-path">Path</span>
-      </span>
-    </a>
+      <!-- Logo: LearningPath -->
+      <a href="../../index.html" class="card-brand-logo">
+        <span class="signup-logo-badge">
+          <img src="../../assets/icons/learningpath-logo.png" alt="LearningPath">
+        </span>
+        <span class="brand-text-label">
+          <span class="part-learn">Learning</span><span class="part-path">Path</span>
+        </span>
+      </a>
 
-    <!-- Heading -->
-    <h2 class="card-heading-title">Create Your Account</h2>
-    <p class="card-subtitle-desc">Start your learning journey</p>
+      <!-- Heading -->
+      <h2 class="card-heading-title">Create Your Account</h2>
+      <p class="card-subtitle-desc">Start your learning journey</p>
 
-    <!-- Form -->
-    <form id="signupForm" novalidate>
-      <div class="form-fields-stack">
+      <!-- Form -->
+      <form id="signupForm" novalidate>
+        <div class="form-fields-stack">
 
-        <!-- 1. Full Name -->
-        <div class="form-input-card">
-          <span class="input-icon-glyph">👤</span>
-          <div class="input-field-body">
-            <label for="fullName" class="field-tag-label">Full Name</label>
-            <input id="fullName" name="fullName" type="text" placeholder="Mohan Babu" autocomplete="name" required minlength="3">
+          <!-- 1. Full Name -->
+          <div class="form-input-card">
+            <span class="input-icon-glyph" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="input-field-body">
+              <label for="fullName" class="field-tag-label">Full Name</label>
+              <input id="fullName" name="fullName" type="text" placeholder="Your Full Name" autocomplete="name" required minlength="3">
+            </div>
+          </div>
+
+          <!-- 2. Email Address -->
+          <div class="form-input-card">
+            <span class="input-icon-glyph" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <div class="input-field-body">
+              <label for="email" class="field-tag-label">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="your@example.com" autocomplete="email" required>
+            </div>
+          </div>
+
+          <!-- 3. Working Interactive Gender Selector -->
+          <div class="form-input-card gender-card" id="genderCard" tabindex="0">
+            <span class="input-icon-glyph" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+            </span>
+            <div class="input-field-body">
+              <label for="gender" class="field-tag-label">Gender</label>
+              <div id="genderDisplay" class="field-display-val">Male</div>
+            </div>
+            <span class="select-chevron-icon">▼</span>
+            <select id="gender" name="gender" class="gender-native-select" aria-label="Gender" required>
+              <option value="Male" selected>Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- 4. Password -->
+          <div class="form-input-card">
+            <span class="input-icon-glyph" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <div class="input-field-body">
+              <label for="password" class="field-tag-label">Password</label>
+              <input id="password" name="password" type="password" placeholder="••••••••••••" autocomplete="new-password" required>
+            </div>
+            <button type="button" class="eye-toggle-btn show-password" data-target="password" aria-label="Show password">👁</button>
+          </div>
+
+          <!-- 5. Confirm Password -->
+          <div class="form-input-card">
+            <span class="input-icon-glyph" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <div class="input-field-body">
+              <label for="confirmPassword" class="field-tag-label">Confirm Password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="••••••••••••" autocomplete="new-password" required>
+            </div>
+            <button type="button" class="eye-toggle-btn show-password" data-target="confirmPassword" aria-label="Show confirm password">👁</button>
+          </div>
+
+        </div>
+
+        <!-- Password Requirements with 4 Checkmarks -->
+        <div class="password-rules-box" aria-live="polite">
+          <div class="rule-item-row" id="ruleLength">
+            <span class="rule-check-circle">✔</span>
+            <span>At least 8 characters</span>
+          </div>
+          <div class="rule-item-row" id="ruleNumber">
+            <span class="rule-check-circle">✔</span>
+            <span>Include a number</span>
+          </div>
+          <div class="rule-item-row" id="ruleSpecial">
+            <span class="rule-check-circle">✔</span>
+            <span>Include a special character</span>
+          </div>
+          <div class="rule-item-row" id="ruleUpper">
+            <span class="rule-check-circle">✔</span>
+            <span>Include one capital letter</span>
           </div>
         </div>
 
-        <!-- 2. Email Address -->
-        <div class="form-input-card">
-          <span class="input-icon-glyph">✉</span>
-          <div class="input-field-body">
-            <label for="email" class="field-tag-label">Email Address</label>
-            <input id="email" name="email" type="email" placeholder="your@example.com" autocomplete="email" required>
-          </div>
-        </div>
+        <!-- Form Status Message -->
+        <p id="formMessage" class="form-message-alert" role="status" aria-live="polite"></p>
 
-        <!-- 3. Working Interactive Gender Selector -->
-        <div class="form-input-card gender-card" id="genderCard" tabindex="0">
-          <span class="input-icon-glyph">👤</span>
-          <div class="input-field-body">
-            <label for="gender" class="field-tag-label">Gender</label>
-            <div id="genderDisplay" class="field-display-val">Male</div>
-          </div>
-          <span class="select-chevron-icon">▼</span>
-          <select id="gender" name="gender" class="gender-native-select" aria-label="Gender" required>
-            <option value="Male" selected>Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
+        <!-- Luminous Create an Account Button -->
+        <button type="submit" class="btn-create-account-blue">
+          Create an Account →
+        </button>
+      </form>
 
-        <!-- 4. Password -->
-        <div class="form-input-card">
-          <span class="input-icon-glyph">🔒</span>
-          <div class="input-field-body">
-            <label for="password" class="field-tag-label">Password</label>
-            <input id="password" name="password" type="password" placeholder="••••••••••••" autocomplete="new-password" required>
-          </div>
-          <button type="button" class="eye-toggle-btn show-password" data-target="password" aria-label="Show password">👁</button>
-        </div>
+      <!-- Bottom Login Link -->
+      <p class="bottom-login-prompt">
+        Already have an account? <a href="login.html">Login</a>
+      </p>
 
-        <!-- 5. Confirm Password -->
-        <div class="form-input-card">
-          <span class="input-icon-glyph">🔒</span>
-          <div class="input-field-body">
-            <label for="confirmPassword" class="field-tag-label">Confirm Password</label>
-            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="••••••••••••" autocomplete="new-password" required>
-          </div>
-          <button type="button" class="eye-toggle-btn show-password" data-target="confirmPassword" aria-label="Show confirm password">👁</button>
-        </div>
+    </div>
 
-      </div>
-
-      <!-- Password Requirements with 4 Green Checkmarks -->
-      <div class="password-rules-box" aria-live="polite">
-        <div class="rule-item-row" id="ruleLength">
-          <span class="rule-check-circle">✔</span>
-          <span>At least 8 characters</span>
-        </div>
-        <div class="rule-item-row" id="ruleNumber">
-          <span class="rule-check-circle">✔</span>
-          <span>Include a number</span>
-        </div>
-        <div class="rule-item-row" id="ruleSpecial">
-          <span class="rule-check-circle">✔</span>
-          <span>Include a special character</span>
-        </div>
-        <div class="rule-item-row" id="ruleUpper">
-          <span class="rule-check-circle">✔</span>
-          <span>Include one capital letter</span>
-        </div>
-      </div>
-
-      <!-- Form Status Message -->
-      <p id="formMessage" class="form-message-alert" role="status" aria-live="polite"></p>
-
-      <!-- Big Blue Create an Account Button -->
-      <button type="submit" class="btn-create-account-blue">
-        Create an Account →
+    <!-- Bottom Back and Home Buttons -->
+    <nav class="bottom-nav-buttons" aria-label="Page navigation">
+      <button type="button" class="btn-bottom-pill btn-nav-back" id="bottomBackBtn" title="Go back">
+        <span class="nav-arrow">←</span>
+        <span>Back</span>
       </button>
-    </form>
-
-    <!-- Bottom Login Link -->
-    <p class="bottom-login-prompt">
-      Already have an account? <a href="login.html">Login</a>
-    </p>
-
+      <a href="../../index.html" class="btn-bottom-pill btn-nav-home" id="bottomHomeBtn" title="Go to Home page">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+    </nav>
   </div>
-
-  <!-- Bottom Back and Home Buttons -->
-  <nav class="bottom-nav-buttons" aria-label="Page navigation">
-    <button type="button" class="btn-bottom-pill btn-nav-back" id="bottomBackBtn" title="Go back">
-      <span class="nav-arrow">←</span>
-      <span>Back</span>
-    </button>
-    <a href="../../index.html" class="btn-bottom-pill btn-nav-home" id="bottomHomeBtn" title="Go to Home page">
-      <span class="nav-icon">🏠</span>
-      <span>Home</span>
-    </a>
-  </nav>
 
   <script src="../../script.js"></script>
 </body>
