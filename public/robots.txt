@@ -3,3 +3,4 @@ Disallow:
 Allow: /
 
 Sitemap: https://learningpath-m83v.onrender.com/sitemap.xml
+Sitemap: https://mohanbabu2004.github.io/LearningPath/sitemap.xml

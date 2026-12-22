@@ -49,10 +49,10 @@
    - `public/sitemap.xml`
    - `public/.well-known/assetlinks.json`
    - `server.js` (explicit `/.well-known/assetlinks.json` route)
-2. **Submit to Google Search Console** (`https://search.google.com/search-console`):
-   - Select property `https://learningpath-m83v.onrender.com` (verification meta tag is already in `public/index.html`).
-   - Open **Sitemaps** → submit `sitemap.xml`.
-   - Open **URL Inspection** → inspect `https://learningpath-m83v.onrender.com/` → click **Request Indexing**.
+2. **Submit to Google Search Console & Bing Webmaster Tools** (so Google, Chrome, and Edge/Bing index your site):
+   - **Google Search Console** (`https://search.google.com/search-console`): Add/open `https://learningpath-m83v.onrender.com` (verification meta tag is already in `public/index.html`) AND `https://mohanbabu2004.github.io/LearningPath/` → **Sitemaps** → submit `sitemap.xml` → **URL Inspection → Request Indexing**.
+   - **Bing Webmaster Tools** (`https://www.bing.com/webmasters`, powers Microsoft Edge Search): Sign in → **Import from Google Search Console** (or add `https://learningpath-m83v.onrender.com/` and `https://mohanbabu2004.github.io/LearningPath/`) → submit `sitemap.xml` → **URL Submission**.
+   - *(Note: Searching a single generic keyword like `"learningpath"` competes globally against `learningpath.microsoft.com` and `learningpath.ai`, so a custom domain or Play Store listing + backlinks is needed to rank on page 1 for `"learningpath"` alone.)*
 3. **Add Play Store App Signing SHA-256** (once uploaded to Play Console):
    - In Play Console → **Setup → App signing**, copy the **App signing key certificate SHA-256 fingerprint**.
    - Add it to `sha256_cert_fingerprints` in `public/.well-known/assetlinks.json` and redeploy Render so tapping Google Search results on Android opens the Play Store-installed LearningPath app directly.

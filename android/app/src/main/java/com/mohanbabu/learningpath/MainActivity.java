@@ -16,6 +16,7 @@ import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
     private static final String APP_LINK_HOST = "learningpath-m83v.onrender.com";
+    private static final String GH_PAGES_HOST = "mohanbabu2004.github.io";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,7 +66,8 @@ public class MainActivity extends BridgeActivity {
         }
         String scheme = data.getScheme();
         String host = data.getHost();
-        boolean isHttpsAppLink = "https".equalsIgnoreCase(scheme) && APP_LINK_HOST.equalsIgnoreCase(host);
+        boolean isHttpsAppLink = "https".equalsIgnoreCase(scheme)
+            && (APP_LINK_HOST.equalsIgnoreCase(host) || GH_PAGES_HOST.equalsIgnoreCase(host));
         boolean isCustomScheme = "learningpath".equalsIgnoreCase(scheme);
         if (!isHttpsAppLink && !isCustomScheme) {
             return;
@@ -75,6 +77,9 @@ public class MainActivity extends BridgeActivity {
         }
 
         String path = data.getEncodedPath();
+        if (GH_PAGES_HOST.equalsIgnoreCase(host) && path != null && path.toLowerCase().startsWith("/learningpath")) {
+            path = path.substring("/learningpath".length());
+        }
         if (path == null || path.isEmpty()) {
             path = "/";
         }

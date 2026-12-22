@@ -28,6 +28,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="learningpath-m83v.onrender.com" />
+                <data android:scheme="https" android:host="mohanbabu2004.github.io" android:pathPrefix="/LearningPath" />
             </intent-filter>
 
             <intent-filter>
