@@ -157,7 +157,7 @@ exports.login = async (req, res) => {
       if (!match) {
         return res.status(401).json({
           success: false,
-          message: "Incorrect password. Please enter the same password you used when creating your account."
+          message: "Incorrect password, please enter the correct password"
         });
       }
 
@@ -192,7 +192,7 @@ exports.login = async (req, res) => {
     if (user.password !== password) {
       return res.status(401).json({
         success: false,
-        message: "Incorrect password. Please enter the same password you used when creating your account."
+        message: "Incorrect password, please enter the correct password"
       });
     }
 

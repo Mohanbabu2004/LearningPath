@@ -584,10 +584,39 @@
 
       function showLoginError(text) {
         msgBox.style.display = 'block';
-        msgBox.style.background = 'rgba(127, 29, 29, 0.35)';
-        msgBox.style.color = '#fca5a5';
-        msgBox.style.border = '1px solid rgba(248, 113, 113, 0.5)';
-        msgBox.textContent = text;
+        msgBox.style.background = 'rgba(153, 27, 27, 0.45)';
+        msgBox.style.color = '#fecaca';
+        msgBox.style.border = '1.5px solid #ef4444';
+        msgBox.textContent = '⚠️ ' + text;
+
+        const pwdBox = pwdInput ? pwdInput.closest('.input-box-wrapper') : null;
+        if (pwdBox) {
+          pwdBox.style.borderColor = '#ef4444';
+          pwdBox.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.25)';
+        }
+        if (pwdInput) {
+          pwdInput.focus();
+          pwdInput.addEventListener('input', () => {
+            if (pwdBox) {
+              pwdBox.style.borderColor = '';
+              pwdBox.style.boxShadow = '';
+            }
+          }, { once: true });
+        }
+
+        let toast = document.getElementById('loginErrorToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'loginErrorToast';
+          toast.style.cssText = 'position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:99999;background:linear-gradient(135deg,#991b1b,#dc2626);color:#ffffff;padding:12px 20px;border-radius:14px;border:1px solid rgba(255,255,255,0.28);box-shadow:0 12px 32px rgba(220,38,38,0.5);font:700 13.5px/1.35 Segoe UI,Arial,sans-serif;max-width:92vw;text-align:center;';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = '⚠️ ' + text;
+        toast.style.display = 'block';
+        clearTimeout(window.__lpLoginToastTimer);
+        window.__lpLoginToastTimer = setTimeout(() => {
+          toast.style.display = 'none';
+        }, 4500);
       }
 
       const OWNER_EMAILS = ['rmohanbabu817@gmail.com', 'mohan@example.com', 'admin@learningpath.com'];
@@ -607,24 +636,22 @@
       const foundLocal = localUsers.find(u => (u && u.email ? u.email.trim().toLowerCase() : '') === email);
       if (foundLocal) {
         if (foundLocal.password && foundLocal.password !== password) {
-          showLoginError('Incorrect password! Please enter the exact same password you created in Create Account.');
+          showLoginError('Incorrect password, please enter the correct password');
           return false;
         }
-        if (!foundLocal.password) {
-          showLoginError('Please complete Create Account with a password first.');
-          return false;
+        if (foundLocal.password && foundLocal.password === password) {
+          loggedInUser = {
+            id: foundLocal.id || 'user_' + Date.now(),
+            name: foundLocal.name,
+            email: foundLocal.email,
+            gender: foundLocal.gender || 'Male',
+            role: foundLocal.role || 'student',
+            coursesCount: foundLocal.coursesCount != null ? foundLocal.coursesCount : 0,
+            completedCount: foundLocal.completedCount != null ? foundLocal.completedCount : 0,
+            quizScore: foundLocal.quizScore || '0/100',
+            learningProgress: foundLocal.learningProgress || '0%'
+          };
         }
-        loggedInUser = {
-          id: foundLocal.id || 'user_' + Date.now(),
-          name: foundLocal.name,
-          email: foundLocal.email,
-          gender: foundLocal.gender || 'Male',
-          role: foundLocal.role || 'student',
-          coursesCount: foundLocal.coursesCount != null ? foundLocal.coursesCount : 0,
-          completedCount: foundLocal.completedCount != null ? foundLocal.completedCount : 0,
-          quizScore: foundLocal.quizScore || '0/100',
-          learningProgress: foundLocal.learningProgress || '0%'
-        };
       }
 
       // 2. If not matched locally (or on a new device), verify via Backend API
@@ -650,7 +677,7 @@
       }
 
       if (backendWrongPassword) {
-        showLoginError('Incorrect password! Please enter the exact same password you created in Create Account.');
+        showLoginError('Incorrect password, please enter the correct password');
         return false;
       }
 
