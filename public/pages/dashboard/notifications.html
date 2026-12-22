@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
   <link rel="apple-touch-icon" href="../../favicon.png">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../../style.css">
     <style>
         :root {
             --bg-color: #0b0f19;
@@ -352,7 +352,7 @@
             🚀 LearningPath
         </a>
         <div class="user-nav-info">
-            <a href="learn/profile.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+            <a href="profile.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
                 <div class="user-avatar">M</div>
                 <span style="font-weight: 500;">Learner</span>
             </a>
@@ -545,7 +545,7 @@
         function confirmLogout() {
             if (confirm('Are you sure you want to logout?')) {
                 localStorage.removeItem('learningPathUser');
-                window.location.href = 'learn/login.html';
+                window.location.href = '../../login.html';
             }
         }
 

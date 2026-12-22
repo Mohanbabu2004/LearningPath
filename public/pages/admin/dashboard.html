@@ -630,7 +630,7 @@
         const activeCreator = JSON.parse(localStorage.getItem('learningUser') || 'null');
         if (!isWebsiteCreator(activeCreator)) {
             alert('Access Restricted!\n\nThe Admission Dashboard with multi-platform users can ONLY be viewed by the website creator.');
-            window.location.href = 'home.html';
+            window.location.href = '../dashboard/home.html';
         }
 
 
