@@ -144,39 +144,21 @@ exports.login = async (req, res) => {
 
     if (pool) {
       const [rows] = await pool.query("SELECT * FROM users WHERE email = ?", [normalizedEmail]);
-      let userRow = rows[0];
+      const userRow = rows[0];
 
       if (!userRow) {
-        const prefix = normalizedEmail.split("@")[0];
-        const displayName = prefix.charAt(0).toUpperCase() + prefix.slice(1);
-        const role = ADMIN_EMAILS.includes(normalizedEmail) ? "admin" : "student";
-        const id = "user_" + Date.now();
-        const passwordHash = await bcrypt.hash(password, 10);
-        const joinedDate = new Date().toLocaleDateString("en-GB", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric"
+        return res.status(404).json({
+          success: false,
+          message: "Account not found. Please create an account first."
         });
-        await pool.query(
-          "INSERT INTO users (id, name, email, gender, password_hash, role, joined_date) VALUES (?, ?, ?, ?, ?, ?, ?)",
-          [id, displayName, normalizedEmail, "Male", passwordHash, role, joinedDate]
-        );
-        userRow = {
-          id,
-          name: displayName,
-          email: normalizedEmail,
-          gender: "Male",
-          role,
-          courses_count: 0,
-          completed_count: 0,
-          quiz_score: "0/100",
-          learning_progress: "0%"
-        };
-      } else {
-        const match = await bcrypt.compare(password, userRow.password_hash);
-        if (!match) {
-          return res.status(401).json({ success: false, message: "Invalid email or password." });
-        }
+      }
+
+      const match = await bcrypt.compare(password, userRow.password_hash);
+      if (!match) {
+        return res.status(401).json({
+          success: false,
+          message: "Incorrect password. Please enter the same password you used when creating your account."
+        });
       }
 
       const user = {
@@ -200,27 +182,18 @@ exports.login = async (req, res) => {
     }
 
     // Fallback in-memory userStore
-    let user = registeredUsers.find((u) => u.email === normalizedEmail);
+    const user = registeredUsers.find((u) => u.email === normalizedEmail);
     if (!user) {
-      const emailPrefix = normalizedEmail.split("@")[0];
-      const displayName = emailPrefix.charAt(0).toUpperCase() + emailPrefix.slice(1);
-      user = {
-        id: "user_" + Date.now(),
-        name: displayName,
-        email: normalizedEmail,
-        password,
-        gender: "Male",
-        role: ADMIN_EMAILS.includes(normalizedEmail) ? "admin" : "student",
-        coursesCount: 0,
-        completedCount: 0,
-        quizScore: "0/100",
-        learningProgress: "0%",
-        status: "Active",
-        joinedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
-      };
-      registeredUsers.push(user);
-    } else if (user.password !== password) {
-      user.password = password;
+      return res.status(404).json({
+        success: false,
+        message: "Account not found. Please create an account first."
+      });
+    }
+    if (user.password !== password) {
+      return res.status(401).json({
+        success: false,
+        message: "Incorrect password. Please enter the same password you used when creating your account."
+      });
     }
 
     return res.status(200).json({

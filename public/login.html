@@ -432,7 +432,7 @@
       <p class="login-subtitle">Login to continue your learning</p>
 
       <!-- Login Form -->
-      <form id="loginForm" class="login-form-body" onsubmit="return handleLogin(event)" novalidate>
+      <form id="loginForm" class="login-form-body" novalidate>
 
         <!-- Email Address Field -->
         <div class="input-group">
@@ -582,85 +582,100 @@
         localStorage.removeItem('rememberedLoginEmail');
       }
 
+      function showLoginError(text) {
+        msgBox.style.display = 'block';
+        msgBox.style.background = 'rgba(127, 29, 29, 0.35)';
+        msgBox.style.color = '#fca5a5';
+        msgBox.style.border = '1px solid rgba(248, 113, 113, 0.5)';
+        msgBox.textContent = text;
+      }
+
+      const OWNER_EMAILS = ['rmohanbabu817@gmail.com', 'mohan@example.com', 'admin@learningpath.com'];
+      const isOwnerEmail = OWNER_EMAILS.includes(email);
+
       let loggedInUser = null;
+      let backendWrongPassword = false;
 
-      // 1. Attempt Backend API Login
+      // 1. Check local registered users list FIRST (matches Create Account password even on static hosts/APK)
+      let localUsers = [];
       try {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.success && data.user) {
-            loggedInUser = data.user;
-          }
-        }
+        localUsers = JSON.parse(localStorage.getItem('learningPathRegisteredUsers') || '[]');
       } catch (err) {
-        console.warn('Backend login non-blocking, checking local storage:', err);
+        localUsers = [];
       }
 
-      // 2. Check local registered users list
-      if (!loggedInUser) {
-        let localUsers = [];
-        try {
-          localUsers = JSON.parse(localStorage.getItem('learningPathRegisteredUsers') || '[]');
-        } catch (err) {
-          localUsers = [];
+      const foundLocal = localUsers.find(u => (u && u.email ? u.email.trim().toLowerCase() : '') === email);
+      if (foundLocal) {
+        if (foundLocal.password && foundLocal.password !== password) {
+          showLoginError('Incorrect password! Please enter the exact same password you created in Create Account.');
+          return false;
         }
-
-        const found = localUsers.find(u => (u.email || '').toLowerCase() === email);
-        if (found) {
-          loggedInUser = {
-            id: found.id || 'user_' + Date.now(),
-            name: found.name,
-            email: found.email,
-            gender: found.gender || 'Male',
-            role: found.role || 'student',
-            coursesCount: found.coursesCount != null ? found.coursesCount : 0,
-            completedCount: found.completedCount != null ? found.completedCount : 0,
-            quizScore: found.quizScore || '0/100',
-            learningProgress: found.learningProgress || '0%'
-          };
+        if (!foundLocal.password) {
+          showLoginError('Please complete Create Account with a password first.');
+          return false;
         }
-      }
-
-      // 3. If new student not yet registered anywhere, auto-provision so login NEVER fails
-      if (!loggedInUser) {
-        const emailPrefix = email.split('@')[0];
-        const displayName = emailPrefix.charAt(0).toUpperCase() + emailPrefix.slice(1);
         loggedInUser = {
-          id: 'user_' + Date.now(),
-          name: displayName,
-          email: email,
-          gender: 'Male',
-          role: 'student',
-          coursesCount: 0,
-          completedCount: 0,
-          quizScore: '0/100',
-          learningProgress: '0%'
+          id: foundLocal.id || 'user_' + Date.now(),
+          name: foundLocal.name,
+          email: foundLocal.email,
+          gender: foundLocal.gender || 'Male',
+          role: foundLocal.role || 'student',
+          coursesCount: foundLocal.coursesCount != null ? foundLocal.coursesCount : 0,
+          completedCount: foundLocal.completedCount != null ? foundLocal.completedCount : 0,
+          quizScore: foundLocal.quizScore || '0/100',
+          learningProgress: foundLocal.learningProgress || '0%'
         };
+      }
 
-        // Also register in backend in background
+      // 2. If not matched locally (or on a new device), verify via Backend API
+      if (!loggedInUser) {
         try {
-          fetch('/api/auth/register', {
+          const res = await fetch('/api/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: displayName,
-              email: email,
-              password: password,
-              gender: 'Male'
-            })
-          }).catch(() => {});
-        } catch (err) {}
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json().catch(() => null);
+          if (res.ok && data && data.success && data.user) {
+            loggedInUser = data.user;
+            if (data.token) {
+              localStorage.setItem('token', data.token);
+            }
+          } else if (res.status === 401) {
+            backendWrongPassword = true;
+          }
+        } catch (err) {
+          console.warn('Backend login check skipped (offline/static host):', err);
+        }
+      }
+
+      if (backendWrongPassword) {
+        showLoginError('Incorrect password! Please enter the exact same password you created in Create Account.');
+        return false;
+      }
+
+      // 3. Reject unregistered emails (except Owner email with Owner passcode fallback if not yet created locally)
+      if (!loggedInUser) {
+        if (isOwnerEmail && password === '2004') {
+          loggedInUser = {
+            id: 'owner_01',
+            name: 'R. Mohan Babu',
+            email: email,
+            gender: 'Male',
+            role: 'admin',
+            coursesCount: 12,
+            completedCount: 12,
+            quizScore: '100/100',
+            learningProgress: '100%'
+          };
+        } else {
+          showLoginError('Account not found. Please create an account first with your Email & Password.');
+          return false;
+        }
       }
 
       // Enforce Owner role for verified owner emails
-      const OWNER_EMAILS = ['rmohanbabu817@gmail.com', 'mohan@example.com', 'admin@learningpath.com'];
-      const isOwnerLogin = OWNER_EMAILS.includes((email || '').toLowerCase().trim());
-      if (isOwnerLogin) {
+      if (isOwnerEmail) {
         loggedInUser.role = 'admin';
         loggedInUser.name = 'R. Mohan Babu';
         localStorage.setItem('ownerAccessGranted', 'true');
@@ -669,7 +684,7 @@
         localStorage.removeItem('ownerAccessGranted');
       }
 
-      // 4. Save active session & sync to multi-user registry
+      // 4. Save active session & sync to multi-user registry (preserving password)
       localStorage.setItem('learningUser', JSON.stringify(loggedInUser));
       localStorage.setItem('accountCompleted', 'true');
       localStorage.setItem('lastCreatedUser', JSON.stringify({
@@ -679,9 +694,8 @@
       }));
 
       try {
-        let regUsers = JSON.parse(localStorage.getItem('learningPathRegisteredUsers') || '[]');
         const dummyEmailsToPurge = ["ravi@example.com", "ananya@example.com", "test@example.com", "demo@example.com"];
-        regUsers = regUsers.filter(u => {
+        let regUsers = localUsers.filter(u => {
           if (!u || !u.email) return false;
           const norm = (u.email || '').trim().toLowerCase();
           if (dummyEmailsToPurge.includes(norm)) return false;
@@ -689,12 +703,11 @@
           return true;
         });
 
-        const normEmail = (email || '').trim().toLowerCase();
-        const existingIdx = regUsers.findIndex(u => (u.email || '').trim().toLowerCase() === normEmail);
+        const existingIdx = regUsers.findIndex(u => (u.email || '').trim().toLowerCase() === email);
         if (existingIdx >= 0) {
-          regUsers[existingIdx] = { ...regUsers[existingIdx], ...loggedInUser };
+          regUsers[existingIdx] = { ...regUsers[existingIdx], ...loggedInUser, password: password };
         } else {
-          regUsers.push(loggedInUser);
+          regUsers.push({ ...loggedInUser, password: password });
         }
         localStorage.setItem('learningPathRegisteredUsers', JSON.stringify(regUsers));
       } catch (err) {}
@@ -720,10 +733,6 @@
       const form = document.getElementById('loginForm');
       if (form) {
         form.addEventListener('submit', handleLogin);
-      }
-      const submitBtn = document.getElementById('loginSubmitBtn');
-      if (submitBtn) {
-        submitBtn.addEventListener('click', handleLogin);
       }
       const backBtn = document.getElementById('bottomBackBtn');
       if (backBtn) {
