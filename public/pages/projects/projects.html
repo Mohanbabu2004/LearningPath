@@ -1665,9 +1665,9 @@ function moveShape(id: string, x: number, y: number) {
     </script>
 
 <script>
-    function checkLearningAccess() {
-        try {
-            if (localStorage.getItem('accountCompleted') === 'true') return true;
+    \ (localStorage.getItem('ownerAccessGranted') === 'true') return true;
+ (localStorage.getItem('accountCompleted') !== 'true') return false;
+ true; // 
             const user = JSON.parse(localStorage.getItem('learningUser') || 'null');
             if (user && (user.email || user.name || user.id)) return true;
             const lastCreated = JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');

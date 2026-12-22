@@ -399,14 +399,14 @@
 
     
     /* ========================================================
-       SIDEBAR DRAWER MENU - EXACT MATCH TO USER SCREENSHOT
+       REALISTIC COSMIC FROSTED GLASS SIDEBAR DRAWER
        ======================================================== */
     .nav-drawer-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.7);
-      backdrop-filter: blur(4px);
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
       z-index: 99998;
     }
 
@@ -419,14 +419,16 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 280px;
-      background: #060b1e;
-      border-right: 1px solid #131d42;
-      box-shadow: 15px 0 45px rgba(0, 0, 0, 0.75);
-      padding: 24px 16px 20px;
+      width: 296px;
+      background: linear-gradient(170deg, rgba(13, 18, 44, 0.94) 0%, rgba(6, 9, 24, 0.97) 100%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border-right: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: 20px 0 60px rgba(0, 0, 0, 0.78), inset -1px 0 0 rgba(255, 255, 255, 0.08);
+      padding: 20px 14px 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       z-index: 99999;
       transform: translateX(-100%);
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
@@ -448,9 +450,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 6px 16px;
-      border-bottom: 1px solid #131d42;
-      margin-bottom: 12px;
+      padding: 2px 6px 14px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+      margin-bottom: 4px;
     }
 
     .drawer-brand {
@@ -459,19 +461,40 @@
       gap: 10px;
       color: #ffffff;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 19px;
       text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .drawer-brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(147, 51, 234, 0.45);
+    }
+
+    .drawer-brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .drawer-close-btn {
-      background: #0c1432;
-      border: 1px solid #1c2752;
-      font-size: 18px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      font-size: 16px;
       color: #94a3b8;
       cursor: pointer;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -480,25 +503,60 @@
 
     .drawer-close-btn:hover {
       color: #ffffff;
-      background: #19275c;
-      border-color: #3b82f6;
+      background: rgba(139, 92, 246, 0.28);
+      border-color: #a855f7;
+    }
+
+    .drawer-status-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-status-chip.is-locked {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fcd34d;
+    }
+
+    .drawer-status-chip.is-student {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #6ee7b7;
+    }
+
+    .drawer-status-chip.is-owner {
+      background: linear-gradient(90deg, rgba(147, 51, 234, 0.28), rgba(56, 189, 248, 0.2));
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      color: #e9d5ff;
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.25);
     }
 
     .drawer-links-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex: 1;
     }
 
     .drawer-link {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 13px 18px;
-      border-radius: 12px;
-      color: #94a3b8;
-      font-size: 15.5px;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      font-size: 14.5px;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.18s ease;
@@ -506,49 +564,108 @@
     }
 
     .drawer-link:hover {
-      background: #0d1738;
+      background: rgba(139, 92, 246, 0.15);
+      border-color: rgba(168, 85, 247, 0.28);
       color: #ffffff;
-      transform: translateX(2px);
+      transform: translateX(3px);
     }
 
     .drawer-link.active {
-      background: #2563eb !important;
+      background: linear-gradient(90deg, #9333ea 0%, #6366f1 55%, #0ea5e9 100%) !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
       color: #ffffff !important;
       font-weight: 700 !important;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45) !important;
+      box-shadow: 0 8px 24px rgba(147, 51, 234, 0.42), 0 0 14px rgba(56, 189, 248, 0.22) !important;
     }
 
     .drawer-link-icon {
-      font-size: 18px;
-      width: 24px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #94a3b8;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .drawer-link:hover .drawer-link-icon {
+      background: rgba(139, 92, 246, 0.26);
+      border-color: rgba(192, 132, 252, 0.45);
+      color: #ffffff;
+    }
+
+    .drawer-link.active .drawer-link-icon {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+
+    .drawer-label {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drawer-lock-pill {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .drawer-link.is-locked {
+      opacity: 0.72;
+    }
+
+    .drawer-link.is-locked .drawer-lock-pill {
+      display: inline-flex;
+      align-items: center;
     }
 
     .drawer-link.drawer-logout {
-      color: #ff5268 !important;
+      color: #fb7185 !important;
       margin-top: auto !important;
-      padding-top: 14px;
+    }
+
+    .drawer-link.drawer-logout .drawer-link-icon {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.3);
+      color: #fb7185;
     }
 
     .drawer-link.drawer-logout:hover {
-      background: rgba(239, 68, 68, 0.12) !important;
-      color: #ff7b8d !important;
+      background: rgba(239, 68, 68, 0.14) !important;
+      border-color: rgba(248, 113, 113, 0.35) !important;
+      color: #fecdd3 !important;
     }
 
     .drawer-link.drawer-owner {
-      color: #64748b !important;
-      font-size: 13px !important;
-      padding: 8px 18px !important;
-      opacity: 0.85;
+      color: #a78bfa !important;
+      font-size: 13.5px !important;
+      background: rgba(139, 92, 246, 0.08);
+      border: 1px solid rgba(139, 92, 246, 0.24);
+    }
+
+    .drawer-link.drawer-owner .drawer-link-icon {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: rgba(168, 85, 247, 0.38);
+      color: #c084fc;
     }
 
     .drawer-link.drawer-owner:hover {
-      color: #94a3b8 !important;
-      background: transparent !important;
-      opacity: 1;
+      color: #ffffff !important;
+      background: rgba(139, 92, 246, 0.22) !important;
+      border-color: rgba(192, 132, 252, 0.5) !important;
     }
 
 
@@ -1405,59 +1522,73 @@
   <!-- Dark Sidebar Backdrop (Fixed Fullscreen) -->
   <div id="navDrawerBackdrop" class="nav-drawer-backdrop"></div>
 
-  <!-- Hamburger Sidebar Menu (Matching Screenshot: Home, Roadmap, Continue Learning, Quiz, Practice Coding, Projects, AI Tutor, Settings, Logout, Owner Access) -->
+  <!-- Realistic Cosmic Glass Sidebar Menu -->
   <aside id="navDrawerMenu" class="nav-drawer-menu" role="menu">
     <div class="drawer-header">
       <a href="index.html" class="drawer-brand">
-        <img src="assets/icons/learningpath-logo.png" alt="LearningPath" style="width: 24px; height: 24px; border-radius: 6px;">
-        <span>Learning<span style="color: #3b82f6;">Path</span></span>
+        <span class="drawer-brand-badge">
+          <img src="assets/icons/learningpath-logo.png" alt="LearningPath">
+        </span>
+        <span>Learning<span style="background: linear-gradient(135deg, #c084fc, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Path</span></span>
       </a>
       <button type="button" id="drawerCloseBtn" class="drawer-close-btn" aria-label="Close menu">✕</button>
     </div>
+
+    <a href="create-account.html" id="drawerStatusChip" class="drawer-status-chip is-locked">
+      🔒 Create Account to Unlock
+    </a>
+
     <div class="drawer-links-list">
       <a href="index.html" class="drawer-link active" role="menuitem">
-        <span class="drawer-link-icon">🏠</span>
-        <span>Home</span>
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        <span class="drawer-label">Home</span>
       </a>
-      <a href="pages/learning/roadmap.html" class="drawer-link" role="menuitem">
-        <span class="drawer-link-icon">🗺️</span>
-        <span>Roadmap</span>
+      <a href="pages/learning/roadmap.html" class="drawer-link drawer-gated" role="menuitem">
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>
+        <span class="drawer-label">Roadmap</span>
+        <span class="drawer-lock-pill">🔒</span>
       </a>
-      <a href="pages/learning/c.html" class="drawer-link" role="menuitem">
-        <span class="drawer-link-icon">▶</span>
-        <span>Continue Learning</span>
+      <a href="pages/learning/c.html" class="drawer-link drawer-gated" role="menuitem">
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+        <span class="drawer-label">Continue Learning</span>
+        <span class="drawer-lock-pill">🔒</span>
       </a>
-      <a href="pages/quiz/select-language.html" class="drawer-link" role="menuitem">
-        <span class="drawer-link-icon">📝</span>
-        <span>Quiz</span>
+      <a href="pages/quiz/select-language.html" class="drawer-link drawer-gated" role="menuitem">
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <span class="drawer-label">Quiz</span>
+        <span class="drawer-lock-pill">🔒</span>
       </a>
-      <a href="pages/practice/practice.html" class="drawer-link" role="menuitem">
-        <span class="drawer-link-icon">💻</span>
-        <span>Practice Coding</span>
+      <a href="pages/practice/practice.html" class="drawer-link drawer-gated" role="menuitem">
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        <span class="drawer-label">Practice Coding</span>
+        <span class="drawer-lock-pill">🔒</span>
       </a>
-      <a href="pages/projects/projects.html" class="drawer-link" role="menuitem">
-        <span class="drawer-link-icon">📁</span>
-        <span>Projects</span>
+      <a href="pages/projects/projects.html" class="drawer-link drawer-gated" role="menuitem">
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="drawer-label">Projects</span>
+        <span class="drawer-lock-pill">🔒</span>
       </a>
-      <a href="pages/dashboard/home.html#ai-tutor" class="drawer-link" role="menuitem">
-        <span class="drawer-link-icon">🤖</span>
-        <span>AI Tutor</span>
+      <a href="pages/dashboard/home.html#ai-tutor" class="drawer-link drawer-gated" role="menuitem">
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></span>
+        <span class="drawer-label">AI Tutor</span>
+        <span class="drawer-lock-pill">🔒</span>
       </a>
-      <a href="pages/dashboard/settings.html" class="drawer-link" role="menuitem">
-        <span class="drawer-link-icon">⚙️</span>
-        <span>Settings</span>
+      <a href="pages/dashboard/settings.html" class="drawer-link drawer-gated" role="menuitem">
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span class="drawer-label">Settings</span>
+        <span class="drawer-lock-pill">🔒</span>
       </a>
       <a href="pages/admin/dashboard.html" id="ownerAdminDrawerLink" class="drawer-link" role="menuitem" style="display: none; color: #c084fc;">
-        <span class="drawer-link-icon">👑</span>
-        <span>Owner Admin Panel</span>
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg></span>
+        <span class="drawer-label">Owner Admin Panel</span>
       </a>
       <a href="index.html" id="drawerLogoutLink" class="drawer-link drawer-logout" role="menuitem">
-        <span class="drawer-link-icon">🚪</span>
-        <span>Logout</span>
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+        <span class="drawer-label">Logout</span>
       </a>
-      <a href="javascript:void(0)" onclick="unlockOwnerMobile()" class="drawer-link drawer-owner" role="menuitem" title="Owner Mobile Access">
-        <span class="drawer-link-icon">🔐</span>
-        <span>Owner Mobile Access</span>
+      <a href="javascript:void(0)" onclick="unlockOwnerMobile()" id="ownerMobileAccessLink" class="drawer-link drawer-owner" role="menuitem" title="Owner Mobile Access">
+        <span class="drawer-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <span class="drawer-label">Owner Mobile Access</span>
       </a>
     </div>
   </aside>
@@ -1998,9 +2129,34 @@
       const profileBtn = document.getElementById('userProfileBtn');
       const ownerAdminLink = document.getElementById('ownerAdminDrawerLink');
       const logoutLink = document.getElementById('drawerLogoutLink');
+      const statusChip = document.getElementById('drawerStatusChip');
+      const ownerMobileLink = document.getElementById('ownerMobileAccessLink');
 
       if (ownerAdminLink) {
         ownerAdminLink.style.display = owner ? 'flex' : 'none';
+      }
+      document.querySelectorAll('#navDrawerMenu .drawer-gated').forEach(link => {
+        link.classList.toggle('is-locked', !authed);
+      });
+      if (statusChip) {
+        statusChip.classList.remove('is-locked', 'is-student', 'is-owner');
+        if (owner) {
+          statusChip.classList.add('is-owner');
+          statusChip.href = 'pages/admin/dashboard.html';
+          statusChip.textContent = '👑 Owner Full Access Active';
+        } else if (authed) {
+          statusChip.classList.add('is-student');
+          statusChip.href = 'pages/dashboard/home.html';
+          statusChip.textContent = '✓ Account Active — All Unlocked';
+        } else {
+          statusChip.classList.add('is-locked');
+          statusChip.href = 'create-account.html';
+          statusChip.textContent = '🔒 Create Account to Unlock';
+        }
+      }
+      if (ownerMobileLink) {
+        const lbl = ownerMobileLink.querySelector('.drawer-label');
+        if (lbl) lbl.textContent = owner ? 'Owner Access Active ✓' : 'Owner Mobile Access';
       }
       if (profileBtn) {
         if (owner) {
@@ -2104,7 +2260,8 @@
             e.preventDefault();
             e.stopPropagation();
             toggleNavDrawer(true);
-            const spanText = link.querySelector('span:last-child') ? link.querySelector('span:last-child').textContent.trim() : link.textContent.trim();
+            const labelEl = link.querySelector('.drawer-label');
+            const spanText = labelEl ? labelEl.textContent.trim() : link.textContent.trim();
             showAccountNotCompleted(spanText);
           }
         });
