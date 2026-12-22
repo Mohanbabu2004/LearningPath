@@ -628,7 +628,7 @@
             </span>
             <div class="input-field-body">
               <label for="password" class="field-tag-label">Password</label>
-              <input id="password" name="password" type="password" placeholder="••••••••••••" autocomplete="new-password" required>
+              <input id="password" name="password" type="password" placeholder="••••••••" maxlength="8" autocomplete="new-password" required>
             </div>
             <button type="button" class="eye-toggle-btn show-password" data-target="password" aria-label="Show password">👁</button>
           </div>
@@ -640,7 +640,7 @@
             </span>
             <div class="input-field-body">
               <label for="confirmPassword" class="field-tag-label">Confirm Password</label>
-              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="••••••••••••" autocomplete="new-password" required>
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="••••••••" maxlength="8" autocomplete="new-password" required>
             </div>
             <button type="button" class="eye-toggle-btn show-password" data-target="confirmPassword" aria-label="Show confirm password">👁</button>
           </div>
@@ -651,7 +651,7 @@
         <div class="password-rules-box" aria-live="polite">
           <div class="rule-item-row" id="ruleLength">
             <span class="rule-check-circle">✔</span>
-            <span>At least 8 characters</span>
+            <span>Exactly 8 characters</span>
           </div>
           <div class="rule-item-row" id="ruleNumber">
             <span class="rule-check-circle">✔</span>

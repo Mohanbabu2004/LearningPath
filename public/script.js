@@ -105,7 +105,7 @@ function initSignup() {
   function checkPasswordRules(value) {
     const val = value || "";
     return {
-      length: val.length >= 8,
+      length: val.length === 8,
       number: /[0-9]/.test(val),
       special: /[^A-Za-z0-9\s]/.test(val),
       upper: /[A-Z]/.test(val)
@@ -127,12 +127,20 @@ function initSignup() {
   }
 
   if (password) {
-    password.addEventListener("input", updatePasswordRules);
+    password.addEventListener("input", function () {
+      if (password.value.length > 8) {
+        password.value = password.value.slice(0, 8);
+      }
+      updatePasswordRules();
+    });
     updatePasswordRules();
   }
 
   if (confirmPassword) {
     confirmPassword.addEventListener("input", function () {
+      if (confirmPassword.value.length > 8) {
+        confirmPassword.value = confirmPassword.value.slice(0, 8);
+      }
       if (message && message.textContent && message.textContent.includes("match")) {
         message.textContent = "";
       }
@@ -169,10 +177,10 @@ function initSignup() {
       return;
     }
 
-    if (passVal.length < 6) {
+    if (!updatePasswordRules()) {
       if (message) {
         message.style.color = "#ef4444";
-        message.textContent = "Password must be at least 6 characters long.";
+        message.textContent = "Password must be exactly 8 characters with a number, special character, and capital letter.";
       }
       if (password) password.focus();
       return;
