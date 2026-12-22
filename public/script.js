@@ -72,14 +72,18 @@ function initSignup() {
 
   if (genderSelect && genderDisplay) {
     genderSelect.addEventListener("change", function () {
-      genderDisplay.textContent = genderSelect.value;
+      const val = genderSelect.value;
+      genderDisplay.textContent = val || "Select Option";
+      genderDisplay.classList.toggle("is-placeholder", !val);
     });
     genderSelect.addEventListener("input", function () {
-      genderDisplay.textContent = genderSelect.value;
+      const val = genderSelect.value;
+      genderDisplay.textContent = val || "Select Option";
+      genderDisplay.classList.toggle("is-placeholder", !val);
     });
   }
 
-  if (genderCard && genderSelect) {
+  if (genderCard && genderSelect && !document.getElementById("genderDropdown")) {
     genderCard.addEventListener("click", function (e) {
       if (e.target !== genderSelect) {
         if (typeof genderSelect.showPicker === "function") {
@@ -184,15 +188,14 @@ function initSignup() {
     }
 
     const genderEl = document.getElementById("gender");
-    const selectedGender = genderEl ? genderEl.value.trim() : "Male";
+    const selectedGender = genderEl ? genderEl.value.trim() : "";
 
-    if (genderEl && !selectedGender) {
+    if (!selectedGender) {
       if (message) {
         message.style.color = "#ef4444";
-        message.textContent = "Please select your gender.";
+        message.textContent = "Please select your gender option.";
       }
-      const genderCardEl = document.getElementById("genderCard");
-      if (genderCardEl) genderCardEl.focus();
+      if (genderCard) genderCard.focus();
       return;
     }
 
