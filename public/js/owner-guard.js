@@ -197,6 +197,37 @@
     return false;
   }
 
+  function applyDynamicUserUI() {
+    var owner = isOwnerActive();
+    var completed = isAccountCompleted();
+    var user = getActiveUser();
+    var displayName = 'Guest';
+    var avatarChar = '🔒';
+
+    if (owner) {
+      displayName = (user && user.name && !/^student$/i.test(user.name)) ? user.name : 'R. Mohan Babu';
+      avatarChar = '👑';
+    } else if (completed && user && (user.name || user.fullName || user.email)) {
+      displayName = (user.name || user.fullName || user.email.split('@')[0]).trim();
+      avatarChar = displayName.charAt(0).toUpperCase();
+    }
+
+    ['topbarUserName', 'screen7UserName', 'topNavUserName'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = displayName;
+    });
+
+    ['topbarAvatar', 'screen7Avatar'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = avatarChar;
+    });
+
+    var welcomeEl = document.getElementById('userWelcomeTitle');
+    if (welcomeEl) {
+      welcomeEl.textContent = completed || owner ? 'Welcome, ' + displayName + '!' : 'Welcome, Learner!';
+    }
+  }
+
   window.LPAuth = {
     OWNER_EMAILS: OWNER_EMAILS,
     getActiveUser: getActiveUser,
@@ -206,7 +237,8 @@
     grantOwnerSession: grantOwnerSession,
     clearSession: clearSession,
     openOwnerModal: openOwnerModal,
-    enforceOwnerOnlyPage: enforceOwnerOnlyPage
+    enforceOwnerOnlyPage: enforceOwnerOnlyPage,
+    applyDynamicUserUI: applyDynamicUserUI
   };
 
   window.unlockOwnerMobile = function () {

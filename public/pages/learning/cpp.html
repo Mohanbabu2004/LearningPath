@@ -920,8 +920,8 @@
         <div class="topbar-right">
             <a href="roadmap.html" style="color: #94a3b8; text-decoration: none; font-size: 13.5px; font-weight: 600;">🗺️ Roadmap</a>
             <div class="user-profile-badge" onclick="location.href='../dashboard/profile.html'">
-                <div class="avatar-circle" id="topbarAvatar">M</div>
-                <span style="font-size: 13.5px; font-weight: 600;" id="topbarUserName">Mohan</span>
+                <div class="avatar-circle" id="topbarAvatar">🔒</div>
+                <span style="font-size: 13.5px; font-weight: 600;" id="topbarUserName">Guest</span>
             </div>
         </div>
     </header>
@@ -1129,20 +1129,21 @@
             hi: "हिन्दी (Hindi)"
         };
 
-        \ (localStorage.getItem('ownerAccessGranted') === 'true') return true;
- (localStorage.getItem('accountCompleted') !== 'true') return false;
- true; // 
-                const user = JSON.parse(localStorage.getItem('learningUser') || 'null');
-                if (user && (user.email || user.name || user.id)) return true;
-                const lastCreated = JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');
-                if (lastCreated && (lastCreated.email || lastCreated.name)) return true;
-                const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
-                if (currentUser && (currentUser.email || currentUser.name || currentUser.fullName)) return true;
-                const token = localStorage.getItem('token') || localStorage.getItem('authToken');
-                if (token) return true;
-            } catch(e) {}
-            return false;
-        }
+        function checkLearningAccess() {
+    try {
+        if (localStorage.getItem('ownerAccessGranted') === 'true') return true;
+        if (localStorage.getItem('accountCompleted') !== 'true') return false;
+        const user = JSON.parse(localStorage.getItem('learningUser') || 'null');
+        if (user && (user.email || user.name || user.id)) return true;
+        const lastCreated = JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');
+        if (lastCreated && (lastCreated.email || lastCreated.name)) return true;
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        if (currentUser && (currentUser.email || currentUser.name || currentUser.fullName)) return true;
+        const token = localStorage.getItem('token') || localStorage.getItem('authToken');
+        if (token) return true;
+    } catch (e) {}
+    return false;
+}
 
         document.addEventListener("DOMContentLoaded", () => {
             if (!checkLearningAccess()) {
@@ -1157,13 +1158,32 @@
         });
 
         function initUserBadge() {
-            const raw = localStorage.getItem("currentUser") || localStorage.getItem("user");
+            const nameEl = document.getElementById("topbarUserName");
+            const avEl = document.getElementById("topbarAvatar");
+            const isOwner = localStorage.getItem("ownerAccessGranted") === "true";
+            const completed = localStorage.getItem("accountCompleted") === "true";
+            const raw = localStorage.getItem("learningUser") || localStorage.getItem("currentUser") || localStorage.getItem("user");
+            if (!isOwner && !completed) {
+                if (nameEl) nameEl.textContent = "Guest";
+                if (avEl) avEl.textContent = "🔒";
+                return;
+            }
+            if (isOwner) {
+                let ownerName = "R. Mohan Babu";
+                try {
+                    const u = raw ? JSON.parse(raw) : null;
+                    if (u && (u.name || u.fullName)) ownerName = u.name || u.fullName;
+                } catch(e) {}
+                if (nameEl) nameEl.textContent = ownerName.split(" ")[0];
+                if (avEl) avEl.textContent = "👑";
+                return;
+            }
             if (raw) {
                 try {
                     const u = JSON.parse(raw);
-                    const name = u.fullName || u.name || "Student";
-                    document.getElementById("topbarUserName").textContent = name.split(" ")[0];
-                    document.getElementById("topbarAvatar").textContent = name.charAt(0).toUpperCase();
+                    const name = (u.fullName || u.name || "Learner").trim();
+                    if (nameEl) nameEl.textContent = name.split(" ")[0];
+                    if (avEl) avEl.textContent = name.charAt(0).toUpperCase();
                 } catch(e) {}
             }
         }

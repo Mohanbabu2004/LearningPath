@@ -344,20 +344,21 @@
 
 
 <script>
-    \ (localStorage.getItem('ownerAccessGranted') === 'true') return true;
- (localStorage.getItem('accountCompleted') !== 'true') return false;
- true; // 
-            const user = JSON.parse(localStorage.getItem('learningUser') || 'null');
-            if (user && (user.email || user.name || user.id)) return true;
-            const lastCreated = JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');
-            if (lastCreated && (lastCreated.email || lastCreated.name)) return true;
-            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
-            if (currentUser && (currentUser.email || currentUser.name || currentUser.fullName)) return true;
-            const token = localStorage.getItem('token') || localStorage.getItem('authToken');
-            if (token) return true;
-        } catch(e) {}
-        return false;
-    }
+    function checkLearningAccess() {
+    try {
+        if (localStorage.getItem('ownerAccessGranted') === 'true') return true;
+        if (localStorage.getItem('accountCompleted') !== 'true') return false;
+        const user = JSON.parse(localStorage.getItem('learningUser') || 'null');
+        if (user && (user.email || user.name || user.id)) return true;
+        const lastCreated = JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');
+        if (lastCreated && (lastCreated.email || lastCreated.name)) return true;
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        if (currentUser && (currentUser.email || currentUser.name || currentUser.fullName)) return true;
+        const token = localStorage.getItem('token') || localStorage.getItem('authToken');
+        if (token) return true;
+    } catch (e) {}
+    return false;
+}
 
     (function() {
         function verifyAuth() {

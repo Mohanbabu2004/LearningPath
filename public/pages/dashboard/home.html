@@ -676,8 +676,8 @@
         <div class="topbar-right">
             <span class="bell-btn" title="Notifications">🔔</span>
             <div class="user-profile-badge" onclick="location.href='profile.html'">
-                <div class="avatar-circle" id="topbarAvatar">M</div>
-                <span class="user-name-text" id="topbarUserName">Mohan</span>
+                <div class="avatar-circle" id="topbarAvatar">🔒</div>
+                <span class="user-name-text" id="topbarUserName">Guest</span>
                 <span class="arrow-icon">➔</span>
             </div>
         </div>
@@ -705,7 +705,7 @@
 
             <div class="welcome-header">
                 <div>
-                    <h1 id="userWelcomeTitle">Welcome, Mohan!</h1>
+                    <h1 id="userWelcomeTitle">Welcome!</h1>
                     <p id="userWelcomeSubtitle">Continue your learning journey</p>
                 </div>
             </div>
@@ -955,7 +955,8 @@
             }
 
             // 1. Dynamic Welcome Greeting for any user who creates account or logs in
-            const userName = (currentUser && currentUser.name) ? currentUser.name : "Mohan";
+            const isOwnerFlag = localStorage.getItem("ownerAccessGranted") === "true";
+            const userName = (currentUser && currentUser.name) ? currentUser.name : (isOwnerFlag ? "Mohan" : "Learner");
             const initial = userName.charAt(0).toUpperCase();
 
             const welcomeTitle = document.getElementById("userWelcomeTitle");
