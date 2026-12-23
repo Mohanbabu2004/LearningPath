@@ -79,9 +79,10 @@
     body.landing-page {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background:
-        radial-gradient(circle at 12% 72%, rgba(124, 58, 237, 0.34) 0%, transparent 48%),
-        radial-gradient(circle at 86% 24%, rgba(37, 99, 235, 0.25) 0%, transparent 46%),
-        linear-gradient(135deg, #070a19 0%, #0b0f26 52%, #130b2e 100%);
+        radial-gradient(circle at 12% 72%, rgba(236, 72, 153, 0.24) 0%, transparent 44%),
+        radial-gradient(circle at 46% 18%, rgba(139, 92, 246, 0.28) 0%, transparent 46%),
+        radial-gradient(circle at 86% 24%, rgba(6, 182, 212, 0.24) 0%, transparent 46%),
+        linear-gradient(135deg, #070a19 0%, #0b1028 50%, #150b33 100%);
       color: var(--text-dark);
       min-height: 100vh;
       display: flex;
@@ -92,13 +93,13 @@
     /* TOP NAVBAR: Left (Website Name), Right (Search, Theme, Bell, Profile) */
     .top-header-navbar {
       width: 100%;
-      background: rgba(8, 11, 26, 0.88);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+      background: rgba(8, 11, 28, 0.86);
+      backdrop-filter: blur(20px) saturate(150%);
+      border-bottom: 1px solid rgba(192, 132, 252, 0.34);
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 28px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(56, 189, 248, 0.16);
     }
 
     .navbar-inner-wrap {
@@ -179,15 +180,15 @@
     .logo-cap-badge {
       width: 38px;
       height: 38px;
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
-      border: 1.5px solid rgba(192, 132, 252, 0.5);
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 52%, #06b6d4 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       padding: 3px;
-      box-shadow: 0 0 18px rgba(147, 51, 234, 0.48);
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.42), 0 0 12px rgba(6, 182, 212, 0.32);
     }
     .logo-cap-badge img {
       width: 100%;
@@ -201,7 +202,7 @@
     }
 
     .brand-name-path {
-      background: linear-gradient(135deg, #c084fc, #8b5cf6);
+      background: linear-gradient(135deg, #f472b6 0%, #c084fc 52%, #38bdf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -290,7 +291,7 @@
     }
 
     .search-symbol-btn {
-      background: linear-gradient(135deg, #9333ea, #6366f1);
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
       border: none;
       color: #ffffff;
       width: 32px;
@@ -303,7 +304,7 @@
       cursor: pointer;
       transition: all 0.2s ease;
       flex-shrink: 0;
-      box-shadow: 0 0 12px rgba(147, 51, 234, 0.45);
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
     }
 
     .search-symbol-btn:hover {
@@ -687,7 +688,7 @@
       justify-content: space-between;
     }
 
-    /* FULL-BLEED COSMIC HERO SECTION (Matching Reference Format) */
+    /* FULL-BLEED COLORFUL COSMIC HERO SECTION */
     .hero-split-grid {
       position: relative;
       overflow: hidden;
@@ -696,8 +697,9 @@
       align-items: center;
       padding: clamp(32px, 4.5vw, 56px) clamp(24px, 4.2vw, 64px);
       background:
-        radial-gradient(circle at 12% 92%, rgba(139, 92, 246, 0.48) 0%, transparent 45%),
-        linear-gradient(125deg, #070a1c 0%, #0d122d 52%, #190d3a 100%);
+        radial-gradient(circle at 12% 88%, rgba(236, 72, 153, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 36% 14%, rgba(6, 182, 212, 0.22) 0%, transparent 42%),
+        linear-gradient(125deg, #070a1c 0%, #0e1333 52%, #1e1042 100%);
       border: none;
       border-radius: 0;
     }
@@ -714,8 +716,9 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 12% 96%, rgba(139, 92, 246, 0.42) 0%, transparent 42%),
-        linear-gradient(92deg, #070a1c 0%, rgba(9, 13, 34, 0.94) 34%, rgba(12, 16, 40, 0.46) 54%, rgba(12, 14, 34, 0.08) 100%);
+        radial-gradient(circle at 10% 90%, rgba(236, 72, 153, 0.26) 0%, transparent 40%),
+        radial-gradient(circle at 30% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 38%),
+        linear-gradient(92deg, #070a1c 0%, rgba(9, 13, 36, 0.9) 32%, rgba(12, 16, 40, 0.38) 52%, rgba(12, 14, 34, 0.04) 100%);
       pointer-events: none;
     }
 
@@ -723,9 +726,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 82% center;
+      object-position: 78% center;
       display: block;
       cursor: pointer;
+      filter: saturate(1.12) contrast(1.03);
     }
 
     .hero-left-col {
@@ -743,14 +747,14 @@
       gap: 8px;
       padding: 7px 18px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.16));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(192, 132, 252, 0.48);
       color: #f8fafc;
       font-size: 13.5px;
       font-weight: 700;
       width: fit-content;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.28);
     }
 
     .hero-title-group {
@@ -766,7 +770,7 @@
     }
 
     .hero-brand-path {
-      background: linear-gradient(135deg, #a855f7 0%, #8b5cf6 60%, #7c3aed 100%);
+      background: linear-gradient(135deg, #f472b6 0%, #c084fc 45%, #38bdf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -782,11 +786,14 @@
     }
 
     .hero-sub-headline .highlight-blue {
-      color: #38bdf8;
+      background: linear-gradient(120deg, #22d3ee 0%, #34d399 55%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       position: relative;
       display: inline-block;
       font-style: italic;
-      text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.42));
     }
 
     .easy-way-underline {
@@ -819,7 +826,7 @@
     .btn-create-acc {
       padding: 13px 28px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #9333ea 0%, #6366f1 52%, #38bdf8 100%);
+      background: linear-gradient(95deg, #ec4899 0%, #8b5cf6 48%, #06b6d4 100%);
       color: #ffffff;
       font-size: 15px;
       font-weight: 700;
@@ -827,22 +834,23 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      box-shadow: 0 8px 26px rgba(147, 51, 234, 0.45), 0 0 18px rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.42), 0 0 20px rgba(6, 182, 212, 0.34);
       transition: all 0.22s ease;
     }
 
     .btn-create-acc:hover {
       filter: brightness(1.08);
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(147, 51, 234, 0.6);
+      box-shadow: 0 14px 36px rgba(236, 72, 153, 0.56), 0 0 28px rgba(56, 189, 248, 0.45);
     }
 
     .btn-login-white {
       padding: 12px 30px;
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(56, 189, 248, 0.72);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(12px);
       color: #ffffff;
       font-size: 15px;
       font-weight: 700;
@@ -851,13 +859,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 18px rgba(6, 182, 212, 0.22);
     }
 
     .btn-login-white:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
+      border-color: #7dd3fc;
       transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
     }
 
     /* Feature Highlights Single-Row Frosted Glass Bar */
@@ -865,13 +874,13 @@
       display: inline-flex;
       align-items: center;
       gap: 22px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(139, 92, 246, 0.12), rgba(6, 182, 212, 0.09));
+      backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(192, 132, 252, 0.34);
       border-radius: 22px;
       padding: 15px 24px;
       margin-top: 18px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), 0 0 24px rgba(139, 92, 246, 0.16);
       width: fit-content;
       max-width: 100%;
     }
@@ -901,10 +910,10 @@
       font-size: 15px;
       flex-shrink: 0;
     }
-    .capsule-icon-circle.green { background: #10b981; box-shadow: 0 0 14px rgba(16, 185, 129, 0.5); }
-    .capsule-icon-circle.orange { background: #f97316; box-shadow: 0 0 14px rgba(249, 115, 22, 0.5); }
-    .capsule-icon-circle.gold { background: #9333ea; box-shadow: 0 0 14px rgba(147, 51, 234, 0.5); }
-    .capsule-icon-circle.purple { background: #6366f1; box-shadow: 0 0 14px rgba(99, 102, 241, 0.5); }
+    .capsule-icon-circle.green { background: linear-gradient(135deg, #34d399, #059669); box-shadow: 0 0 16px rgba(16, 185, 129, 0.55); }
+    .capsule-icon-circle.orange { background: linear-gradient(135deg, #fb923c, #f43f5e); box-shadow: 0 0 16px rgba(244, 63, 94, 0.55); }
+    .capsule-icon-circle.gold { background: linear-gradient(135deg, #c084fc, #6366f1); box-shadow: 0 0 16px rgba(168, 85, 247, 0.55); }
+    .capsule-icon-circle.purple { background: linear-gradient(135deg, #38bdf8, #8b5cf6); box-shadow: 0 0 16px rgba(56, 189, 248, 0.55); }
 
     .capsule-text {
       display: flex;
@@ -953,7 +962,10 @@
     }
 
     .popular-title-col h2 .purple-highlight {
-      color: #c084fc;
+      background: linear-gradient(135deg, #f472b6 0%, #c084fc 52%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .popular-title-col .popular-subtitle {
@@ -1742,10 +1754,10 @@
 
       <!-- Full-Bleed Blended Cosmic Hero Artwork -->
       <div class="hero-bg-layer">
-        <img src="assets/images/home-hero-dark.jpg"
-             alt="Student learning coding on laptop with interactive course editor and progress"
+        <img src="assets/images/home-hero-colorful.jpg"
+             alt="Developer coding on laptop with colorful holographic code screens and glowing studio lights"
              class="hero-illustration-banner"
-             onerror="this.src='assets/images/home-hero-illustration-v2.png'">
+             onerror="this.src='assets/images/home-hero-dark.jpg'">
       </div>
     </section>
 
