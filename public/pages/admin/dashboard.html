@@ -648,7 +648,10 @@
 
             let users = [];
             try {
-                const res = await fetch('/api/admin/users');
+                const token = localStorage.getItem('token') || localStorage.getItem('authToken') || '';
+                const res = await fetch('/api/admin/users', {
+                    headers: token ? { 'Authorization': 'Bearer ' + token } : {}
+                });
                 const data = await res.json();
                 if (data.success && data.users) {
                     users = data.users;
@@ -663,7 +666,7 @@
                 localUsers = JSON.parse(localStorage.getItem('learningPathRegisteredUsers') || '[]');
             } catch (e) {}
 
-            const dummyEmailsToPurge = ["ravi@example.com", "ananya@example.com", "test@example.com", "demo@example.com"];
+            const dummyEmailsToPurge = ["ganesh@gmail.com", "ravi@example.com", "ananya@example.com", "test@example.com", "demo@example.com"];
 
             localUsers.forEach(lu => {
                 if (!lu || !lu.email) return;
@@ -696,17 +699,17 @@
                 }
             });
 
-            // Always ensure Mohan Babu (creator) is present
-            if (!uniqueMap.has('mohan@example.com')) {
-                uniqueMap.set('mohan@example.com', {
-                    name: 'Mohan Babu',
-                    email: 'mohan@example.com',
-                    gender: 'Male',
+            // Ensure active creator is present if not yet in list
+            if (activeCreator && activeCreator.email && !uniqueMap.has(String(activeCreator.email).toLowerCase())) {
+                uniqueMap.set(String(activeCreator.email).toLowerCase(), {
+                    name: activeCreator.name || 'R. Mohan Babu',
+                    email: activeCreator.email,
+                    gender: activeCreator.gender || 'Male',
                     role: 'admin',
-                    quizScore: '72/100',
+                    quizScore: '100/100',
                     result: 'PASS',
                     status: 'Active',
-                    joinedDate: '08 Oct 2026'
+                    joinedDate: 'Owner'
                 });
             }
 

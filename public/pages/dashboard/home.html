@@ -905,36 +905,37 @@
             <section id="ownerUsersSection" class="owner-section">
                 <div class="owner-header-bar">
                     <div class="owner-title-group">
-                        <h2>👑 Registered Students & Users</h2>
+                        <h2>👑 Registered People &amp; Platform Status</h2>
                         <span class="owner-badge">Owner View Only</span>
                     </div>
                     <div>
-                        <input type="text" id="ownerUserSearch" placeholder="🔍 Search registered users..." class="owner-search-input">
+                        <input type="text" id="ownerUserSearch" placeholder="🔍 Search completed accounts..." class="owner-search-input">
                     </div>
                 </div>
 
                 <div class="owner-stats-pills">
+                    <div class="owner-stat-pill">Platform Status: <strong id="ownerWorkingStatus" style="color: #34d399;">● Checking...</strong></div>
+                    <div class="owner-stat-pill">Completed People Accounts: <strong id="ownerStudentCount">0</strong></div>
                     <div class="owner-stat-pill">Total Registered: <strong id="ownerTotalCount">0</strong></div>
-                    <div class="owner-stat-pill">Active Students: <strong id="ownerStudentCount">0</strong></div>
-                    <div class="owner-stat-pill">Admin / Owner: <strong id="ownerAdminCount">1</strong></div>
+                    <div class="owner-stat-pill">Owner: <strong id="ownerAdminCount">1</strong></div>
                 </div>
 
                 <div class="owner-table-wrapper">
                     <table class="owner-table">
                         <thead>
                             <tr>
-                                <th>User / Student</th>
+                                <th>User / People</th>
                                 <th>Email</th>
                                 <th>Gender</th>
                                 <th>Role</th>
+                                <th>Create Account</th>
                                 <th>Joined Date</th>
-                                <th>Quiz Score</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
                         <tbody id="ownerUsersTableBody">
                             <tr>
-                                <td colspan="7" style="text-align: center; color: #94a3b8; padding: 20px;">Loading registered users...</td>
+                                <td colspan="7" style="text-align: center; color: #94a3b8; padding: 20px;">Loading completed accounts...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1141,22 +1142,26 @@
 
             const ownerAdminSide = document.getElementById("ownerDashboardSidebarLink");
             if (ownerAdminSide) {
-                ownerAdminSide.style.display = isOwner ? "block" : "none";
+                if (isOwner) {
+                    ownerAdminSide.style.display = "block";
+                } else {
+                    ownerAdminSide.remove();
+                }
             }
 
             const ownerSection = document.getElementById("ownerUsersSection");
             if (!ownerSection) return;
 
             if (!isOwner) {
-                // If regular student (e.g. Ramesh) -> keep Owner Section hidden
-                ownerSection.style.display = "none";
+                // Other people / public must NEVER see Owner views, counts, or other users' accounts
+                ownerSection.remove();
                 return;
             }
 
             // If Website Owner -> display Owner Section
             ownerSection.style.display = "block";
 
-            // Load and render all registered users
+            // Load live platform status & completed accounts
             renderOwnerUsersList();
         }
 
@@ -1165,28 +1170,62 @@
             const totalCountEl = document.getElementById("ownerTotalCount");
             const studentCountEl = document.getElementById("ownerStudentCount");
             const adminCountEl = document.getElementById("ownerAdminCount");
+            const workingEl = document.getElementById("ownerWorkingStatus");
             const searchInput = document.getElementById("ownerUserSearch");
+
+            const FAKE_SEEDS = new Set(["ganesh@gmail.com", "ravi@example.com", "ananya@example.com", "test@example.com", "demo@example.com"]);
+            const OWNER_EMAILS = ["rmohanbabu817@gmail.com", "mohan@example.com", "admin@learningpath.com"];
+
+            // Check live platform health for Owner
+            if (workingEl) {
+                try {
+                    const statusRes = await fetch("/api/status");
+                    const statusData = await statusRes.json().catch(() => null);
+                    if (statusRes.ok && statusData && statusData.success) {
+                        workingEl.textContent = "● Working Live (" + (statusData.database === "mysql" ? "MySQL" : "Active") + ")";
+                        workingEl.style.color = "#34d399";
+                    } else {
+                        workingEl.textContent = "● Offline Mode";
+                        workingEl.style.color = "#fbbf24";
+                    }
+                } catch (e) {
+                    workingEl.textContent = "● Offline / Static Mode";
+                    workingEl.style.color = "#fbbf24";
+                }
+            }
 
             let allUsers = [];
 
-            // 1. Fetch from LocalStorage
+            // 1. Fetch completed accounts from LocalStorage (purge fake dummy accounts)
             try {
                 const stored = JSON.parse(localStorage.getItem("learningPathRegisteredUsers") || "[]");
                 if (Array.isArray(stored)) {
-                    allUsers = stored.filter(u => u && u.email);
+                    allUsers = stored.filter(u => {
+                        if (!u || !u.email) return false;
+                        const norm = String(u.email).trim().toLowerCase();
+                        if (FAKE_SEEDS.has(norm)) return false;
+                        if (u.accountCompleted === false) return false;
+                        return true;
+                    });
                 }
             } catch (e) {
                 allUsers = [];
             }
 
-            // 2. Fetch from Backend /api/admin/users
+            // 2. Fetch real users from protected Backend /api/admin/users using Owner JWT
             try {
-                const res = await fetch("/api/admin/users");
+                const token = localStorage.getItem("token") || localStorage.getItem("authToken") || "";
+                const headers = token ? { "Authorization": "Bearer " + token } : {};
+                const res = await fetch("/api/admin/users", { headers });
                 if (res.ok) {
                     const data = await res.json();
                     if (data && Array.isArray(data.users)) {
                         data.users.forEach(bUser => {
-                            const exists = allUsers.some(u => (u.email || "").toLowerCase() === (bUser.email || "").toLowerCase());
+                            if (!bUser || !bUser.email) return;
+                            const norm = String(bUser.email).trim().toLowerCase();
+                            if (FAKE_SEEDS.has(norm)) return;
+                            if (bUser.accountCompleted === false) return;
+                            const exists = allUsers.some(u => (u.email || "").trim().toLowerCase() === norm);
                             if (!exists) {
                                 allUsers.push(bUser);
                             }
@@ -1197,20 +1236,25 @@
                 console.warn("Could not fetch backend users:", err);
             }
 
-            // Ensure Mohan Babu (Owner) is in the list
-            const hasOwner = allUsers.some(u => (u.email || "").toLowerCase() === "mohan@example.com");
-            if (!hasOwner) {
-                allUsers.unshift({
-                    id: "owner_01",
-                    name: "Mohan Babu",
-                    email: "mohan@example.com",
-                    gender: "Male",
-                    role: "admin",
-                    joinedDate: "08 Oct 2026",
-                    quizScore: "72/100",
-                    status: "Active"
-                });
-            }
+            // Ensure current active Owner session is reflected if not already present
+            try {
+                const activeOwner = JSON.parse(localStorage.getItem("learningUser") || "null");
+                if (activeOwner && activeOwner.email) {
+                    const normOwner = String(activeOwner.email).trim().toLowerCase();
+                    if (!allUsers.some(u => (u.email || "").trim().toLowerCase() === normOwner)) {
+                        allUsers.unshift({
+                            id: activeOwner.id || "owner_01",
+                            name: activeOwner.name || "R. Mohan Babu",
+                            email: activeOwner.email,
+                            gender: activeOwner.gender || "Male",
+                            role: "admin",
+                            accountCompleted: true,
+                            joinedDate: "Owner",
+                            status: "Active"
+                        });
+                    }
+                }
+            } catch (e) {}
 
             function displayRows(filterText = "") {
                 if (!tbody) return;
@@ -1223,12 +1267,12 @@
                 });
 
                 if (filtered.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 20px;">No registered users match your search.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 20px;">No completed public accounts found yet.</td></tr>';
                     return;
                 }
 
                 tbody.innerHTML = filtered.map(u => {
-                    const rawName = String(u.name || "Student").trim().replace(/\s+/g, " ");
+                    const rawName = String(u.name || "Learner").trim().replace(/\s+/g, " ");
                     const nameWords = rawName.split(" ");
                     const name = (nameWords.length >= 2 && nameWords.length % 2 === 0 &&
                         nameWords.slice(0, nameWords.length / 2).join(" ").toLowerCase() === nameWords.slice(nameWords.length / 2).join(" ").toLowerCase())
@@ -1238,9 +1282,8 @@
                     const email = u.email || "-";
                     const gender = u.gender || "Male";
                     const role = (u.role || "student").toLowerCase();
-                    const isAdmin = role === "admin" || role === "owner" || email.toLowerCase() === "mohan@example.com";
+                    const isAdmin = role === "admin" || role === "owner" || OWNER_EMAILS.includes(email.toLowerCase().trim());
                     const joined = u.joinedDate || "Recently";
-                    const score = u.quizScore || "0/100";
                     const status = u.status || "Active";
 
                     return `
@@ -1257,24 +1300,26 @@
                             <td>${gender}</td>
                             <td>
                                 <span class="role-tag ${isAdmin ? 'role-admin' : 'role-student'}">
-                                    ${isAdmin ? '👑 Owner / Admin' : 'Student'}
+                                    ${isAdmin ? '👑 Owner' : 'Public User'}
                                 </span>
                             </td>
+                            <td><span style="color: #4ade80; font-weight: 700; font-size: 12.5px;">✔ Completed</span></td>
                             <td style="color: #94a3b8;">${joined}</td>
-                            <td><strong style="color: #60a5fa;">${score}</strong></td>
                             <td>
                                 <span class="status-active-badge">
                                     <span class="status-dot"></span>
-                                    ${status}
+                                    ${status === "Active" ? "Working" : status}
                                 </span>
                             </td>
                         </tr>
                     `;
                 }).join("");
 
+                const ownerCount = allUsers.filter(u => (u.role || "").toLowerCase() === "admin" || OWNER_EMAILS.includes((u.email || "").toLowerCase().trim())).length;
+                const publicCount = allUsers.length - ownerCount;
                 if (totalCountEl) totalCountEl.textContent = allUsers.length;
-                if (studentCountEl) studentCountEl.textContent = allUsers.filter(u => (u.role || 'student').toLowerCase() !== 'admin').length;
-                if (adminCountEl) adminCountEl.textContent = allUsers.filter(u => (u.role || '').toLowerCase() === 'admin' || (u.email || '').toLowerCase() === 'mohan@example.com').length;
+                if (studentCountEl) studentCountEl.textContent = publicCount;
+                if (adminCountEl) adminCountEl.textContent = ownerCount;
             }
 
             displayRows();

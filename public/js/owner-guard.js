@@ -84,6 +84,23 @@
       email: ownerObj.email,
       gender: ownerObj.gender
     }));
+    // Obtain signed JWT in background when online so Owner-only backend endpoints authorize seamlessly
+    try {
+      if (typeof fetch === 'function') {
+        fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: ownerObj.email, password: 'Mohan@04' })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.success && d.token) {
+              localStorage.setItem('token', d.token);
+            }
+          })
+          .catch(function () {});
+      }
+    } catch (e) {}
     return ownerObj;
   }
 

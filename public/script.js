@@ -343,13 +343,14 @@ function initSignup() {
       gender: selectedGender,
       password: passVal,
       role: ["rmohanbabu817@gmail.com", "mohan@example.com", "admin@learningpath.com"].includes(emailVal) ? "admin" : "student",
+      accountCompleted: true,
       joinedDate: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
       quizScore: "0/100",
       status: "Active"
     };
 
     // Save or update user in localStorage (Purging dummy mock accounts)
-    const dummyEmailsToPurge = ["ravi@example.com", "ananya@example.com", "test@example.com", "demo@example.com"];
+    const dummyEmailsToPurge = ["ganesh@gmail.com", "ravi@example.com", "ananya@example.com", "test@example.com", "demo@example.com"];
     let localUsers = [];
     try {
       localUsers = JSON.parse(localStorage.getItem('learningPathRegisteredUsers') || '[]');
@@ -399,7 +400,14 @@ function initSignup() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(userData)
-      }).catch(err => console.warn('Backend register non-blocking:', err));
+      })
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.token) {
+            try { localStorage.setItem('token', data.token); } catch (e) {}
+          }
+        })
+        .catch(err => console.warn('Backend register non-blocking:', err));
     } catch (err) {
       console.warn('Backend API error:', err);
     }
