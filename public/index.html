@@ -1230,15 +1230,16 @@
       }
       .hero-split-grid {
         flex-direction: column;
-        text-align: center;
+        align-items: flex-start;
+        text-align: left;
         min-height: auto;
-        gap: 24px;
-        padding: 28px 20px;
+        gap: 20px;
+        padding: 24px 18px;
       }
       .hero-bg-layer {
         position: relative;
         width: 100%;
-        height: 260px;
+        height: 240px;
         border-radius: 20px;
         border: 1px solid rgba(168, 85, 247, 0.28);
       }
@@ -1246,14 +1247,14 @@
         display: none;
       }
       .hero-pill-tag, .hero-buttons-row, .feature-highlights-capsule {
-        justify-content: center;
-        margin-left: auto;
-        margin-right: auto;
+        justify-content: flex-start;
+        margin-left: 0;
+        margin-right: 0;
         flex-wrap: wrap;
       }
       .hero-desc-text {
-        margin-left: auto;
-        margin-right: auto;
+        margin-left: 0;
+        margin-right: 0;
       }
       .footer-inner-flex {
         flex-direction: column;
@@ -1334,23 +1335,80 @@
         top: 4px;
         right: 5px;
       }
+      .hero-split-grid {
+        padding: 20px 16px;
+        gap: 16px;
+      }
+      .hero-left-col {
+        gap: 12px;
+        width: 100%;
+      }
+      .hero-pill-tag {
+        font-size: 12px;
+        padding: 5px 13px;
+      }
+      .hero-main-brand {
+        font-size: clamp(36px, 10.5vw, 46px);
+        letter-spacing: -1.2px;
+      }
+      .hero-sub-headline {
+        font-size: clamp(20px, 5.4vw, 25px);
+        margin-top: 4px;
+      }
+      .hero-desc-text {
+        font-size: 13.5px;
+        line-height: 1.5;
+        margin-top: 2px;
+      }
+      .hero-buttons-row {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: 100%;
+        gap: 10px;
+        margin-top: 4px;
+        justify-content: flex-start;
+      }
+      .btn-create-acc {
+        width: auto;
+        flex: 0 1 auto;
+        padding: 11px 18px;
+        font-size: 13.5px;
+        white-space: nowrap;
+        justify-content: center;
+      }
+      .btn-login-white {
+        width: auto;
+        flex: 0 1 auto;
+        padding: 10px 20px;
+        font-size: 13.5px;
+        white-space: nowrap;
+        justify-content: center;
+      }
+      .feature-highlights-capsule {
+        border-radius: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        padding: 12px 14px;
+        margin-top: 6px;
+      }
+      .hero-bg-layer {
+        height: 210px;
+        border-radius: 18px;
+      }
       .course-cards-row {
         grid-template-columns: repeat(2, 1fr);
       }
-      .feature-highlights-capsule {
-        border-radius: 20px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
+    }
+
+    @media (max-width: 380px) {
       .hero-buttons-row {
-        flex-direction: column;
-        width: 100%;
+        gap: 8px;
       }
       .btn-create-acc, .btn-login-white {
-        width: 100%;
-        text-align: center;
-        justify-content: center;
+        padding: 9px 14px;
+        font-size: 12.5px;
       }
     }
 
