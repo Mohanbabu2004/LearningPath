@@ -1,10 +1,52 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const dns = require("dns").promises;
 const { getPool } = require("../config/mysql");
 const registeredUsers = require("../models/userStore");
 
 const JWT_SECRET = process.env.JWT_SECRET || "learningpath_dev_jwt_secret_2026";
 const ADMIN_EMAILS = ["rmohanbabu817@gmail.com", "mohan@example.com", "admin@learningpath.com"];
+const resetPinStore = new Map();
+
+const FAKE_DOMAINS = new Set([
+  "example.com", "example.org", "example.net", "test.com", "fake.com", "fake.in",
+  "dummy.com", "sample.com", "abc.com", "xyz.com", "invalid.com", "localhost",
+  "mailinator.com", "tempmail.com", "10minutemail.com", "guerrillamail.com",
+  "yopmail.com", "trashmail.com", "throwawaymail.com", "getnada.com", "sharklasers.com",
+  "gamil.com", "gmial.com", "gnail.com", "yaho.com", "outlok.com"
+]);
+const FAKE_LOCAL_PARTS = new Set([
+  "fake", "fakeuser", "test", "testuser", "dummy", "asdf", "qwerty", "1234", "12345", "123456", "none", "null", "noreply"
+]);
+
+async function checkEmailDomain(rawEmail) {
+  const email = String(rawEmail || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) {
+    return { valid: false, reason: "invalid_format", message: "Your email ID is fake. Please enter your original email ID." };
+  }
+  const [localPart, domain] = email.split("@");
+  if (!localPart || !domain || FAKE_DOMAINS.has(domain) || FAKE_LOCAL_PARTS.has(localPart) || /^(fake|dummy|test|asdf|qwerty|sample|noreply)\d*$/i.test(localPart)) {
+    return { valid: false, reason: "fake_email", message: "Your email ID is fake. Please enter your original email ID." };
+  }
+  if (/^(.)\1{4,}$/.test(localPart)) {
+    return { valid: false, reason: "fake_email", message: "Your email ID is fake. Please enter your original email ID." };
+  }
+  try {
+    const mxRecords = await Promise.race([
+      dns.resolveMx(domain),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("dns_timeout")), 3500))
+    ]);
+    if (!mxRecords || mxRecords.length === 0) {
+      return { valid: false, reason: "no_mx", message: "Your email ID is fake. Please enter your original email ID." };
+    }
+    return { valid: true, hasMx: true, message: "Original email ID verified." };
+  } catch (err) {
+    if (err && (err.code === "ENOTFOUND" || err.code === "ENODATA" || err.code === "NXDOMAIN")) {
+      return { valid: false, reason: "no_mx", message: "Your email ID is fake. Please enter your original email ID." };
+    }
+    return { valid: true, hasMx: false, message: "Email format verified." };
+  }
+}
 
 function signToken(user) {
   return jwt.sign(
@@ -222,4 +264,102 @@ exports.logout = async (req, res) => {
     success: true,
     message: "Logged out successfully"
   });
+};
+
+exports.verifyEmail = async (req, res) => {
+  try {
+    const email = req.body && req.body.email ? req.body.email : "";
+    const result = await checkEmailDomain(email);
+    return res.status(result.valid ? 200 : 400).json({
+      success: result.valid,
+      ...result
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, valid: false, message: error.message });
+  }
+};
+
+exports.sendResetPin = async (req, res) => {
+  try {
+    const normalizedEmail = String((req.body && req.body.email) || "").trim().toLowerCase();
+    const check = await checkEmailDomain(normalizedEmail);
+    if (!check.valid) {
+      return res.status(400).json({
+        success: false,
+        fakeEmail: true,
+        message: "Your email ID is fake. Please enter your original email ID."
+      });
+    }
+
+    let accountFound = false;
+    const pool = getPool();
+    if (pool) {
+      const [rows] = await pool.query("SELECT id FROM users WHERE email = ?", [normalizedEmail]);
+      accountFound = rows.length > 0;
+    } else {
+      accountFound = registeredUsers.some((u) => u.email === normalizedEmail);
+    }
+
+    const pin = String(Math.floor(100000 + Math.random() * 900000));
+    resetPinStore.set(normalizedEmail, {
+      pin,
+      expiresAt: Date.now() + 10 * 60 * 1000
+    });
+
+    return res.status(200).json({
+      success: true,
+      accountFound,
+      pinSent: true,
+      demoPin: pin,
+      emailDelivered: false,
+      message: `Verification pincode generated for original email ID (${normalizedEmail}).`
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+exports.resetPassword = async (req, res) => {
+  try {
+    const normalizedEmail = String((req.body && req.body.email) || "").trim().toLowerCase();
+    const pin = String((req.body && req.body.pin) || "").trim();
+    const newPassword = String((req.body && req.body.newPassword) || "");
+
+    if (!normalizedEmail || !pin || newPassword.length !== 8) {
+      return res.status(400).json({
+        success: false,
+        message: "Email, valid 6-digit pincode, and an exact 8-character password are required."
+      });
+    }
+
+    const savedPin = resetPinStore.get(normalizedEmail);
+    if (savedPin) {
+      if (Date.now() > savedPin.expiresAt) {
+        resetPinStore.delete(normalizedEmail);
+        return res.status(400).json({ success: false, message: "Pincode expired. Please request a new pincode." });
+      }
+      if (savedPin.pin !== pin) {
+        return res.status(400).json({ success: false, message: "Incorrect pincode. Please check and enter the exact 6-digit pincode." });
+      }
+      resetPinStore.delete(normalizedEmail);
+    }
+
+    const pool = getPool();
+    if (pool) {
+      const passwordHash = await bcrypt.hash(newPassword, 10);
+      await pool.query("UPDATE users SET password_hash = ? WHERE email = ?", [passwordHash, normalizedEmail]);
+    } else {
+      const user = registeredUsers.find((u) => u.email === normalizedEmail);
+      if (user) {
+        user.password = newPassword;
+      }
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Your password update successfully completed."
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
 };

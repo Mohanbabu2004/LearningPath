@@ -38,6 +38,69 @@ async function checkBackend() {
 checkBackend();
 
 
+/* ===== LearningPath Shared Original vs Fake Email Validator ===== */
+window.LPEmailValidator = (function () {
+  const FAKE_DOMAINS = new Set([
+    "example.com", "example.org", "example.net", "test.com", "fake.com", "fake.in",
+    "dummy.com", "sample.com", "abc.com", "xyz.com", "invalid.com", "localhost",
+    "mailinator.com", "tempmail.com", "10minutemail.com", "guerrillamail.com",
+    "yopmail.com", "trashmail.com", "throwawaymail.com", "getnada.com", "sharklasers.com",
+    "gamil.com", "gmial.com", "gnail.com", "yaho.com", "outlok.com"
+  ]);
+  const FAKE_LOCALS = new Set([
+    "fake", "fakeuser", "test", "testuser", "dummy", "asdf", "qwerty", "1234", "12345", "123456", "none", "null", "noreply"
+  ]);
+
+  function checkLocal(rawEmail) {
+    const email = String(rawEmail || "").trim().toLowerCase();
+    if (!email) return { status: "empty", valid: false, message: "" };
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) {
+      return {
+        status: "fake",
+        valid: false,
+        message: "Your email ID is fake. Please enter your original email ID."
+      };
+    }
+    const [localPart, domain] = email.split("@");
+    if (!localPart || !domain || FAKE_DOMAINS.has(domain) || FAKE_LOCALS.has(localPart) || /^(fake|dummy|test|asdf|qwerty|sample|noreply)\d*$/i.test(localPart) || /^(.)\1{4,}$/.test(localPart)) {
+      return {
+        status: "fake",
+        valid: false,
+        message: "Your email ID is fake. Please enter your original email ID."
+      };
+    }
+    return { status: "valid", valid: true, message: "Original email ID verified." };
+  }
+
+  async function checkFull(rawEmail) {
+    const localResult = checkLocal(rawEmail);
+    if (!localResult.valid) return localResult;
+    try {
+      const res = await fetch("/api/auth/verify-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: String(rawEmail || "").trim().toLowerCase() })
+      });
+      const data = await res.json().catch(() => null);
+      if (res.status === 400 && data && data.valid === false) {
+        return {
+          status: "fake",
+          valid: false,
+          message: data.message || "Your email ID is fake. Please enter your original email ID."
+        };
+      }
+      if (res.ok && data && data.valid) {
+        return { status: "valid", valid: true, message: data.message || "Original email ID verified." };
+      }
+    } catch (err) {
+      // Static/offline fallback already passed checkLocal
+    }
+    return localResult;
+  }
+
+  return { checkLocal, checkFull };
+})();
+
 /* ===== LearningPath Create Account & Form Logic ===== */
 
 function initSignup() {
@@ -69,6 +132,67 @@ function initSignup() {
   const genderDisplay = document.getElementById("genderDisplay");
   const genderCard = document.getElementById("genderCard");
   const message = document.getElementById("formMessage") || document.getElementById("message");
+
+  const emailCard = document.getElementById("emailCard") || (email ? email.closest(".form-input-card") : null);
+  const emailVerifyBadge = document.getElementById("emailVerifyBadge");
+  const emailFakeNotice = document.getElementById("emailFakeNotice");
+  let latestEmailValidation = { status: "empty", valid: false, message: "" };
+  let emailVerifySeq = 0;
+
+  function renderEmailValidationUI(result) {
+    latestEmailValidation = result;
+    if (emailCard) {
+      emailCard.classList.remove("email-valid", "email-fake");
+      if (result.status === "valid") emailCard.classList.add("email-valid");
+      else if (result.status === "fake") emailCard.classList.add("email-fake");
+    }
+    if (emailVerifyBadge) {
+      if (result.status === "valid") {
+        emailVerifyBadge.textContent = "✔";
+        emailVerifyBadge.className = "email-verify-badge is-valid";
+        emailVerifyBadge.title = "Original email ID verified";
+        emailVerifyBadge.style.display = "inline-flex";
+      } else if (result.status === "fake") {
+        emailVerifyBadge.textContent = "✖";
+        emailVerifyBadge.className = "email-verify-badge is-fake";
+        emailVerifyBadge.title = "Fake email ID";
+        emailVerifyBadge.style.display = "inline-flex";
+      } else {
+        emailVerifyBadge.style.display = "none";
+      }
+    }
+    if (emailFakeNotice) {
+      if (result.status === "fake") {
+        emailFakeNotice.textContent = "✖ Your email ID is fake. Please enter your original email ID.";
+        emailFakeNotice.style.display = "block";
+      } else {
+        emailFakeNotice.style.display = "none";
+      }
+    }
+  }
+
+  if (email && window.LPEmailValidator) {
+    email.addEventListener("input", function () {
+      const val = email.value.trim();
+      if (!val || (!val.includes("@") && val.length < 4)) {
+        renderEmailValidationUI({ status: "empty", valid: false, message: "" });
+        return;
+      }
+      renderEmailValidationUI(window.LPEmailValidator.checkLocal(val));
+    });
+    email.addEventListener("blur", async function () {
+      const val = email.value.trim();
+      if (!val) {
+        renderEmailValidationUI({ status: "empty", valid: false, message: "" });
+        return;
+      }
+      const seq = ++emailVerifySeq;
+      const result = await window.LPEmailValidator.checkFull(val);
+      if (seq === emailVerifySeq && email.value.trim() === val) {
+        renderEmailValidationUI(result);
+      }
+    });
+  }
 
   if (genderSelect && genderDisplay) {
     genderSelect.addEventListener("change", function () {
@@ -168,10 +292,15 @@ function initSignup() {
       return;
     }
 
-    if (!emailVal || !emailVal.includes("@") || !emailVal.includes(".")) {
+    const emailCheck = window.LPEmailValidator
+      ? await window.LPEmailValidator.checkFull(emailVal)
+      : { status: emailVal.includes("@") && emailVal.includes(".") ? "valid" : "fake", valid: emailVal.includes("@") && emailVal.includes("."), message: "Your email ID is fake. Please enter your original email ID." };
+    renderEmailValidationUI(emailCheck);
+
+    if (!emailCheck.valid) {
       if (message) {
         message.style.color = "#ef4444";
-        message.textContent = "Please enter a valid email address.";
+        message.textContent = "Your email ID is fake. Please enter your original email ID.";
       }
       if (email) email.focus();
       return;

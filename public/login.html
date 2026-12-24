@@ -797,6 +797,16 @@
       if (form) {
         form.addEventListener('submit', handleLogin);
       }
+      const forgotLink = document.querySelector('.forgot-link');
+      if (forgotLink) {
+        forgotLink.addEventListener('click', (e) => {
+          const emailVal = (document.getElementById('loginEmail')?.value || '').trim();
+          if (emailVal) {
+            e.preventDefault();
+            window.location.href = `pages/auth/forgot-password.html?email=${encodeURIComponent(emailVal)}`;
+          }
+        });
+      }
       const backBtn = document.getElementById('bottomBackBtn');
       if (backBtn) {
         backBtn.addEventListener('click', (e) => {
