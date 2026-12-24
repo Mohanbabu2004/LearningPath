@@ -1264,58 +1264,75 @@
 
     @media (max-width: 640px) {
       .navbar-inner-wrap {
-        padding: 12px 14px;
-        gap: 8px;
+        padding: 10px 10px;
+        gap: 6px;
       }
       .brand-left-container {
-        gap: 8px;
+        gap: 6px;
+        flex-shrink: 0;
       }
       .hamburger-btn {
-        width: 36px;
-        height: 36px;
+        width: 32px;
+        height: 32px;
       }
       .hamburger-bar {
-        width: 16px;
+        width: 15px;
       }
       .brand-logo-left {
-        font-size: 19px;
-        gap: 8px;
+        font-size: 16px;
+        gap: 6px;
+        white-space: nowrap;
       }
       .logo-cap-badge {
-        width: 28px;
-        height: 28px;
+        width: 24px;
+        height: 24px;
       }
       .logo-cap-badge svg {
-        width: 17px;
-        height: 17px;
+        width: 15px;
+        height: 15px;
+      }
+      .navbar-right-actions {
+        gap: 5px;
+        flex: 1;
+        justify-content: flex-end;
+        min-width: 0;
       }
       .nav-drawer-menu {
         width: calc(100vw - 32px);
         max-width: 280px;
       }
+      .search-bar-right {
+        flex: 1;
+        max-width: 96px;
+        min-width: 58px;
+      }
       .search-input-box {
-        width: 115px;
-        padding-left: 8px;
+        width: 100%;
+        padding: 3px 4px 3px 8px;
       }
       .search-input-box:focus-within {
-        width: 145px;
+        width: 100%;
+      }
+      .search-left-icon {
+        display: none;
       }
       .search-input-box input {
-        font-size: 12px;
+        font-size: 11.5px;
       }
       .search-symbol-btn {
-        width: 26px;
-        height: 26px;
-        font-size: 12px;
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
       }
       .theme-toggle-btn, .nav-bell-btn, .user-avatar-btn {
-        width: 32px;
-        height: 32px;
-        font-size: 14px;
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+        flex-shrink: 0;
       }
       .bell-dot {
-        top: 5px;
-        right: 6px;
+        top: 4px;
+        right: 5px;
       }
       .course-cards-row {
         grid-template-columns: repeat(2, 1fr);
