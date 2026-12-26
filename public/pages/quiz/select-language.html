@@ -8,6 +8,7 @@
   <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
   <link rel="apple-touch-icon" href="../../favicon.png">
     <link rel="stylesheet" href="quiz.css">
+    <script src="../../js/owner-guard.js"></script>
 </head>
 
 <body>
@@ -39,7 +40,10 @@
 
     <!-- Sidebar -->
     <aside class="sidebar">
-        <h2>📚 LearningPath</h2>
+        <h2>
+            <span class="sidebar-logo-pill"><img src="../../assets/icons/learningpath-logo.png" alt="LearningPath"></span>
+            <span>Learning<span style="color:#38bdf8;">Path</span></span>
+        </h2>
 
         <a href="../dashboard/home.html">🏠 Home</a>
         <a href="../learning/roadmap.html">🗺️ Roadmap</a>
@@ -53,14 +57,24 @@
     <main class="main">
 
         <header>
-            <h1>Quiz</h1>
-            <span id="userName">Student</span>
+            <div class="quiz-header-left">
+                <h1>Quiz</h1>
+                <div class="quiz-nav-actions">
+                    <button type="button" class="quiz-nav-pill" onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href='../dashboard/home.html'; }">← Back</button>
+                    <a href="../../index.html" class="quiz-nav-pill quiz-nav-home">🏠 Home</a>
+                </div>
+            </div>
+            <div class="quiz-user-chip">
+                <span class="quiz-user-dot"></span>
+                <span id="userName">Student</span>
+            </div>
         </header>
 
         <!-- ================= SELECT SCREEN ================= -->
 
         <section id="selectScreen" class="screen">
 
+            <div class="quiz-eyebrow">⚡ AI Skill Assessment Studio</div>
             <h2>Select Language & Level</h2>
             <p>Complete 100 questions to finish the quiz.</p>
 
@@ -341,6 +355,19 @@
 
 <!-- Main Quiz Engine Script -->
 <script src="quiz.js"></script>
+<script>
+    (function () {
+        try {
+            const u = JSON.parse(localStorage.getItem('learningUser') || 'null') ||
+                      JSON.parse(localStorage.getItem('currentUser') || 'null') ||
+                      JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');
+            const el = document.getElementById('userName');
+            if (el && u && (u.name || u.fullName)) {
+                el.textContent = u.name || u.fullName;
+            }
+        } catch (e) {}
+    })();
+</script>
 
 
 <script>
