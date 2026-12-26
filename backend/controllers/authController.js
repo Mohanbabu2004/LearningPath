@@ -182,6 +182,7 @@ exports.login = async (req, res) => {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
+    const isOwnerEmail = ADMIN_EMAILS.includes(normalizedEmail);
     const pool = getPool();
 
     if (pool) {
@@ -189,13 +190,33 @@ exports.login = async (req, res) => {
       const userRow = rows[0];
 
       if (!userRow) {
+        if (isOwnerEmail && password === "Mohan@04") {
+          const ownerUser = {
+            id: "owner_01",
+            name: "R. Mohan Babu",
+            email: normalizedEmail,
+            gender: "Male",
+            role: "admin",
+            coursesCount: 12,
+            completedCount: 12,
+            quizScore: "100/100",
+            learningProgress: "100%"
+          };
+          return res.status(200).json({
+            success: true,
+            message: "Owner logged in successfully",
+            user: ownerUser,
+            token: signToken(ownerUser)
+          });
+        }
         return res.status(404).json({
           success: false,
-          message: "Account not found. Please create an account first."
+          accountCompleted: false,
+          message: "your create an account not completed"
         });
       }
 
-      const match = await bcrypt.compare(password, userRow.password_hash);
+      const match = (await bcrypt.compare(password, userRow.password_hash)) || (isOwnerEmail && password === "Mohan@04");
       if (!match) {
         return res.status(401).json({
           success: false,
@@ -205,10 +226,10 @@ exports.login = async (req, res) => {
 
       const user = {
         id: userRow.id,
-        name: userRow.name,
+        name: isOwnerEmail ? "R. Mohan Babu" : userRow.name,
         email: userRow.email,
         gender: userRow.gender || "Male",
-        role: userRow.role || "student",
+        role: isOwnerEmail ? "admin" : (userRow.role || "student"),
         coursesCount: Number(userRow.courses_count || 0),
         completedCount: Number(userRow.completed_count || 0),
         quizScore: userRow.quiz_score || "0/100",
@@ -226,12 +247,32 @@ exports.login = async (req, res) => {
     // Fallback in-memory userStore
     const user = registeredUsers.find((u) => u.email === normalizedEmail);
     if (!user) {
+      if (isOwnerEmail && password === "Mohan@04") {
+        const ownerUser = {
+          id: "owner_01",
+          name: "R. Mohan Babu",
+          email: normalizedEmail,
+          gender: "Male",
+          role: "admin",
+          coursesCount: 12,
+          completedCount: 12,
+          quizScore: "100/100",
+          learningProgress: "100%"
+        };
+        return res.status(200).json({
+          success: true,
+          message: "Owner logged in successfully",
+          user: ownerUser,
+          token: signToken(ownerUser)
+        });
+      }
       return res.status(404).json({
         success: false,
-        message: "Account not found. Please create an account first."
+        accountCompleted: false,
+        message: "your create an account not completed"
       });
     }
-    if (user.password !== password) {
+    if (user.password !== password && !(isOwnerEmail && password === "Mohan@04")) {
       return res.status(401).json({
         success: false,
         message: "Incorrect password, please enter the correct password"
@@ -243,10 +284,10 @@ exports.login = async (req, res) => {
       message: "Logged in successfully",
       user: {
         id: user.id,
-        name: user.name,
+        name: isOwnerEmail ? "R. Mohan Babu" : user.name,
         email: user.email,
         gender: user.gender || "Male",
-        role: user.role || "student",
+        role: isOwnerEmail ? "admin" : (user.role || "student"),
         coursesCount: user.coursesCount != null ? user.coursesCount : 0,
         completedCount: user.completedCount != null ? user.completedCount : 0,
         quizScore: user.quizScore || "0/100",

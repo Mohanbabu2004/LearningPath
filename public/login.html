@@ -658,10 +658,40 @@
       const OWNER_EMAILS = ['rmohanbabu817@gmail.com', 'mohan@example.com', 'admin@learningpath.com'];
       const isOwnerEmail = OWNER_EMAILS.includes(email);
 
+      function showAccountNotCompletedScreen() {
+        showLoginError('your create an account not completed');
+        let overlay = document.getElementById('loginAccountIncompleteModal');
+        if (!overlay) {
+          overlay = document.createElement('div');
+          overlay.id = 'loginAccountIncompleteModal';
+          overlay.style.cssText = 'position:fixed;inset:0;z-index:100020;background:rgba(2,6,23,0.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:18px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;';
+          overlay.innerHTML =
+            '<div style="max-width:410px;width:100%;background:linear-gradient(160deg,rgba(17,24,52,0.95),rgba(9,13,32,0.98));border:1.5px solid rgba(239,68,68,0.55);border-radius:24px;padding:30px 24px;text-align:center;color:#f8fafc;box-shadow:0 28px 70px rgba(0,0,0,0.75);">' +
+              '<div style="width:66px;height:66px;margin:0 auto 14px;border-radius:50%;background:rgba(239,68,68,0.16);border:1.5px solid rgba(239,68,68,0.55);display:flex;align-items:center;justify-content:center;font-size:30px;">🔒</div>' +
+              '<h3 style="margin:0 0 8px;font-size:20px;font-weight:900;color:#ffffff;">your create an account not completed</h3>' +
+              '<p style="margin:0 0 22px;font-size:13.5px;color:#cbd5e1;line-height:1.55;">Please complete Create an Account with your original Email ID &amp; 8-character password first before logging in.</p>' +
+              '<div style="display:flex;flex-direction:column;gap:10px;">' +
+                '<a href="create-account.html" style="padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,#9333ea,#6366f1,#0ea5e9);color:#ffffff;font-size:14.5px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(147,51,234,0.45);">✨ Create an Account →</a>' +
+                '<button type="button" id="closeIncompleteModalBtn" style="padding:11px 20px;border-radius:999px;background:rgba(15,23,42,0.8);border:1px solid rgba(148,163,184,0.35);color:#cbd5e1;font-size:13.5px;font-weight:600;cursor:pointer;">← Back to Login</button>' +
+              '</div>' +
+            '</div>';
+          document.body.appendChild(overlay);
+          document.getElementById('closeIncompleteModalBtn').addEventListener('click', () => {
+            overlay.style.display = 'none';
+          });
+          overlay.addEventListener('click', (ev) => {
+            if (ev.target === overlay) overlay.style.display = 'none';
+          });
+        } else {
+          overlay.style.display = 'flex';
+        }
+      }
+
       let loggedInUser = null;
       let backendWrongPassword = false;
+      let backendIncompleteAccount = false;
 
-      // 1. Check local registered users list FIRST (matches Create Account password even on static hosts/APK)
+      // 1. Check local registered users list FIRST (matches completed Create Account password)
       let localUsers = [];
       try {
         localUsers = JSON.parse(localStorage.getItem('learningPathRegisteredUsers') || '[]');
@@ -671,8 +701,8 @@
 
       const foundLocal = localUsers.find(u => (u && u.email ? u.email.trim().toLowerCase() : '') === email);
       if (foundLocal) {
-        if (foundLocal.password && foundLocal.password !== password) {
-          showLoginError('Incorrect password, please enter the correct password');
+        if (!isOwnerEmail && foundLocal.accountCompleted === false) {
+          showAccountNotCompletedScreen();
           return false;
         }
         if (foundLocal.password && foundLocal.password === password) {
@@ -687,10 +717,13 @@
             quizScore: foundLocal.quizScore || '0/100',
             learningProgress: foundLocal.learningProgress || '0%'
           };
+        } else if (!isOwnerEmail && foundLocal.password && foundLocal.password !== password) {
+          showLoginError('Incorrect password, please enter the correct password');
+          return false;
         }
       }
 
-      // 2. If not matched locally (or on a new device), verify via Backend API
+      // 2. Verify via Backend API (for Owner on mobile/new browser, or synced cloud users)
       if (!loggedInUser) {
         try {
           const res = await fetch('/api/auth/login', {
@@ -706,35 +739,36 @@
             }
           } else if (res.status === 401) {
             backendWrongPassword = true;
+          } else if (res.status === 404) {
+            backendIncompleteAccount = true;
           }
         } catch (err) {
           console.warn('Backend login check skipped (offline/static host):', err);
         }
       }
 
-      if (backendWrongPassword) {
-        showLoginError('Incorrect password, please enter the correct password');
-        return false;
+      // 3. Direct Website Owner login fallback (works offline/on mobile APK without prior signup)
+      if (!loggedInUser && isOwnerEmail && password === 'Mohan@04') {
+        loggedInUser = {
+          id: 'owner_01',
+          name: 'R. Mohan Babu',
+          email: email,
+          gender: 'Male',
+          role: 'admin',
+          coursesCount: 12,
+          completedCount: 12,
+          quizScore: '100/100',
+          learningProgress: '100%'
+        };
       }
 
-      // 3. Reject unregistered emails (except Owner email with 8-character Owner password if not yet created locally)
       if (!loggedInUser) {
-        if (isOwnerEmail && password === 'Mohan@04') {
-          loggedInUser = {
-            id: 'owner_01',
-            name: 'R. Mohan Babu',
-            email: email,
-            gender: 'Male',
-            role: 'admin',
-            coursesCount: 12,
-            completedCount: 12,
-            quizScore: '100/100',
-            learningProgress: '100%'
-          };
+        if (isOwnerEmail || backendWrongPassword) {
+          showLoginError('Incorrect password, please enter the correct password');
         } else {
-          showLoginError('Account not found. Please create an account first with your Email & Password.');
-          return false;
+          showAccountNotCompletedScreen();
         }
+        return false;
       }
 
       // Enforce Owner role for verified owner emails
@@ -768,9 +802,9 @@
 
         const existingIdx = regUsers.findIndex(u => (u.email || '').trim().toLowerCase() === email);
         if (existingIdx >= 0) {
-          regUsers[existingIdx] = { ...regUsers[existingIdx], ...loggedInUser, password: password };
+          regUsers[existingIdx] = { ...regUsers[existingIdx], ...loggedInUser, password: password, accountCompleted: true };
         } else {
-          regUsers.push({ ...loggedInUser, password: password });
+          regUsers.push({ ...loggedInUser, password: password, accountCompleted: true });
         }
         localStorage.setItem('learningPathRegisteredUsers', JSON.stringify(regUsers));
       } catch (err) {}
