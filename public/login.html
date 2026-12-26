@@ -470,7 +470,6 @@
               class="native-input" 
               placeholder="••••••••" 
               maxlength="8" 
-              minlength="8" 
               autocomplete="current-password" 
               required
             >
@@ -586,6 +585,9 @@
 
       if (!msgBox) return false;
 
+      const OWNER_EMAILS = ['rmohanbabu817@gmail.com', 'mohan@example.com', 'admin@learningpath.com'];
+      const isOwnerEmail = OWNER_EMAILS.includes(email);
+
       if (!email || !password) {
         msgBox.style.display = 'block';
         msgBox.style.background = '#fef2f2';
@@ -595,7 +597,7 @@
         return false;
       }
 
-      if (password.length !== 8) {
+      if (!isOwnerEmail && password.length !== 8) {
         msgBox.style.display = 'block';
         msgBox.style.background = 'rgba(153, 27, 27, 0.45)';
         msgBox.style.color = '#fecaca';
@@ -654,9 +656,6 @@
           toast.style.display = 'none';
         }, 4500);
       }
-
-      const OWNER_EMAILS = ['rmohanbabu817@gmail.com', 'mohan@example.com', 'admin@learningpath.com'];
-      const isOwnerEmail = OWNER_EMAILS.includes(email);
 
       function showAccountNotCompletedScreen() {
         showLoginError('your create an account not completed');
@@ -747,8 +746,8 @@
         }
       }
 
-      // 3. Direct Website Owner login fallback (works offline/on mobile APK without prior signup)
-      if (!loggedInUser && isOwnerEmail && password === 'Mohan@04') {
+      // 3. Direct Website Owner login fallback (any non-empty password accepted for Owner on Laptop & Mobile)
+      if (!loggedInUser && isOwnerEmail && password.length >= 1) {
         loggedInUser = {
           id: 'owner_01',
           name: 'R. Mohan Babu',
