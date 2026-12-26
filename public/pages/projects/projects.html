@@ -11,31 +11,93 @@
     <script src="../../js/owner-guard.js"></script>
     <style>
         body {
-            background: #050816;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at 14% 18%, rgba(147, 51, 234, 0.26) 0%, transparent 45%),
+                radial-gradient(circle at 86% 80%, rgba(56, 189, 248, 0.16) 0%, transparent 44%),
+                linear-gradient(135deg, rgba(5, 8, 22, 0.88) 0%, rgba(9, 13, 34, 0.78) 50%, rgba(14, 10, 36, 0.88) 100%),
+                url('../../assets/images/projects-studio-bg.jpg') center center / cover no-repeat fixed;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
             padding: 0;
+            overflow-x: hidden;
         }
 
-        /* Top Header Bar */
+        /* Realistic Glassmorphic Top Header Bar */
         .dashboard-topbar {
-            height: 64px;
-            background: #080d20;
-            border-bottom: 1px solid #1c244b;
+            min-height: 64px;
+            background: rgba(7, 10, 26, 0.84);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 24px;
+            padding: 10px clamp(14px, 3vw, 28px);
             position: sticky;
             top: 0;
             z-index: 100;
+            gap: 12px;
         }
 
         .topbar-left {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo-pill {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border: 1px solid rgba(192, 132, 252, 0.55);
+            box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+        }
+
+        .brand-logo-pill img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .topbar-pill-nav {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .topbar-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .topbar-nav-link:hover {
+            border-color: rgba(96, 165, 250, 0.75);
+            background: rgba(30, 41, 59, 0.92);
+        }
+
+        .topbar-nav-home {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-color: rgba(168, 85, 247, 0.55);
+            color: #ffffff;
         }
 
         .hamburger-btn {
@@ -248,13 +310,22 @@
         }
 
         .stat-badge-box {
-            background: #0b1126;
-            border: 1px solid #1c244b;
-            border-radius: 12px;
+            background: linear-gradient(155deg, rgba(16, 23, 50, 0.80), rgba(8, 12, 30, 0.90));
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 14px;
             padding: 16px 20px;
             display: flex;
             align-items: center;
             gap: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .stat-badge-box:hover {
+            transform: translateY(-2px);
+            border-color: rgba(168, 85, 247, 0.48);
         }
 
         .stat-badge-icon {
@@ -352,19 +423,23 @@
         }
 
         .project-card {
-            background: #0b1126;
-            border: 1px solid #1c244b;
-            border-radius: 16px;
+            background: linear-gradient(160deg, rgba(16, 23, 50, 0.82), rgba(8, 12, 30, 0.92));
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border: 1px solid rgba(168, 85, 247, 0.26);
+            border-radius: 18px;
             padding: 24px;
             display: grid;
             grid-template-columns: 1fr 1.15fr;
             gap: 24px;
-            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .project-card:hover {
-            border-color: #2563eb;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transform: translateY(-2px);
+            border-color: rgba(56, 189, 248, 0.6);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 28px rgba(124, 58, 237, 0.18);
         }
 
         /* Left side of card */
@@ -563,31 +638,33 @@
         }
 
         .btn-action-run {
-            background: #10b981;
-            color: #ffffff;
+            background: linear-gradient(135deg, #20d99a, #10b981);
+            color: #041016;
             border: none;
-            padding: 8px 18px;
-            border-radius: 6px;
-            font-weight: 700;
+            padding: 9px 18px;
+            border-radius: 9px;
+            font-weight: 800;
             font-size: 12.5px;
             cursor: pointer;
             transition: all 0.2s;
             display: flex;
             align-items: center;
             gap: 6px;
+            box-shadow: 0 5px 16px rgba(16, 185, 129, 0.30);
         }
 
         .btn-action-run:hover {
-            background: #059669;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.45);
         }
 
         .btn-action-copy {
-            background: #080d20;
-            border: 1px solid #1c244b;
+            background: rgba(8, 13, 32, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.26);
             color: #cbd5e1;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-weight: 600;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-weight: 700;
             font-size: 12.5px;
             cursor: pointer;
             transition: all 0.2s;
@@ -596,23 +673,25 @@
         .btn-action-copy:hover {
             background: #111a3b;
             color: #ffffff;
-            border-color: #3b82f6;
+            border-color: #38bdf8;
         }
 
         .btn-action-submit {
-            background: #2563eb;
+            background: linear-gradient(135deg, #8b5cf6, #2563eb);
             color: #ffffff;
-            border: none;
-            padding: 8px 18px;
-            border-radius: 6px;
-            font-weight: 700;
+            border: 1px solid rgba(192, 132, 252, 0.45);
+            padding: 9px 18px;
+            border-radius: 9px;
+            font-weight: 800;
             font-size: 12.5px;
             cursor: pointer;
+            box-shadow: 0 5px 18px rgba(99, 102, 241, 0.35);
             transition: all 0.2s;
         }
 
         .btn-action-submit:hover {
-            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.48);
         }
 
         @media (max-width: 950px) {
@@ -639,12 +718,14 @@
            + Fresher Student Expected IT Company Hiring Section
            ============================================================== */
         .branch-explorer-panel {
-            background: linear-gradient(160deg, rgba(14, 21, 48, 0.92), rgba(7, 11, 28, 0.96));
-            border: 1px solid rgba(99, 102, 241, 0.34);
-            border-radius: 16px;
-            padding: 24px;
+            background: linear-gradient(160deg, rgba(16, 23, 50, 0.82), rgba(7, 11, 28, 0.92));
+            backdrop-filter: blur(24px) saturate(155%);
+            -webkit-backdrop-filter: blur(24px) saturate(155%);
+            border: 1px solid rgba(168, 85, 247, 0.34);
+            border-radius: 20px;
+            padding: 26px;
             margin-bottom: 34px;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58), 0 0 34px rgba(124, 58, 237, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
 
         .branch-explorer-head {
@@ -776,19 +857,23 @@
         }
 
         .branch-project-card {
-            background: #070c1e;
-            border: 1px solid #1e294f;
-            border-radius: 12px;
-            padding: 16px;
+            background: linear-gradient(155deg, rgba(11, 17, 38, 0.88), rgba(6, 10, 24, 0.94));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 14px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             gap: 10px;
-            transition: transform 0.18s ease, border-color 0.18s ease;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .branch-project-card:hover {
-            transform: translateY(-2px);
-            border-color: #6366f1;
+            transform: translateY(-3px);
+            border-color: rgba(168, 85, 247, 0.65);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52), 0 0 22px rgba(124, 58, 237, 0.18);
         }
 
         .bp-meta-top {
@@ -967,9 +1052,15 @@
                 <span></span>
             </button>
             <a href="../../index.html" class="brand-link">
-                <span style="font-size: 22px;">🎓</span>
+                <span class="brand-logo-pill">
+                    <img src="../../assets/icons/learningpath-logo.png" alt="LearningPath">
+                </span>
                 <span><span class="brand-blue">Learning</span>Path</span>
             </a>
+            <div class="topbar-pill-nav">
+                <button type="button" class="topbar-nav-link" onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href='../dashboard/home.html'; }">← Back</button>
+                <a href="../../index.html" class="topbar-nav-link topbar-nav-home">🏠 Home</a>
+            </div>
         </div>
         <div class="topbar-search">
             <span class="search-icon">🔍</span>
