@@ -8,6 +8,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
     <link rel="apple-touch-icon" href="../../favicon.png">
     <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/owner-guard.js"></script>
     <style>
         body {
             background: #050816;
@@ -632,6 +633,304 @@
                 display: none;
             }
         }
+
+        /* ==============================================================
+           Branch-Wise (AI, AI & ML, CSE, DS, ECE, EEE) & Year (2010-2030)
+           + Fresher Student Expected IT Company Hiring Section
+           ============================================================== */
+        .branch-explorer-panel {
+            background: linear-gradient(160deg, rgba(14, 21, 48, 0.92), rgba(7, 11, 28, 0.96));
+            border: 1px solid rgba(99, 102, 241, 0.34);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 34px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+        }
+
+        .branch-explorer-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .branch-explorer-head h2 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .branch-explorer-head p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 13.5px;
+        }
+
+        .branch-count-pill {
+            background: rgba(32, 217, 154, 0.14);
+            border: 1px solid rgba(32, 217, 154, 0.42);
+            color: #34d399;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        .branch-tabs-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .branch-tab-btn {
+            background: #080d20;
+            border: 1px solid #1e293b;
+            color: #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .branch-tab-btn:hover {
+            border-color: #60a5fa;
+            color: #ffffff;
+        }
+
+        .branch-tab-btn.active {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-color: #818cf8;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+        }
+
+        .year-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px 14px;
+            background: #070b1c;
+            border: 1px solid #1c244b;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .era-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .era-pill-btn {
+            background: #0b1126;
+            border: 1px solid #1e293b;
+            color: #94a3b8;
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .era-pill-btn.active {
+            background: #20d99a;
+            border-color: #20d99a;
+            color: #041016;
+        }
+
+        .year-select-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+            font-weight: 700;
+        }
+
+        .year-select {
+            background: #0b1126;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .branch-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .branch-project-card {
+            background: #070c1e;
+            border: 1px solid #1e294f;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .branch-project-card:hover {
+            transform: translateY(-2px);
+            border-color: #6366f1;
+        }
+
+        .bp-meta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bp-branch-pill {
+            background: rgba(59, 130, 246, 0.18);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #93c5fd;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .bp-year-pill {
+            background: rgba(168, 85, 247, 0.18);
+            border: 1px solid rgba(168, 85, 247, 0.42);
+            color: #e9d5ff;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .bp-title {
+            margin: 0;
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .bp-summary {
+            margin: 0;
+            font-size: 12.5px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .bp-tech-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .bp-tech-chip {
+            background: #0d1532;
+            border: 1px solid #1e294f;
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .bp-hiring-box {
+            margin-top: auto;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #cbd5e1;
+        }
+
+        .bp-hiring-box strong {
+            color: #34d399;
+        }
+
+        .hiring-guide-title {
+            margin: 6px 0 12px;
+            font-size: 17px;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        .hiring-tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .hiring-track-card {
+            background: #060a1a;
+            border: 1px solid #1c244b;
+            border-radius: 12px;
+            padding: 15px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .hiring-track-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .hiring-track-top h4 {
+            margin: 0;
+            font-size: 14.5px;
+            color: #ffffff;
+        }
+
+        .hiring-ctc-badge {
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            color: #fcd34d;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .hiring-meta-line {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.45;
+        }
+
+        .hiring-meta-line strong {
+            color: #e2e8f0;
+        }
+
+        @media (max-width: 1024px) {
+            .branch-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 720px) {
+            .branch-cards-grid,
+            .hiring-tracks-grid { grid-template-columns: 1fr; }
+            .branch-explorer-panel { padding: 16px; }
+        }
     </style>
 </head>
 <body>
@@ -738,6 +1037,34 @@
                 </div>
             </div>
         </div>
+
+        <!-- Branch-Wise (AI, AI & ML, CSE, DS, ECE, EEE) & Year-Wise (2010–2030) + Fresher IT Hiring Explorer -->
+        <section class="branch-explorer-panel" aria-label="Branch and Year Project Catalog">
+            <div class="branch-explorer-head">
+                <div>
+                    <h2>🎓 All Branch-Wise &amp; Year-Wise Projects (2010–2030)</h2>
+                    <p>Explore curated project titles across <strong>AI, AI &amp; ML, CSE, DS, ECE, and EEE</strong> from <strong>2010 to 2030</strong> with expected IT company fresher hiring roles.</p>
+                </div>
+                <span class="branch-count-pill" id="branchMatchCount">Showing 42 / 42 Projects</span>
+            </div>
+
+            <div class="branch-tabs-row" id="branchTabsRow"></div>
+
+            <div class="year-controls-row">
+                <div class="era-pills-row" id="eraPillsRow"></div>
+                <div class="year-select-box">
+                    <label for="exactYearSelect">Year (2010–2030):</label>
+                    <select id="exactYearSelect" class="year-select">
+                        <option value="all">All Years (2010–2030)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="branch-cards-grid" id="branchProjectsGrid"></div>
+
+            <h3 class="hiring-guide-title">💼 Fresher Student Expected Hiring in IT Companies</h3>
+            <div class="hiring-tracks-grid" id="fresherHiringGrid"></div>
+        </section>
 
         <!-- Category Filter Tabs & Search -->
         <div class="category-nav-bar">
@@ -1544,6 +1871,166 @@ function moveShape(id: string, x: number, y: number) {
 
     </main>
 
+    <script src="branch-projects-data.js"></script>
+    <script>
+        // 0. Branch-Wise (AI, AI & ML, CSE, DS, ECE, EEE), Year (2010-2030) & Fresher IT Hiring Logic
+        (function () {
+            const branches = window.PROJECT_BRANCHES || [];
+            const eras = window.PROJECT_ERAS || [];
+            const catalog = window.BRANCH_PROJECTS_CATALOG || [];
+            const tracks = window.FRESHER_HIRING_TRACKS || [];
+
+            let selectedBranch = 'all';
+            let selectedEra = 'all';
+            let selectedExactYear = 'all';
+            let branchQuery = '';
+
+            function populateYearSelect() {
+                const sel = document.getElementById('exactYearSelect');
+                if (!sel) return;
+                for (let y = 2010; y <= 2030; y++) {
+                    const opt = document.createElement('option');
+                    opt.value = String(y);
+                    opt.textContent = String(y);
+                    sel.appendChild(opt);
+                }
+                sel.addEventListener('change', function () {
+                    selectedExactYear = sel.value;
+                    if (selectedExactYear !== 'all') {
+                        selectedEra = 'all';
+                        renderEraPills();
+                    }
+                    renderBranchProjects();
+                });
+            }
+
+            function renderBranchTabs() {
+                const row = document.getElementById('branchTabsRow');
+                if (!row) return;
+                row.innerHTML = '';
+                branches.forEach(function (b) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'branch-tab-btn' + (selectedBranch === b.id ? ' active' : '');
+                    btn.setAttribute('data-branch', b.id);
+                    btn.textContent = b.icon + ' ' + b.label;
+                    btn.onclick = function () {
+                        selectedBranch = b.id;
+                        renderBranchTabs();
+                        renderBranchProjects();
+                    };
+                    row.appendChild(btn);
+                });
+            }
+
+            function renderEraPills() {
+                const row = document.getElementById('eraPillsRow');
+                if (!row) return;
+                row.innerHTML = '';
+                eras.forEach(function (era) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'era-pill-btn' + (selectedEra === era.id ? ' active' : '');
+                    btn.textContent = era.label;
+                    btn.onclick = function () {
+                        selectedEra = era.id;
+                        selectedExactYear = 'all';
+                        const sel = document.getElementById('exactYearSelect');
+                        if (sel) sel.value = 'all';
+                        renderEraPills();
+                        renderBranchProjects();
+                    };
+                    row.appendChild(btn);
+                });
+            }
+
+            function matchesEra(year) {
+                if (selectedExactYear !== 'all') return String(year) === selectedExactYear;
+                if (selectedEra === 'all') return true;
+                const parts = selectedEra.split('-').map(Number);
+                return year >= parts[0] && year <= parts[1];
+            }
+
+            function renderBranchProjects() {
+                const grid = document.getElementById('branchProjectsGrid');
+                const badge = document.getElementById('branchMatchCount');
+                if (!grid) return;
+
+                const filtered = catalog.filter(function (item) {
+                    const okBranch = selectedBranch === 'all' || item.branch === selectedBranch;
+                    const okYear = matchesEra(item.year);
+                    const haystack = (
+                        item.title + ' ' + item.branch + ' ' + item.year + ' ' +
+                        item.summary + ' ' + item.fresherRole + ' ' +
+                        item.tech.join(' ') + ' ' + item.companies.join(' ')
+                    ).toLowerCase();
+                    const okQuery = !branchQuery || haystack.indexOf(branchQuery) !== -1;
+                    return okBranch && okYear && okQuery;
+                });
+
+                if (badge) {
+                    badge.textContent = 'Showing ' + filtered.length + ' / ' + catalog.length + ' Projects';
+                }
+
+                if (!filtered.length) {
+                    grid.innerHTML = '<div style="grid-column: 1 / -1; padding: 20px; text-align: center; color: #94a3b8; background: #070c1e; border: 1px dashed #334155; border-radius: 12px;">No project matches this exact Branch + Year filter. Switch Year to <strong>All Years (2010–2030)</strong> to view all projects for this branch.</div>';
+                    return;
+                }
+
+                grid.innerHTML = filtered.map(function (p) {
+                    return (
+                        '<article class="branch-project-card">' +
+                            '<div class="bp-meta-top">' +
+                                '<span class="bp-branch-pill">' + p.branch + '</span>' +
+                                '<span class="bp-year-pill">Year: ' + p.year + ' • ' + p.demand + '</span>' +
+                            '</div>' +
+                            '<h4 class="bp-title">' + p.title + '</h4>' +
+                            '<p class="bp-summary">' + p.summary + '</p>' +
+                            '<div class="bp-tech-row">' +
+                                p.tech.map(function (t) { return '<span class="bp-tech-chip">' + t + '</span>'; }).join('') +
+                            '</div>' +
+                            '<div class="bp-hiring-box">' +
+                                '<div><strong>Fresher Role:</strong> ' + p.fresherRole + '</div>' +
+                                '<div><strong>Expected IT Companies:</strong> ' + p.companies.join(', ') + '</div>' +
+                            '</div>' +
+                        '</article>'
+                    );
+                }).join('');
+            }
+
+            function renderHiringTracks() {
+                const grid = document.getElementById('fresherHiringGrid');
+                if (!grid) return;
+                grid.innerHTML = tracks.map(function (t) {
+                    return (
+                        '<div class="hiring-track-card">' +
+                            '<div class="hiring-track-top">' +
+                                '<h4>' + t.track + '</h4>' +
+                                '<span class="hiring-ctc-badge">' + t.expectedCTC + '</span>' +
+                            '</div>' +
+                            '<div class="hiring-meta-line"><strong>Branches:</strong> ' + t.branches + '</div>' +
+                            '<div class="hiring-meta-line"><strong>Expected Hiring Companies:</strong> ' + t.companies.join(', ') + '</div>' +
+                            '<div class="hiring-meta-line"><strong>Fresher Roles:</strong> ' + t.roles + '</div>' +
+                            '<div class="hiring-meta-line"><strong>Must-Have Proof:</strong> ' + t.mustHave + '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            window.setBranchSearchQuery = function (q) {
+                branchQuery = String(q || '').toLowerCase().trim();
+                renderBranchProjects();
+            };
+
+            document.addEventListener('DOMContentLoaded', function () {
+                populateYearSelect();
+                renderBranchTabs();
+                renderEraPills();
+                renderBranchProjects();
+                renderHiringTracks();
+            });
+        })();
+    </script>
     <script>
         // 1. Sidebar Toggle & Dynamic User Greeting
         document.addEventListener("DOMContentLoaded", () => {
@@ -1575,12 +2062,14 @@ function moveShape(id: string, x: number, y: number) {
             // Read Dynamic User Name
             try {
                 let user = JSON.parse(localStorage.getItem("learningUser") || "null");
+                if (!user) user = JSON.parse(localStorage.getItem("currentUser") || "null");
                 if (!user) user = JSON.parse(localStorage.getItem("lastCreatedUser") || "null");
-                if (user && user.name) {
+                if (user && (user.name || user.fullName)) {
+                    const displayName = user.name || user.fullName;
                     const topName = document.getElementById("topbarUserName");
                     const topAvatar = document.getElementById("topbarAvatar");
-                    if (topName) topName.textContent = user.name;
-                    if (topAvatar) topAvatar.textContent = user.name.charAt(0).toUpperCase();
+                    if (topName) topName.textContent = displayName;
+                    if (topAvatar) topAvatar.textContent = displayName.charAt(0).toUpperCase();
                 }
             } catch (e) {}
         });
@@ -1628,6 +2117,7 @@ function moveShape(id: string, x: number, y: number) {
             searchInput.addEventListener("input", (e) => {
                 searchQuery = e.target.value.toLowerCase().trim();
                 filterProjects();
+                if (typeof window.setBranchSearchQuery === "function") window.setBranchSearchQuery(searchQuery);
             });
         }
 
@@ -1636,6 +2126,7 @@ function moveShape(id: string, x: number, y: number) {
                 searchQuery = e.target.value.toLowerCase().trim();
                 if (searchInput) searchInput.value = searchQuery;
                 filterProjects();
+                if (typeof window.setBranchSearchQuery === "function") window.setBranchSearchQuery(searchQuery);
             });
         }
 
