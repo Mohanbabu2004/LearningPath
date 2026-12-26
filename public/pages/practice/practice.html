@@ -3,159 +3,633 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Practice Coding | LearningPath</title>
-  <link rel="icon" type="image/png" href="../../favicon.png">
-  <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
-  <link rel="apple-touch-icon" href="../../favicon.png">
+    <meta name="theme-color" content="#050816">
+    <title>Practice Coding (12 Languages × 10 Questions) | LearningPath</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" href="../../favicon.png">
     <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/owner-guard.js"></script>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #050816;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at 12% 14%, rgba(124, 58, 237, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(32, 217, 154, 0.14) 0%, transparent 45%),
+                #050816;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
         }
 
-        .practice-container {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        .tabs-row {
+        /* Sticky Top Navbar */
+        .practice-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 13, 32, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid #1c244b;
+            padding: 12px clamp(14px, 3vw, 32px);
             display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
-        .tab-btn {
-            padding: 8px 18px;
-            border-radius: 6px;
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .brand-logo-pill {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border: 1px solid rgba(192, 132, 252, 0.45);
+        }
+
+        .brand-logo-pill img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .brand-accent {
+            color: #38bdf8;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-pill-btn:hover {
+            border-color: #60a5fa;
+            background: #1e293b;
+        }
+
+        .nav-pill-primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            border-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        .user-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0b1126;
+            border: 1px solid #1e293b;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .user-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #20d99a;
+        }
+
+        /* Main Container */
+        .practice-container {
+            max-width: 1240px;
+            margin: 22px auto 40px;
+            padding: 0 clamp(12px, 2.5vw, 24px);
+        }
+
+        .practice-hero {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .practice-hero h1 {
+            font-size: clamp(22px, 3vw, 28px);
+            font-weight: 800;
+            margin: 0 0 6px;
+            color: #ffffff;
+        }
+
+        .practice-hero p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .overall-stats-pill {
             background: #0b1126;
             border: 1px solid #1c244b;
-            color: #94a3b8;
-            font-weight: bold;
+            border-radius: 12px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
             font-size: 13px;
-            cursor: pointer;
         }
 
-        .tab-btn.active {
+        .overall-stats-pill strong {
+            color: #20d99a;
+            font-size: 15px;
+        }
+
+        /* 12 Languages Selector Grid */
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .lang-btn {
+            background: #0b1126;
+            border: 1px solid #1c244b;
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #cbd5e1;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            border-color: #6645ff;
+            background: #101938;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, rgba(102, 69, 255, 0.28), rgba(32, 217, 154, 0.16));
+            border-color: #20d99a;
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(32, 217, 154, 0.18);
+        }
+
+        .lang-name {
+            font-weight: 700;
+            font-size: 13.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lang-count {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: #151e3f;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .lang-btn.active .lang-count {
+            background: #20d99a;
+            color: #050816;
+        }
+
+        /* 10 Questions Selector Bar */
+        .questions-bar-card {
+            background: #0b1126;
+            border: 1px solid #1c244b;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+
+        .questions-bar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .questions-bar-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .questions-progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            color: #94a3b8;
+        }
+
+        .mini-progress-track {
+            width: 120px;
+            height: 7px;
+            border-radius: 999px;
+            background: #151e3f;
+            overflow: hidden;
+        }
+
+        .mini-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6645ff, #20d99a);
+            transition: width 0.3s ease;
+        }
+
+        .question-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .q-pill-btn {
+            background: #070c1e;
+            border: 1px solid #20284b;
+            border-radius: 8px;
+            padding: 8px 4px;
+            color: #cbd5e1;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            transition: all 0.18s ease;
+        }
+
+        .q-pill-btn:hover {
+            border-color: #6645ff;
+        }
+
+        .q-pill-btn.active {
             background: #20d99a;
             color: #050816;
             border-color: #20d99a;
         }
 
-        .editor-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 20px;
+        .q-pill-btn.solved:not(.active) {
+            border-color: rgba(32, 217, 154, 0.55);
+            color: #20d99a;
         }
 
-        /* Problem Card (Left) */
+        .q-pill-sub {
+            font-size: 10px;
+            font-weight: 600;
+            opacity: 0.82;
+        }
+
+        /* Editor Workspace Grid */
+        .editor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* Problem Card */
         .problem-card {
             background: #0b1126;
             border: 1px solid #1c244b;
             border-radius: 12px;
-            padding: 25px;
+            padding: 22px;
         }
+
+        .problem-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .badge-lang {
+            background: rgba(102, 69, 255, 0.22);
+            border: 1px solid rgba(102, 69, 255, 0.5);
+            color: #c4b5fd;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-diff {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .diff-Easy { background: rgba(32, 217, 154, 0.16); color: #20d99a; border: 1px solid rgba(32, 217, 154, 0.4); }
+        .diff-Medium { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4); }
+        .diff-Hard { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
 
         .problem-card h2 {
             font-size: 20px;
-            margin-bottom: 15px;
+            margin: 0 0 12px;
             color: #ffffff;
         }
 
         .problem-description {
             color: #cbd5e1;
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
-        /* Code Editor Card (Right) */
+        .spec-box {
+            margin-top: 14px;
+            background: #070c1e;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .spec-box div + div {
+            margin-top: 8px;
+        }
+
+        .spec-box code {
+            background: #131c3d;
+            color: #38bdf8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .hint-box {
+            display: none;
+            margin-top: 12px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            color: #bfdbfe;
+            border-radius: 8px;
+            padding: 11px 13px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .problem-footer-nav {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #1c244b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline-sm {
+            background: #070c1e;
+            border: 1px solid #2b3666;
+            color: #cbd5e1;
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.18s ease;
+        }
+
+        .btn-outline-sm:hover:not(:disabled) {
+            border-color: #38bdf8;
+            color: #ffffff;
+        }
+
+        .btn-outline-sm:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Editor Card */
         .editor-card {
             background: #0b1126;
             border: 1px solid #1c244b;
             border-radius: 12px;
-            padding: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
+        }
+
+        .editor-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12.5px;
+            color: #94a3b8;
+        }
+
+        .file-tab-name {
+            background: #070c1e;
+            border: 1px solid #20284b;
+            padding: 5px 11px;
+            border-radius: 6px;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 700;
         }
 
         .code-textarea {
             width: 100%;
-            height: 250px;
+            min-height: 235px;
             background: #070c1e;
             border: 1px solid #20284b;
             border-radius: 8px;
             color: #20d99a;
             font-family: 'Courier New', Courier, monospace;
-            font-size: 14px;
-            padding: 15px;
+            font-size: 13.5px;
+            padding: 14px;
             line-height: 1.5;
             resize: vertical;
             outline: none;
         }
 
-        /* Input / Output Section */
+        .code-textarea:focus {
+            border-color: #6645ff;
+        }
+
         .io-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            gap: 14px;
             background: #070c1e;
             border: 1px solid #20284b;
             border-radius: 8px;
-            padding: 15px;
+            padding: 14px;
         }
 
         .io-box label {
             display: block;
-            font-size: 12px;
+            font-size: 11.5px;
             color: #94a3b8;
-            font-weight: bold;
-            margin-bottom: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 6px;
         }
 
         .io-input, .io-output {
             width: 100%;
+            min-height: 40px;
             background: #0b1126;
             border: 1px solid #1c244b;
             border-radius: 6px;
             color: #ffffff;
-            padding: 8px 12px;
-            font-family: monospace;
+            padding: 9px 12px;
+            font-family: 'Courier New', Courier, monospace;
             font-size: 13px;
+            word-break: break-word;
+        }
+
+        .html-preview-box {
+            display: none;
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 8px;
+            padding: 14px;
+            border: 1px solid #334155;
+            font-family: sans-serif;
+            font-size: 13px;
+        }
+
+        .submit-feedback {
+            display: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .submit-feedback.ok {
+            display: block;
+            background: rgba(32, 217, 154, 0.14);
+            border: 1px solid rgba(32, 217, 154, 0.45);
+            color: #6ee7b7;
+        }
+
+        .submit-feedback.err {
+            display: block;
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            color: #fda4af;
         }
 
         .buttons-row {
             display: flex;
-            justify-content: flex-end;
-            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .buttons-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .btn-run {
             background: #20d99a;
             color: #050816;
             border: none;
-            padding: 10px 22px;
-            border-radius: 6px;
-            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 7px;
+            font-weight: 800;
             font-size: 13px;
             cursor: pointer;
         }
 
         .btn-submit {
-            background: #6645ff;
+            background: linear-gradient(135deg, #6645ff, #4f46e5);
             color: #ffffff;
             border: none;
-            padding: 10px 22px;
-            border-radius: 6px;
-            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 7px;
+            font-weight: 800;
             font-size: 13px;
             cursor: pointer;
         }
 
+        @media (max-width: 1024px) {
+            .languages-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+
         @media (max-width: 850px) {
             .editor-grid { grid-template-columns: 1fr; }
+            .question-pills-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 560px) {
+            .languages-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .io-container { grid-template-columns: 1fr; }
+            .practice-topbar { padding: 10px 12px; }
         }
     </style>
 </head>
@@ -163,7 +637,7 @@
 
     <!-- Auth Guard Modal for Non-Registered Users -->
     <div id="learningAuthGuardModal" class="auth-modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 999999; align-items: center; justify-content: center; padding: 20px;">
-        <div class="auth-modal-card" style="background: #ffffff; border-radius: 20px; max-width: 440px; width: 100%; padding: 32px 28px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.2); animation: authModalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <div class="auth-modal-card" style="background: #ffffff; border-radius: 20px; max-width: 440px; width: 100%; padding: 32px 28px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.2); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
             <div class="auth-modal-icon-badge" style="width: 64px; height: 64px; border-radius: 50%; background: #eff6ff; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 16px; border: 2px solid #bfdbfe; margin-left: auto; margin-right: auto;">🔒</div>
             <h3 style="color: #0f172a; font-size: 21px; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.3px;">your create an account not completed</h3>
             <p style="color: #64748b; font-size: 14.5px; line-height: 1.55; margin: 0 0 22px;">
@@ -183,138 +657,474 @@
         </div>
     </div>
 
-
     <!-- Header Navbar -->
-    <header class="navbar">
-        <div class="logo">
-            <div class="logo-bars"><span></span><span></span><span></span></div>
-            <span class="logo-white">Learning</span><span class="logo-purple">Path</span>
+    <header class="practice-topbar">
+        <div class="topbar-left">
+            <a href="../../index.html" class="brand-link">
+                <span class="brand-logo-pill">
+                    <img src="../../assets/icons/learningpath-logo.png" alt="LearningPath">
+                </span>
+                <span>Learning<span class="brand-accent">Path</span></span>
+            </a>
+            <div class="nav-actions">
+                <button type="button" class="nav-pill-btn" onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href='../dashboard/home.html'; }">← Back</button>
+                <a href="../dashboard/home.html" class="nav-pill-btn">📊 Dashboard</a>
+                <a href="../../index.html" class="nav-pill-btn nav-pill-primary">🏠 Home</a>
+            </div>
         </div>
-        <div class="user-name">Learner</div>
+        <div class="user-chip">
+            <span class="user-dot"></span>
+            <span id="practiceUserName">Learner</span>
+        </div>
     </header>
 
     <div class="practice-container">
 
-        <!-- Difficulty Tabs (Screen 14) -->
-        <div class="tabs-row">
-            <button class="tab-btn active">Easy</button>
-            <button class="tab-btn">Medium</button>
-            <button class="tab-btn">Hard</button>
+        <div class="practice-hero">
+            <div>
+                <h1>Practice Coding</h1>
+                <p>Only the <strong>12 Programming Languages</strong> — <strong>10 Practice Questions</strong> per language (120 challenges total).</p>
+            </div>
+            <div class="overall-stats-pill">
+                <span>Total Solved: <strong id="totalSolvedCount">0</strong> / <strong>120</strong></span>
+                <span>Language: <strong id="activeLangScore">0 / 10</strong></span>
+            </div>
         </div>
 
+        <!-- 12 Programming Languages Selector -->
+        <div class="section-label">
+            <span>Select Programming Language (12 Languages)</span>
+            <span id="activeLangTagline">Systems &amp; Memory Foundations</span>
+        </div>
+        <div class="languages-grid" id="languagesGrid"></div>
+
+        <!-- 10 Practice Questions Selector -->
+        <div class="questions-bar-card">
+            <div class="questions-bar-top">
+                <div class="questions-bar-title" id="questionsBarTitle">C — Practice Questions (10 Questions)</div>
+                <div class="questions-progress-wrap">
+                    <span id="questionProgressText">Question 1 of 10</span>
+                    <div class="mini-progress-track">
+                        <div class="mini-progress-fill" id="langProgressFill"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="question-pills-grid" id="questionPillsGrid"></div>
+        </div>
+
+        <!-- Practice Workspace -->
         <div class="editor-grid">
 
-            <!-- Problem Card (Left) -->
+            <!-- Left: Problem Card -->
             <div class="problem-card">
-                <h2>Practice Coding</h2>
-                <div class="problem-description">
-                    <p><strong>Problem:</strong> Write a C program to check whether a number is Even or Odd.</p>
-                    <br>
-                    <p><strong>Input Format:</strong> A single integer <code>n</code>.</p>
-                    <p><strong>Output Format:</strong> Print <code>Even</code> if the number is even, otherwise print <code>Odd</code>.</p>
+                <div class="problem-meta-row">
+                    <span class="badge-lang" id="problemLangBadge">C • Question 1 / 10</span>
+                    <span class="badge-diff diff-Easy" id="problemDiffBadge">Easy</span>
+                </div>
+                <h2 id="problemTitle">Even or Odd Checker</h2>
+                <div class="problem-description" id="problemText"></div>
+
+                <div class="spec-box">
+                    <div><strong>Input Format:</strong> <span id="problemInputFmt"></span></div>
+                    <div><strong>Output Format:</strong> <span id="problemOutputFmt"></span></div>
+                    <div><strong>Sample Input:</strong> <code id="problemSampleIn"></code> &nbsp; <strong>Expected:</strong> <code id="problemSampleOut"></code></div>
+                </div>
+
+                <div class="hint-box" id="hintBox"></div>
+
+                <div class="problem-footer-nav">
+                    <button type="button" class="btn-outline-sm" onclick="toggleHint()">💡 Show Hint</button>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn-outline-sm" id="prevQBtn" onclick="stepQuestion(-1)">← Previous</button>
+                        <button type="button" class="btn-outline-sm" id="nextQBtn" onclick="stepQuestion(1)">Next →</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Code Editor Card (Right) -->
+            <!-- Right: Code Editor + I/O Card -->
             <div class="editor-card">
+                <div class="editor-header-row">
+                    <span class="file-tab-name" id="editorFileTab">main.c</span>
+                    <button type="button" class="btn-outline-sm" onclick="resetStarterCode()">🔄 Reset Code</button>
+                </div>
 
-                <textarea class="code-textarea" id="codeEditor" spellcheck="false">#include <stdio.h>
+                <textarea class="code-textarea" id="codeEditor" spellcheck="false"></textarea>
 
-int main() {
-    int n;
-    scanf("%d", &n);
-
-    if(n % 2 == 0)
-        printf("Even");
-    else
-        printf("Odd");
-
-    return 0;
-}</textarea>
-
-                <!-- Input / Output -->
                 <div class="io-container">
                     <div class="io-box">
-                        <label>Input</label>
-                        <input type="text" class="io-input" id="userInput" value="4">
+                        <label for="userInput">Input</label>
+                        <input type="text" class="io-input" id="userInput" value="">
                     </div>
                     <div class="io-box">
                         <label>Output</label>
-                        <div class="io-output" id="userOutput">Even</div>
+                        <div class="io-output" id="userOutput"></div>
                     </div>
                 </div>
 
-                <!-- Run / Submit Buttons -->
-                <div class="buttons-row">
-                    <button class="btn-run" onclick="runCode()">Run Code</button>
-                    <button class="btn-submit" onclick="submitCode()">Submit</button>
-                </div>
+                <div class="html-preview-box" id="htmlPreviewBox"></div>
+                <div class="submit-feedback" id="submitFeedback"></div>
 
+                <div class="buttons-row">
+                    <span style="font-size: 12px; color: #94a3b8;">Edit code &amp; test custom input anytime</span>
+                    <div class="buttons-right">
+                        <button type="button" class="btn-run" onclick="runCode()">▶ Run Code</button>
+                        <button type="button" class="btn-submit" onclick="submitCode()">✓ Submit</button>
+                    </div>
+                </div>
             </div>
 
         </div>
 
     </div>
 
+    <script src="practice-questions.js"></script>
     <script>
-        function runCode() {
-            const inputVal = parseInt(document.getElementById("userInput").value);
-            const outputBox = document.getElementById("userOutput");
+        (function () {
+            const LANGUAGES = Array.isArray(window.PRACTICE_LANGUAGES) ? window.PRACTICE_LANGUAGES : [];
+            let activeLangIndex = 0;
+            let activeQuestionIndex = 0;
 
-            if (isNaN(inputVal)) {
-                outputBox.textContent = "Invalid Input";
-                outputBox.style.color = "#ff3e57";
-            } else {
-                const result = (inputVal % 2 === 0) ? "Even" : "Odd";
-                outputBox.textContent = result;
-                outputBox.style.color = "#20d99a";
+            function getActiveUserObj() {
+                try {
+                    return JSON.parse(localStorage.getItem('learningUser') || 'null') ||
+                           JSON.parse(localStorage.getItem('currentUser') || 'null') ||
+                           JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');
+                } catch (e) {
+                    return null;
+                }
             }
-        }
 
-        function submitCode() {
-            alert("🎉 Solution Accepted! Test cases passed: 5/5");
-        }
+            function getProgressKey() {
+                const u = getActiveUserObj();
+                const id = u && u.email ? String(u.email).trim().toLowerCase() : 'guest';
+                return 'lp_practice_solved_' + id;
+            }
+
+            function loadSolvedMap() {
+                try {
+                    return JSON.parse(localStorage.getItem(getProgressKey()) || '{}') || {};
+                } catch (e) {
+                    return {};
+                }
+            }
+
+            function saveSolvedMap(map) {
+                try {
+                    localStorage.setItem(getProgressKey(), JSON.stringify(map));
+                } catch (e) {}
+            }
+
+            function isSolved(langId, qId) {
+                const map = loadSolvedMap();
+                return Boolean(map[langId] && map[langId][qId]);
+            }
+
+            function markSolved(langId, qId) {
+                const map = loadSolvedMap();
+                if (!map[langId]) map[langId] = {};
+                map[langId][qId] = true;
+                saveSolvedMap(map);
+            }
+
+            function getLangSolvedCount(langId) {
+                const map = loadSolvedMap();
+                return map[langId] ? Object.keys(map[langId]).length : 0;
+            }
+
+            function getTotalSolvedCount() {
+                const map = loadSolvedMap();
+                let total = 0;
+                LANGUAGES.forEach(function (lang) {
+                    if (map[lang.id]) total += Object.keys(map[lang.id]).length;
+                });
+                return total;
+            }
+
+            function hydrateUserHeader() {
+                const u = getActiveUserObj();
+                const label = document.getElementById('practiceUserName');
+                if (label && u && (u.name || u.fullName)) {
+                    label.textContent = u.name || u.fullName;
+                }
+            }
+
+            function renderLanguagesGrid() {
+                const grid = document.getElementById('languagesGrid');
+                if (!grid) return;
+                grid.innerHTML = '';
+                LANGUAGES.forEach(function (lang, idx) {
+                    const solved = getLangSolvedCount(lang.id);
+                    const total = lang.questions.length;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'lang-btn' + (idx === activeLangIndex ? ' active' : '');
+                    btn.setAttribute('data-lang-id', lang.id);
+                    btn.innerHTML =
+                        '<span class="lang-name">' + lang.name + '</span>' +
+                        '<span class="lang-count">' + solved + '/' + total + '</span>';
+                    btn.onclick = function () {
+                        activeLangIndex = idx;
+                        activeQuestionIndex = 0;
+                        renderAll();
+                    };
+                    grid.appendChild(btn);
+                });
+            }
+
+            function renderQuestionsBar() {
+                const lang = LANGUAGES[activeLangIndex];
+                if (!lang) return;
+                const total = lang.questions.length;
+                const solvedCount = getLangSolvedCount(lang.id);
+
+                document.getElementById('activeLangTagline').textContent = lang.tagline;
+                document.getElementById('questionsBarTitle').textContent =
+                    lang.name + ' — Practice Questions (' + total + ' Questions)';
+                document.getElementById('questionProgressText').textContent =
+                    'Question ' + (activeQuestionIndex + 1) + ' of ' + total + ' • Solved: ' + solvedCount + '/' + total;
+                document.getElementById('activeLangScore').textContent = solvedCount + ' / ' + total;
+                document.getElementById('totalSolvedCount').textContent = String(getTotalSolvedCount());
+                document.getElementById('langProgressFill').style.width = ((solvedCount / total) * 100) + '%';
+
+                const pills = document.getElementById('questionPillsGrid');
+                pills.innerHTML = '';
+                lang.questions.forEach(function (q, qIdx) {
+                    const solved = isSolved(lang.id, q.id);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'q-pill-btn' +
+                        (qIdx === activeQuestionIndex ? ' active' : '') +
+                        (solved ? ' solved' : '');
+                    btn.setAttribute('data-q-index', String(qIdx));
+                    btn.title = q.title + ' (' + q.difficulty + ')';
+                    btn.innerHTML =
+                        '<span>Q' + q.id + (solved ? ' ✓' : '') + '</span>' +
+                        '<span class="q-pill-sub">' + q.difficulty + '</span>';
+                    btn.onclick = function () {
+                        activeQuestionIndex = qIdx;
+                        renderAll();
+                    };
+                    pills.appendChild(btn);
+                });
+            }
+
+            function renderActiveQuestion() {
+                const lang = LANGUAGES[activeLangIndex];
+                if (!lang) return;
+                const q = lang.questions[activeQuestionIndex];
+                if (!q) return;
+
+                document.getElementById('problemLangBadge').textContent =
+                    lang.name + ' • Question ' + q.id + ' / ' + lang.questions.length;
+
+                const diffBadge = document.getElementById('problemDiffBadge');
+                diffBadge.textContent = q.difficulty;
+                diffBadge.className = 'badge-diff diff-' + q.difficulty;
+
+                document.getElementById('problemTitle').textContent = q.id + '. ' + q.title;
+                document.getElementById('problemText').textContent = q.problem;
+                document.getElementById('problemInputFmt').textContent = q.inputFormat;
+                document.getElementById('problemOutputFmt').textContent = q.outputFormat;
+                document.getElementById('problemSampleIn').textContent = q.sampleInput;
+                document.getElementById('problemSampleOut').textContent = q.expectedOutput;
+
+                const hintBox = document.getElementById('hintBox');
+                hintBox.style.display = 'none';
+                hintBox.textContent = '💡 Hint: ' + q.hint;
+
+                document.getElementById('editorFileTab').textContent = lang.fileExt;
+                document.getElementById('codeEditor').value = q.starterCode;
+                document.getElementById('userInput').value = q.sampleInput;
+
+                const outBox = document.getElementById('userOutput');
+                outBox.textContent = 'Ready — click "▶ Run Code" to execute.';
+                outBox.style.color = '#94a3b8';
+
+                const preview = document.getElementById('htmlPreviewBox');
+                preview.style.display = 'none';
+                preview.innerHTML = '';
+
+                const fb = document.getElementById('submitFeedback');
+                fb.className = 'submit-feedback';
+                fb.textContent = '';
+
+                document.getElementById('prevQBtn').disabled = activeQuestionIndex === 0;
+                document.getElementById('nextQBtn').disabled = activeQuestionIndex === lang.questions.length - 1;
+            }
+
+            function renderAll() {
+                renderLanguagesGrid();
+                renderQuestionsBar();
+                renderActiveQuestion();
+            }
+
+            function validateCodeHasBasics(lang, q, code) {
+                const trimmed = String(code || '').trim();
+                if (trimmed.length < 12) {
+                    return { ok: false, reason: 'Please write valid ' + lang.name + ' code before running.' };
+                }
+                const lower = trimmed.toLowerCase();
+                const keywords = Array.isArray(q.requiredKeywords) ? q.requiredKeywords : [];
+                const missing = keywords.filter(function (kw) {
+                    return lower.indexOf(String(kw).toLowerCase()) === -1;
+                });
+                if (missing.length > 0) {
+                    return {
+                        ok: false,
+                        reason: 'Incomplete ' + lang.name + ' solution: expected keyword/syntax "' + missing[0] + '".'
+                    };
+                }
+                return { ok: true };
+            }
+
+            window.toggleHint = function () {
+                const hintBox = document.getElementById('hintBox');
+                hintBox.style.display = hintBox.style.display === 'block' ? 'none' : 'block';
+            };
+
+            window.stepQuestion = function (delta) {
+                const lang = LANGUAGES[activeLangIndex];
+                if (!lang) return;
+                const next = activeQuestionIndex + delta;
+                if (next >= 0 && next < lang.questions.length) {
+                    activeQuestionIndex = next;
+                    renderAll();
+                }
+            };
+
+            window.resetStarterCode = function () {
+                const lang = LANGUAGES[activeLangIndex];
+                const q = lang && lang.questions[activeQuestionIndex];
+                if (!q) return;
+                document.getElementById('codeEditor').value = q.starterCode;
+                document.getElementById('userInput').value = q.sampleInput;
+                document.getElementById('userOutput').textContent = 'Code reset to starter template.';
+                document.getElementById('userOutput').style.color = '#94a3b8';
+                document.getElementById('submitFeedback').className = 'submit-feedback';
+                document.getElementById('htmlPreviewBox').style.display = 'none';
+            };
+
+            window.runCode = function () {
+                const lang = LANGUAGES[activeLangIndex];
+                const q = lang && lang.questions[activeQuestionIndex];
+                if (!q) return;
+
+                const code = document.getElementById('codeEditor').value;
+                const inputVal = document.getElementById('userInput').value;
+                const outputBox = document.getElementById('userOutput');
+                const preview = document.getElementById('htmlPreviewBox');
+                preview.style.display = 'none';
+
+                const check = validateCodeHasBasics(lang, q, code);
+                if (!check.ok) {
+                    outputBox.textContent = check.reason;
+                    outputBox.style.color = '#ff3e57';
+                    return false;
+                }
+
+                const result = q.evaluate(inputVal, code);
+                outputBox.textContent = result.output;
+                outputBox.style.color = result.ok ? '#20d99a' : '#ff3e57';
+
+                if (result.ok && result.htmlPreview) {
+                    preview.innerHTML = result.htmlPreview;
+                    preview.style.display = 'block';
+                }
+                return result.ok;
+            };
+
+            window.submitCode = function () {
+                const lang = LANGUAGES[activeLangIndex];
+                const q = lang && lang.questions[activeQuestionIndex];
+                if (!q) return;
+
+                const fb = document.getElementById('submitFeedback');
+                const code = document.getElementById('codeEditor').value;
+                const check = validateCodeHasBasics(lang, q, code);
+                if (!check.ok) {
+                    fb.className = 'submit-feedback err';
+                    fb.textContent = '✖ ' + check.reason;
+                    return;
+                }
+
+                const sampleRes = q.evaluate(q.sampleInput, code);
+                const passedSample = sampleRes.ok && String(sampleRes.output).trim() === String(q.expectedOutput).trim();
+                if (!passedSample) {
+                    fb.className = 'submit-feedback err';
+                    fb.textContent = '✖ Output mismatch on sample input. Expected "' + q.expectedOutput + '", got "' + sampleRes.output + '".';
+                    return;
+                }
+
+                markSolved(lang.id, q.id);
+                window.runCode();
+                renderLanguagesGrid();
+                renderQuestionsBar();
+
+                fb.className = 'submit-feedback ok';
+                fb.textContent = '🎉 Accepted! ' + lang.name + ' Question ' + q.id + '/10 verified and saved.';
+            };
+
+            function initPractice() {
+                hydrateUserHeader();
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const reqLang = (params.get('lang') || '').trim().toLowerCase();
+                    if (reqLang) {
+                        const foundIdx = LANGUAGES.findIndex(function (l) {
+                            return l.id === reqLang || l.name.toLowerCase() === reqLang;
+                        });
+                        if (foundIdx !== -1) activeLangIndex = foundIdx;
+                    }
+                } catch (e) {}
+                renderAll();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPractice);
+            } else {
+                initPractice();
+            }
+        })();
     </script>
 
-<script>
-    function checkLearningAccess() {
-    try {
-        if (localStorage.getItem('ownerAccessGranted') === 'true') return true;
-        if (localStorage.getItem('accountCompleted') !== 'true') return false;
-        const user = JSON.parse(localStorage.getItem('learningUser') || 'null');
-        if (user && (user.email || user.name || user.id)) return true;
-        const lastCreated = JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');
-        if (lastCreated && (lastCreated.email || lastCreated.name)) return true;
-        const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
-        if (currentUser && (currentUser.email || currentUser.name || currentUser.fullName)) return true;
-        const token = localStorage.getItem('token') || localStorage.getItem('authToken');
-        if (token) return true;
-    } catch (e) {}
-    return false;
-}
+    <script>
+        function checkLearningAccess() {
+            try {
+                if (localStorage.getItem('ownerAccessGranted') === 'true') return true;
+                if (localStorage.getItem('accountCompleted') !== 'true') return false;
+                const user = JSON.parse(localStorage.getItem('learningUser') || 'null');
+                if (user && (user.email || user.name || user.id)) return true;
+                const lastCreated = JSON.parse(localStorage.getItem('lastCreatedUser') || 'null');
+                if (lastCreated && (lastCreated.email || lastCreated.name)) return true;
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                if (currentUser && (currentUser.email || currentUser.name || currentUser.fullName)) return true;
+                const token = localStorage.getItem('token') || localStorage.getItem('authToken');
+                if (token) return true;
+            } catch (e) {}
+            return false;
+        }
 
-    (function() {
-        function verifyAuth() {
-            if (!checkLearningAccess()) {
-                const guard = document.getElementById("learningAuthGuardModal");
-                if (guard) {
-                    guard.style.display = "flex";
-                    // prevent interaction with body
-                    document.body.style.overflow = "hidden";
+        (function () {
+            function verifyAuth() {
+                if (!checkLearningAccess()) {
+                    const guard = document.getElementById('learningAuthGuardModal');
+                    if (guard) {
+                        guard.style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+                    }
+                } else {
+                    const guard = document.getElementById('learningAuthGuardModal');
+                    if (guard) guard.style.display = 'none';
+                    document.body.style.overflow = '';
                 }
-            } else {
-                const guard = document.getElementById("learningAuthGuardModal");
-                if (guard) guard.style.display = "none";
-                document.body.style.overflow = "";
             }
-        }
-        if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", verifyAuth);
-        } else {
-            verifyAuth();
-        }
-    })();
-</script>
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', verifyAuth);
+            } else {
+                verifyAuth();
+            }
+        })();
+    </script>
 
 </body>
 </html>
