@@ -535,6 +535,164 @@
         @media (max-width: 600px) {
             .screen7-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         }
+
+        /* Present (2026) & Future Programming Languages Toggle + Cards */
+        .roadmap-view-tabs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 0 auto 24px;
+        }
+
+        .roadmap-tab-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .roadmap-tab-btn:hover {
+            border-color: rgba(168, 85, 247, 0.65);
+            color: #ffffff;
+        }
+
+        .roadmap-tab-btn.active {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+        }
+
+        .roadmap-section-divider {
+            margin: 34px 0 22px;
+            padding-top: 26px;
+            border-top: 1px solid rgba(168, 85, 247, 0.25);
+            text-align: center;
+        }
+
+        .roadmap-section-divider h3 {
+            font-size: 21px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .roadmap-section-divider p {
+            font-size: 13.5px;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .future-badge-pill {
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            color: #7dd3fc;
+        }
+
+        .future-feature-tag {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .future-lang-card {
+            cursor: pointer;
+            text-align: center;
+            border-color: rgba(56, 189, 248, 0.22);
+        }
+
+        .future-lang-card:hover {
+            border-color: rgba(32, 217, 154, 0.65);
+            box-shadow: 0 16px 32px rgba(14, 165, 233, 0.25);
+        }
+
+        .future-detail-drawer {
+            display: none;
+            margin-top: 22px;
+            padding: 20px 22px;
+            border-radius: 18px;
+            background: linear-gradient(160deg, rgba(16, 23, 52, 0.92), rgba(7, 11, 28, 0.96));
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+            text-align: left;
+        }
+
+        .future-detail-drawer.open {
+            display: block;
+        }
+
+        .future-drawer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .future-drawer-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .future-drawer-meta {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .future-meta-box {
+            background: rgba(5, 8, 22, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.20);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .future-meta-box strong {
+            color: #38bdf8;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .future-prereq-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #20d99a, #0ea5e9);
+            color: #041016;
+            font-weight: 800;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .future-drawer-meta { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 
@@ -648,10 +806,22 @@
 
             <div class="screen7-header">
                 <h2>Learning Roadmap</h2>
-                <p id="roadmapAccessSubtitle">12 Programming Languages</p>
+                <p id="roadmapAccessSubtitle">Present Programming Languages (2026) &amp; Future Languages (2026–2030+)</p>
             </div>
 
-            <div class="screen7-grid">
+            <div class="roadmap-view-tabs" role="tablist" aria-label="Roadmap Year View">
+                <button type="button" class="roadmap-tab-btn active" onclick="filterRoadmapSection('all', this)">✨ All (Present 2026 + Future)</button>
+                <button type="button" class="roadmap-tab-btn" onclick="filterRoadmapSection('present', this)">📅 Present in 2026 (12 Languages)</button>
+                <button type="button" class="roadmap-tab-btn" onclick="filterRoadmapSection('future', this)">🚀 Future &amp; Features (12 Languages)</button>
+            </div>
+
+            <div id="present2026Block">
+                <div class="roadmap-section-divider" style="margin-top: 0; padding-top: 0; border-top: none;">
+                    <h3>📅 Present Programming Languages (2026)</h3>
+                    <p>12 Core Foundation &amp; Production Languages currently unlocked in LearningPath</p>
+                </div>
+
+                <div class="screen7-grid">
                 <a href="c.html" class="screen7-lang-card">
                     <div class="screen7-icon-circle" style="color: #38bdf8; font-weight: 900;">C</div>
                     <span class="screen7-lang-name">C</span>
@@ -712,6 +882,35 @@
                     <span class="screen7-lang-name">CSS</span>
                     <span class="screen7-status-pill">✓ Unlocked</span>
                 </a>
+                </div>
+            </div>
+
+            <!-- Future & Rising Programming Languages (Features 2026-2030+) -->
+            <div id="futureLanguagesBlock">
+                <div class="roadmap-section-divider">
+                    <h3>🚀 Future Programming Languages &amp; Features (2026–2030+)</h3>
+                    <p>Next-generation languages &amp; key features to upgrade into after mastering your 2026 core stack (click any language to inspect features)</p>
+                </div>
+
+                <div class="screen7-grid" id="futureLanguagesGrid"></div>
+
+                <div class="future-detail-drawer" id="futureDetailDrawer" aria-live="polite">
+                    <div class="future-drawer-top">
+                        <div class="future-drawer-title" id="futureDrawerTitle">🦀 Rust</div>
+                        <button type="button" class="roadmap-tab-btn" onclick="closeFutureDrawer()">✕ Close</button>
+                    </div>
+                    <div class="future-drawer-meta">
+                        <div class="future-meta-box">
+                            <strong>Key Features &amp; Capabilities</strong>
+                            <span id="futureDrawerFeatures"></span>
+                        </div>
+                        <div class="future-meta-box">
+                            <strong>Industry Scope &amp; Prerequisite (2026 → Future)</strong>
+                            <span id="futureDrawerPrereq"></span>
+                        </div>
+                    </div>
+                    <a href="c.html" class="future-prereq-cta" id="futureDrawerCta">Start Prerequisite Track →</a>
+                </div>
             </div>
         </section>
     </main>
@@ -779,13 +978,13 @@
             const sub = document.getElementById('roadmapAccessSubtitle');
             const pills = document.querySelectorAll('.screen7-status-pill');
             if (owner) {
-                if (sub) sub.textContent = '12 Programming Languages · Owner Full Access';
+                if (sub) sub.textContent = '12 Present (2026) + 12 Future Programming Languages · Owner Full Access';
                 pills.forEach(p => {
                     p.textContent = '👑 Owner Unlocked';
                     p.classList.add('is-owner-chip');
                 });
             } else if (authed) {
-                if (sub) sub.textContent = '12 Programming Languages · Account Unlocked';
+                if (sub) sub.textContent = '12 Present (2026) + 12 Future Programming Languages · Account Unlocked';
             } else {
                 if (sub) sub.textContent = 'Complete Create Account to unlock all 12 courses';
                 pills.forEach(p => {
@@ -793,6 +992,170 @@
                     p.classList.add('is-locked-chip');
                 });
             }
+
+            // Render Future Programming Languages & Features (2026-2030+)
+            const FUTURE_LANGUAGES = [
+                {
+                    name: 'Rust',
+                    icon: '🦀',
+                    horizon: '2026–2030+',
+                    tagline: 'Memory-Safe Systems & Wasm',
+                    features: 'Zero-cost abstractions, borrow checker memory safety without garbage collection, fearless concurrency, and first-class WebAssembly/cloud infrastructure tooling.',
+                    scope: 'Cloud runtimes, OS kernels, Blockchain, Edge Wasm (Amazon, Cloudflare, Microsoft, Discord)',
+                    prereqLabel: 'C / C++',
+                    prereqHref: 'c.html'
+                },
+                {
+                    name: 'Go (Golang)',
+                    icon: '🐹',
+                    horizon: '2026–2030+',
+                    tagline: 'Cloud & Kubernetes Backends',
+                    features: 'Ultra-fast compilation, lightweight goroutines & channels for massive concurrency, built-in standard library, and simple static binary deployment.',
+                    scope: 'Microservices, DevOps, Docker/Kubernetes tooling, API Gateways (Google, Uber, Dropbox)',
+                    prereqLabel: 'C / Python',
+                    prereqHref: 'c.html'
+                },
+                {
+                    name: 'Mojo',
+                    icon: '🔥',
+                    horizon: '2026–2030+',
+                    tagline: 'Python + Hardware AI Speed',
+                    features: 'Python-compatible syntax combined with systems memory ownership, SIMD vectorization, and direct GPU/AI accelerator kernel performance.',
+                    scope: 'AI Inference Engines, Custom Neural Kernels, ML Systems (Modular, NVIDIA AI Ecosystem)',
+                    prereqLabel: 'Python / CUDA',
+                    prereqHref: 'python.html'
+                },
+                {
+                    name: 'Kotlin',
+                    icon: '🟣',
+                    horizon: '2026–2030+',
+                    tagline: 'Android & KMP Multiplatform',
+                    features: 'Null-safety by design, coroutines structured concurrency, concise Jetpack Compose UI, and Kotlin Multiplatform sharing code across Android, iOS & JVM.',
+                    scope: 'Native Android Apps, Spring/Ktor Cloud Services, Cross-Platform Mobile (Google, JetBrains)',
+                    prereqLabel: 'Java',
+                    prereqHref: 'java.html'
+                },
+                {
+                    name: 'Swift',
+                    icon: '🕊️',
+                    horizon: '2026–2030+',
+                    tagline: 'Apple iOS, Spatial & Server',
+                    features: 'ARC memory management, actor-based async/await concurrency, SwiftUI declarative apps, and Swift on Server for ultra-low memory containers.',
+                    scope: 'iOS, macOS, visionOS Spatial Computing, Embedded Swift (Apple, Stripe, Uber)',
+                    prereqLabel: 'C++ / Java',
+                    prereqHref: 'cpp.html'
+                },
+                {
+                    name: 'Zig',
+                    icon: '⚡',
+                    horizon: '2026–2030+',
+                    tagline: 'Modern C Replacement & Comptime',
+                    features: 'No hidden control flow or allocations, compile-time code execution (comptime), seamless drop-in C/C++ cross-compiler toolchain.',
+                    scope: 'Embedded Systems, Compilers, High-Performance Engines (Bun, Uber, Systems Tooling)',
+                    prereqLabel: 'C',
+                    prereqHref: 'c.html'
+                },
+                {
+                    name: 'Carbon',
+                    icon: '🧬',
+                    horizon: '2027–2030+',
+                    tagline: 'Experimental C++ Successor',
+                    features: 'Bidirectional zero-overhead C++ interoperability, modern generics, package management, and incremental migration path for huge C++ monoliths.',
+                    scope: 'Large-Scale Performance Systems, Game & Browser Engines (Google & C++ Ecosystems)',
+                    prereqLabel: 'C++',
+                    prereqHref: 'cpp.html'
+                },
+                {
+                    name: 'Julia',
+                    icon: '🔬',
+                    horizon: '2026–2030+',
+                    tagline: 'Scientific Computing & Differential ML',
+                    features: 'Multiple dispatch polymorphism, LLVM JIT execution approaching C speed, native matrix algebra, and seamless Python/R/C interop.',
+                    scope: 'Scientific AI, Climate/Bio Modeling, Quantitative Finance (NASA, MIT, Quant Labs)',
+                    prereqLabel: 'Python / R',
+                    prereqHref: 'r.html'
+                },
+                {
+                    name: 'Dart',
+                    icon: '🎯',
+                    horizon: '2026–2030+',
+                    tagline: 'Flutter Cross-Platform UI',
+                    features: 'Sound null safety, stateful hot-reload AOT/JIT dual compilation, Impeller 120fps rendering engine across Android, iOS, Web & Desktop.',
+                    scope: 'Cross-Platform Mobile & Startup Apps (Google Pay, BMW, Nubank, Alibaba)',
+                    prereqLabel: 'TypeScript / JavaScript',
+                    prereqHref: 'typescript.html'
+                },
+                {
+                    name: 'Elixir',
+                    icon: '💧',
+                    horizon: '2026–2030+',
+                    tagline: 'Fault-Tolerant Distributed Systems',
+                    features: 'Actor-model supervision trees on Erlang BEAM VM, millions of lightweight processes, Phoenix LiveView real-time apps with 99.999% uptime.',
+                    scope: 'Real-Time Chat, Fintech Telemetry, Distributed Backends (Discord, PepsiCo, Toyota)',
+                    prereqLabel: 'Ruby / JavaScript',
+                    prereqHref: 'ruby.html'
+                },
+                {
+                    name: 'Solidity',
+                    icon: '⛓️',
+                    horizon: '2026–2030+',
+                    tagline: 'Smart Contracts & EVM Protocols',
+                    features: 'Statically typed EVM bytecode contracts, deterministic gas-metered execution, verifiable token standards, and Layer-2 rollup integration.',
+                    scope: 'Web3 Infrastructure, DeFi Audits, Asset Tokenization (Ethereum, Polygon, Coinbase)',
+                    prereqLabel: 'JavaScript / TypeScript',
+                    prereqHref: 'javascript.html'
+                },
+                {
+                    name: 'WebAssembly (Wasm)',
+                    icon: '🕸️',
+                    horizon: '2026–2030+',
+                    tagline: 'Universal Browser & Edge Runtime',
+                    features: 'Portable binary instruction format running near-native speed inside browsers, WASI serverless edge nodes, and WebGPU shader compute pipelines.',
+                    scope: 'Edge Computing, Browser IDEs, Cloud Plugins (Cloudflare, Figma, Shopify, Fastly)',
+                    prereqLabel: 'C++ / TypeScript',
+                    prereqHref: 'typescript.html'
+                }
+            ];
+
+            const futureGrid = document.getElementById('futureLanguagesGrid');
+            if (futureGrid) {
+                futureGrid.innerHTML = FUTURE_LANGUAGES.map((item, idx) => `
+                    <div class="screen7-lang-card future-lang-card" role="button" tabindex="0" onclick="openFutureDetail(${idx})">
+                        <div class="screen7-icon-circle">${item.icon}</div>
+                        <span class="screen7-lang-name">${item.name}</span>
+                        <span class="future-feature-tag">${item.tagline}</span>
+                        <span class="future-badge-pill">🚀 Future (${item.horizon})</span>
+                    </div>
+                `).join('');
+            }
+
+            window.openFutureDetail = function (idx) {
+                const item = FUTURE_LANGUAGES[idx];
+                const drawer = document.getElementById('futureDetailDrawer');
+                if (!item || !drawer) return;
+                document.getElementById('futureDrawerTitle').textContent = `${item.icon} ${item.name} (${item.horizon})`;
+                document.getElementById('futureDrawerFeatures').textContent = item.features;
+                document.getElementById('futureDrawerPrereq').textContent = `${item.scope} — Prerequisite: ${item.prereqLabel}`;
+                const cta = document.getElementById('futureDrawerCta');
+                cta.href = item.prereqHref;
+                cta.textContent = `Start Prerequisite: ${item.prereqLabel} →`;
+                drawer.classList.add('open');
+                drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            };
+
+            window.closeFutureDrawer = function () {
+                const drawer = document.getElementById('futureDetailDrawer');
+                if (drawer) drawer.classList.remove('open');
+            };
+
+            window.filterRoadmapSection = function (mode, btn) {
+                document.querySelectorAll('.roadmap-view-tabs .roadmap-tab-btn').forEach(b => b.classList.remove('active'));
+                if (btn) btn.classList.add('active');
+                const presentEl = document.getElementById('present2026Block');
+                const futureEl = document.getElementById('futureLanguagesBlock');
+                if (presentEl) presentEl.style.display = (mode === 'future') ? 'none' : 'block';
+                if (futureEl) futureEl.style.display = (mode === 'present') ? 'none' : 'block';
+            };
 
             const guard = document.getElementById('learningAuthGuardModal');
             if (!authed) {
