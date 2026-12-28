@@ -3,87 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050816">
     <title>Settings - LearningPath</title>
     <link rel="icon" type="image/png" href="../../favicon.png">
     <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
     <link rel="apple-touch-icon" href="../../favicon.png">
     <link rel="stylesheet" href="../../style.css">
+    <script src="../../js/owner-guard.js"></script>
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: rgba(22, 28, 45, 0.85);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --text-color: #f3f4f6;
-            --text-muted: #9ca3af;
-            --accent-color: #6366f1;
-            --accent-gradient: linear-gradient(135deg, #6366f1, #a855f7);
-            --sidebar-bg: #111827;
+            --bg-color: #050816;
+            --card-bg: linear-gradient(160deg, rgba(16, 23, 50, 0.82) 0%, rgba(8, 12, 30, 0.92) 100%);
+            --border-color: rgba(168, 85, 247, 0.30);
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-gradient: linear-gradient(135deg, #7c3aed, #2563eb);
+            --sidebar-bg: rgba(7, 10, 26, 0.86);
         }
 
-        body.light-theme {
-            --bg-color: #f3f4f6;
-            --card-bg: #ffffff;
-            --border-color: #e5e7eb;
-            --text-color: #111827;
-            --text-muted: #6b7280;
+        body.settings-studio-body.light-theme {
+            --bg-color: #eef2ff;
+            --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.96));
+            --border-color: rgba(99, 102, 241, 0.24);
+            --text-color: #0f172a;
+            --text-muted: #64748b;
             --accent-color: #4f46e5;
             --accent-gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
-            --sidebar-bg: #ffffff;
+            --sidebar-bg: rgba(255, 255, 255, 0.92);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 86% 80%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+                #eef2ff !important;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
 
-        body {
-            background-color: var(--bg-color);
+        body.settings-studio-body {
+            background:
+                radial-gradient(circle at 14% 18%, rgba(147, 51, 234, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 86% 80%, rgba(56, 189, 248, 0.16) 0%, transparent 44%),
+                linear-gradient(135deg, rgba(5, 8, 22, 0.88) 0%, rgba(9, 13, 34, 0.78) 50%, rgba(14, 10, 36, 0.88) 100%),
+                url('../../assets/images/settings-studio-bg.jpg') center center / cover no-repeat fixed;
             color: var(--text-color);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
-        /* Top Header */
+        /* Realistic Frosted Glass Top Header */
         .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
             background: var(--sidebar-bg);
-            padding: 15px 30px;
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            padding: 12px clamp(16px, 3vw, 34px);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
             border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .top-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .logo {
-            font-size: 22px;
-            font-weight: bold;
-            color: #6366f1;
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--text-color);
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-logo-pill {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border: 1px solid rgba(192, 132, 252, 0.55);
+            box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+        }
+
+        .brand-logo-pill img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .brand-accent {
+            background: linear-gradient(90deg, #38bdf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .settings-nav-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(15, 23, 42, 0.72);
+            color: #e2e8f0;
+            cursor: pointer;
+        }
+
+        body.light-theme .nav-pill-btn {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-color: #cbd5e1;
+        }
+
+        .nav-pill-primary {
+            background: linear-gradient(135deg, #7c3aed, #2563eb) !important;
+            border-color: rgba(168, 85, 247, 0.55) !important;
+            color: #ffffff !important;
         }
 
         .user-nav-info {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--border-color);
+            padding: 5px 14px 5px 6px;
+            border-radius: 999px;
+        }
+
+        body.light-theme .user-nav-info {
+            background: #f8fafc;
         }
 
         .user-avatar {
-            width: 38px;
-            height: 38px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             background: var(--accent-gradient);
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
+            box-shadow: 0 0 12px rgba(124, 58, 237, 0.45);
         }
 
         /* Settings Layout */
@@ -91,19 +185,21 @@
             display: flex;
             max-width: 1200px;
             margin: 30px auto;
-            width: 95%;
-            gap: 30px;
+            width: 94%;
+            gap: 28px;
             flex: 1;
         }
 
-        /* Hierarchy / Nav Sidebar */
+        /* Realistic Frosted Studio Glass Sidebar */
         .settings-sidebar {
             width: 280px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 24px;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(24px) saturate(155%);
+            -webkit-backdrop-filter: blur(24px) saturate(155%);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
             height: fit-content;
         }
 
@@ -142,8 +238,10 @@
         }
 
         .tree-menu-link:hover, .tree-menu-link.active {
-            background: rgba(99, 102, 241, 0.15);
-            color: var(--accent-color);
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(56, 189, 248, 0.16));
+            border: 1px solid rgba(168, 85, 247, 0.42);
+            color: var(--text-color);
+            box-shadow: 0 6px 18px rgba(124, 58, 237, 0.22);
         }
 
         .tree-connector {
@@ -163,9 +261,11 @@
         .settings-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 28px;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(24px) saturate(155%);
+            -webkit-backdrop-filter: blur(24px) saturate(155%);
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.50), 0 0 32px rgba(124, 58, 237, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
             scroll-margin-top: 30px;
         }
 
@@ -487,17 +587,25 @@
         }
     </style>
 </head>
-<body>
+<body class="settings-studio-body">
 
     <!-- Top Navigation Header -->
     <header class="top-nav">
-        <a href="home.html" class="logo">
-            🚀 LearningPath
-        </a>
+        <div class="top-nav-left">
+            <a href="../../index.html" class="logo">
+                <span class="brand-logo-pill"><img src="../../assets/icons/learningpath-logo.png" alt="LearningPath"></span>
+                <span>Learning<span class="brand-accent">Path</span></span>
+            </a>
+            <div class="settings-nav-pills">
+                <button type="button" class="nav-pill-btn" onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href='home.html'; }">← Back</button>
+                <a href="home.html" class="nav-pill-btn">📊 Dashboard</a>
+                <a href="../../index.html" class="nav-pill-btn nav-pill-primary">🏠 Home</a>
+            </div>
+        </div>
         <div class="user-nav-info">
             <a href="profile.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
                 <div class="user-avatar" id="topNavAvatar">🧑‍💻</div>
-                <span id="topNavUserName" style="font-weight: 500;">Learner</span>
+                <span id="topNavUserName" style="font-weight: 700; font-size: 13.5px;">Learner</span>
             </a>
         </div>
     </header>
