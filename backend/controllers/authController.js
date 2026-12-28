@@ -117,12 +117,13 @@ exports.register = async (req, res) => {
       });
     }
 
-    // Fallback in-memory userStore if MySQL is unavailable
+    // Fallback persistent JSON userStore if MySQL is unavailable
     const existing = registeredUsers.find((u) => u.email === normalizedEmail);
     if (existing) {
       existing.name = name.trim();
       existing.password = password;
       existing.gender = gender || "Male";
+      if (typeof registeredUsers.save === "function") registeredUsers.save();
       const user = {
         id: existing.id,
         name: existing.name,
@@ -153,6 +154,7 @@ exports.register = async (req, res) => {
       joinedDate
     };
     registeredUsers.push(newUser);
+    if (typeof registeredUsers.save === "function") registeredUsers.save();
     const safeUser = {
       id: newUser.id,
       name: newUser.name,
@@ -393,6 +395,7 @@ exports.resetPassword = async (req, res) => {
       const user = registeredUsers.find((u) => u.email === normalizedEmail);
       if (user) {
         user.password = newPassword;
+        if (typeof registeredUsers.save === "function") registeredUsers.save();
       }
     }
 

@@ -11,3 +11,5 @@ android/keystore.properties
 *.jks
 *.apk
 *.aab
+database/learningpath_data.json
+database/*.tmp

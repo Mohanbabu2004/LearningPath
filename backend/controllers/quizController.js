@@ -1,21 +1,5 @@
 const { getPool } = require("../config/mysql");
-
-const quizSubmissions = [
-  {
-    id: "qres_101",
-    userId: "student_1",
-    quizId: "C_Beginner",
-    language: "C",
-    level: "Beginner",
-    score: 72,
-    totalQuestions: 100,
-    correct: 72,
-    incorrect: 28,
-    percentage: 72,
-    passed: true,
-    submittedAt: new Date().toISOString()
-  }
-];
+const { loadDb, saveDb } = require("../models/persistentDb");
 
 exports.getQuestions = (req, res) => {
   const { language = "C", level = "Beginner" } = req.query;
@@ -79,7 +63,9 @@ exports.submitQuiz = async (req, res) => {
         ]
       );
     } else {
-      quizSubmissions.push(submission);
+      const dbState = loadDb();
+      dbState.quizResults.unshift(submission);
+      saveDb(dbState);
     }
 
     return res.status(200).json({
@@ -105,7 +91,8 @@ exports.getResultById = async (req, res) => {
       console.error("[Quiz Result]", err.message);
     }
   }
-  const result = quizSubmissions.find((q) => q.id === id) || quizSubmissions[0];
+  const dbState = loadDb();
+  const result = dbState.quizResults.find((q) => q.id === id) || dbState.quizResults[0] || null;
   return res.status(200).json({ success: true, result });
 };
 
@@ -119,9 +106,10 @@ exports.getQuizSubmissions = async (req, res) => {
       console.error("[Quiz Submissions]", err.message);
     }
   }
+  const dbState = loadDb();
   return res.status(200).json({
     success: true,
-    count: quizSubmissions.length,
-    data: quizSubmissions
+    count: dbState.quizResults.length,
+    data: dbState.quizResults
   });
 };

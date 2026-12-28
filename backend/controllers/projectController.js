@@ -1,4 +1,5 @@
 // Project Controller
+const { loadDb, saveDb } = require("../models/persistentDb");
 const mockProjects = [
     {
         id: "proj_1",
@@ -39,14 +40,20 @@ exports.getProjectById = async (req, res) => {
 
 exports.submitProject = async (req, res) => {
     const { projectId, code, userId } = req.body;
+    const submission = {
+        id: "proj_sub_" + Date.now(),
+        projectId,
+        codeLength: String(code || "").length,
+        userId: userId || "Mohan",
+        submittedAt: new Date().toISOString(),
+        status: "Passed"
+    };
+    const dbState = loadDb();
+    dbState.projectSubmissions.unshift(submission);
+    saveDb(dbState);
     return res.status(200).json({
         success: true,
         message: "Project code submitted successfully!",
-        submission: {
-            projectId,
-            userId: userId || "Mohan",
-            submittedAt: new Date().toISOString(),
-            status: "Passed"
-        }
+        submission
     });
 };

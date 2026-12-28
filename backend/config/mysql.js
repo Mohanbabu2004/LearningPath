@@ -1,5 +1,7 @@
 const fs = require('fs');
+const net = require('net');
 const path = require('path');
+const { spawn } = require('child_process');
 const mysql = require('mysql2/promise');
 
 const dbConfig = {
@@ -17,8 +19,62 @@ const dbConfig = {
 let pool = null;
 let dbReady = false;
 
+function isPortOpen(host, port, timeoutMs = 800) {
+  return new Promise((resolve) => {
+    const socket = new net.Socket();
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      socket.destroy();
+      resolve(ok);
+    };
+    socket.setTimeout(timeoutMs);
+    socket.once('connect', () => finish(true));
+    socket.once('timeout', () => finish(false));
+    socket.once('error', () => finish(false));
+    socket.connect(port, host);
+  });
+}
+
+async function ensureLocalXamppMySQL() {
+  if (process.platform !== 'win32') return false;
+  const host = String(dbConfig.host || '').toLowerCase();
+  if (host !== '127.0.0.1' && host !== 'localhost') return false;
+
+  if (await isPortOpen(dbConfig.host, dbConfig.port)) {
+    return true;
+  }
+
+  const mysqldPath = 'C:\\xampp\\mysql\\bin\\mysqld.exe';
+  const myIniPath = 'C:\\xampp\\mysql\\bin\\my.ini';
+  if (!fs.existsSync(mysqldPath)) return false;
+
+  try {
+    const args = fs.existsSync(myIniPath) ? [`--defaults-file=${myIniPath}`, '--standalone'] : ['--standalone'];
+    const child = spawn(mysqldPath, args, {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true
+    });
+    child.unref();
+
+    for (let i = 0; i < 16; i++) {
+      await new Promise((r) => setTimeout(r, 500));
+      if (await isPortOpen(dbConfig.host, dbConfig.port)) {
+        console.log('[LearningPath DB] Auto-started local XAMPP MySQL on port ' + dbConfig.port + '.');
+        return true;
+      }
+    }
+  } catch (err) {
+    console.warn('[LearningPath DB] Auto-start local MySQL skipped:', err.message);
+  }
+  return false;
+}
+
 async function initMySQL() {
   try {
+    await ensureLocalXamppMySQL();
     const schemaPath = path.join(__dirname, '..', '..', 'database', 'mysql_schema.sql');
     const safeDbName = String(dbConfig.database || 'learningpath').replace(/[^a-zA-Z0-9_]/g, '') || 'learningpath';
     let sql = fs.readFileSync(schemaPath, 'utf8')
@@ -69,7 +125,7 @@ async function initMySQL() {
     return true;
   } catch (err) {
     dbReady = false;
-    console.warn('[LearningPath DB] MySQL unavailable (' + err.message + '). Running with in-memory fallback.');
+    console.warn('[LearningPath DB] MySQL unavailable (' + err.message + '). Running with persistent file database (database/learningpath_data.json).');
     return false;
   }
 }

@@ -20,7 +20,15 @@ exports.getUserById = async (req, res) => {
 
 exports.updateUser = async (req, res) => {
     const { id } = req.params;
-    const updates = req.body;
+    const updates = req.body || {};
+    const target = mockUsers.find(u => u.id === id);
+    if (target) {
+        if (updates.name) target.name = String(updates.name).trim();
+        if (updates.gender) target.gender = updates.gender;
+        if (updates.age !== undefined) target.age = updates.age;
+        if (updates.emoji) target.emoji = updates.emoji;
+        if (typeof mockUsers.save === "function") mockUsers.save();
+    }
     return res.status(200).json({
         success: true,
         message: `User ${id} updated successfully`,

@@ -85,7 +85,7 @@ app.get("/api/status", (req, res) => {
   res.json({
     success: true,
     message: "Learning-Path backend API is active!",
-    database: isDbReady() ? "mysql" : "memory-fallback",
+    database: isDbReady() ? "mysql" : "persistent-json",
     version: "1.0.0"
   });
 });

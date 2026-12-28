@@ -1,4 +1,5 @@
 const { getPool } = require("../config/mysql");
+const { loadDb, saveDb } = require("../models/persistentDb");
 
 exports.getProgressByUserId = async (req, res) => {
   const { userId } = req.params;
@@ -33,18 +34,39 @@ exports.getProgressByUserId = async (req, res) => {
     }
   }
 
+  const dbState = loadDb();
+  const userRows = Array.isArray(dbState.userProgress[userId]) ? dbState.userProgress[userId] : [];
+  if (userRows.length > 0) {
+    const completedCourses = userRows.filter((r) => Boolean(r.completed)).length;
+    const avg = Math.round(userRows.reduce((sum, r) => sum + Number(r.percentage || 0), 0) / userRows.length);
+    return res.status(200).json({
+      success: true,
+      userId,
+      overallProgress: avg,
+      completedCourses,
+      totalCourses: 12,
+      items: userRows,
+      currentTopic: {
+        language: userRows[0].language,
+        level: userRows[0].level,
+        topic: userRows[0].topic,
+        progress: userRows[0].percentage
+      }
+    });
+  }
+
   return res.status(200).json({
     success: true,
     userId,
-    overallProgress: 18,
-    completedCourses: 4,
+    overallProgress: 0,
+    completedCourses: 0,
     totalCourses: 12,
-    quizCompleted: "1 / 36",
+    items: [],
     currentTopic: {
-      language: "C Programming",
+      language: "C",
       level: "Beginner",
       topic: "Introduction",
-      progress: 72
+      progress: 0
     }
   });
 };
@@ -69,6 +91,28 @@ exports.updateProgress = async (req, res) => {
     } catch (err) {
       console.error("[Progress Update]", err.message);
     }
+  } else {
+    const dbState = loadDb();
+    if (!Array.isArray(dbState.userProgress[userId])) dbState.userProgress[userId] = [];
+    const list = dbState.userProgress[userId];
+    const existing = list.find((item) => item.language === language);
+    if (existing) {
+      existing.level = level;
+      existing.topic = topic;
+      existing.percentage = Math.max(Number(existing.percentage || 0), Number(percentage) || 0);
+      existing.completed = Boolean(existing.completed || completed);
+      existing.updatedAt = new Date().toISOString();
+    } else {
+      list.unshift({
+        language,
+        level,
+        topic,
+        percentage: Number(percentage) || 0,
+        completed: Boolean(completed),
+        updatedAt: new Date().toISOString()
+      });
+    }
+    saveDb(dbState);
   }
 
   return res.status(200).json({
