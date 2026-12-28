@@ -372,6 +372,45 @@ function showCheckpointResult(completedCount) {
     renderScreen12Result(checkpointResult);
 }
 
+function saveQuizProgress(result) {
+    try {
+        const progress = JSON.parse(localStorage.getItem("learningPathProgress") || "{}") || {};
+        const normLang = normalizeLanguage(result.language || language);
+        const normLevel = normalizeLevel(result.level || level);
+        if (!progress[normLang]) progress[normLang] = { result: {} };
+        if (!progress[normLang].result) progress[normLang].result = {};
+        progress[normLang][normLevel] = Math.max(Number(progress[normLang][normLevel] || 0), Number(result.percentage || 0));
+        progress[normLang].result[normLevel] = result.passed ? "PASS" : "FAIL";
+        localStorage.setItem("learningPathProgress", JSON.stringify(progress));
+    } catch (e) {}
+}
+
+function sendQuizToBackend(result) {
+    try {
+        const userObj =
+            JSON.parse(localStorage.getItem("learningUser") || "null") ||
+            JSON.parse(localStorage.getItem("currentUser") || "null") ||
+            {};
+        const userId = userObj.id || "student_1";
+        fetch("/api/quiz/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                userId,
+                quizId: `${normalizeLanguage(result.language || language)}_${normalizeLevel(result.level || level)}`,
+                language: getLanguageDisplayName(result.language || language),
+                level: normalizeLevel(result.level || level),
+                score: result.score,
+                correct: result.correct,
+                incorrect: result.incorrect,
+                percentage: result.percentage,
+                passed: result.passed,
+                answers: []
+            })
+        }).catch(() => {});
+    } catch (e) {}
+}
+
 function finishQuiz() {
     clearInterval(timerInterval);
     isCheckpointMode = false;

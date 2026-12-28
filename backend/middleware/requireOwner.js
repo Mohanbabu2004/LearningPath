@@ -41,5 +41,27 @@ function requireOwner(req, res, next) {
   }
 }
 
+function requireSelfOrOwner(req, res, next) {
+  const authHeader = String(req.headers.authorization || "");
+  const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+  if (!token) {
+    return res.status(403).json({ success: false, message: "Authentication required." });
+  }
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    const email = String(decoded.email || "").trim().toLowerCase();
+    const role = String(decoded.role || "").trim().toLowerCase();
+    const isOwner = role === "admin" || role === "owner" || OWNER_EMAILS.includes(email);
+    if (!isOwner && String(decoded.id) !== String(req.params.id)) {
+      return res.status(403).json({ success: false, message: "You can only update your own profile." });
+    }
+    req.authUser = decoded;
+    return next();
+  } catch (err) {
+    return res.status(403).json({ success: false, message: "Invalid or expired session." });
+  }
+}
+
 module.exports = requireOwner;
+module.exports.requireSelfOrOwner = requireSelfOrOwner;
 module.exports.OWNER_EMAILS = OWNER_EMAILS;

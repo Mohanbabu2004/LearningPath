@@ -88,6 +88,18 @@ exports.updateProgress = async (req, res) => {
            completed = GREATEST(completed, VALUES(completed))`,
         [userId, language, level, topic, Number(percentage) || 0, completed ? 1 : 0]
       );
+      const [rows] = await pool.query(
+        "SELECT percentage, completed FROM user_progress WHERE user_id = ?",
+        [userId]
+      );
+      if (rows.length > 0) {
+        const completedCourses = rows.filter((r) => Boolean(r.completed)).length;
+        const avg = Math.round(rows.reduce((sum, r) => sum + Number(r.percentage || 0), 0) / rows.length);
+        await pool.query(
+          "UPDATE users SET courses_count = ?, completed_count = ?, learning_progress = ? WHERE id = ?",
+          [rows.length, completedCourses, avg + "%", userId]
+        ).catch(() => {});
+      }
     } catch (err) {
       console.error("[Progress Update]", err.message);
     }
@@ -111,6 +123,14 @@ exports.updateProgress = async (req, res) => {
         completed: Boolean(completed),
         updatedAt: new Date().toISOString()
       });
+    }
+    const u = dbState.users.find((usr) => usr.id === userId);
+    if (u) {
+      const completedCourses = list.filter((r) => Boolean(r.completed)).length;
+      const avg = Math.round(list.reduce((sum, r) => sum + Number(r.percentage || 0), 0) / list.length);
+      u.coursesCount = list.length;
+      u.completedCount = completedCourses;
+      u.learningProgress = avg + "%";
     }
     saveDb(dbState);
   }

@@ -1,4 +1,5 @@
 const bcrypt = require("bcryptjs");
+const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 const dns = require("dns").promises;
 const { getPool } = require("../config/mysql");
@@ -102,7 +103,7 @@ exports.register = async (req, res) => {
         });
       }
 
-      const id = "user_" + Date.now();
+      const id = "user_" + Date.now() + "_" + crypto.randomBytes(3).toString("hex");
       await pool.query(
         "INSERT INTO users (id, name, email, gender, password_hash, role, joined_date) VALUES (?, ?, ?, ?, ?, ?, ?)",
         [id, name.trim(), normalizedEmail, gender || "Male", passwordHash, role, joinedDate]
@@ -140,7 +141,7 @@ exports.register = async (req, res) => {
     }
 
     const newUser = {
-      id: "user_" + Date.now(),
+      id: "user_" + Date.now() + "_" + crypto.randomBytes(3).toString("hex"),
       name: name.trim(),
       email: normalizedEmail,
       password,

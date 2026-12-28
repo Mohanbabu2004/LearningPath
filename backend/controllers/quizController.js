@@ -1,3 +1,4 @@
+const crypto = require("crypto");
 const { getPool } = require("../config/mysql");
 const { loadDb, saveDb } = require("../models/persistentDb");
 
@@ -28,7 +29,7 @@ exports.submitQuiz = async (req, res) => {
     } = req.body;
 
     const submission = {
-      id: "qres_" + Date.now(),
+      id: "qres_" + Date.now() + "_" + crypto.randomBytes(3).toString("hex"),
       userId,
       quizId: quizId || `${language}_${level}`,
       language,
@@ -43,6 +44,7 @@ exports.submitQuiz = async (req, res) => {
       submittedAt: new Date().toISOString()
     };
 
+    const scoreSummary = `${submission.score}/${submission.totalQuestions}`;
     const pool = getPool();
     if (pool) {
       await pool.query(
@@ -62,9 +64,12 @@ exports.submitQuiz = async (req, res) => {
           submission.passed ? 1 : 0
         ]
       );
+      await pool.query("UPDATE users SET quiz_score = ? WHERE id = ?", [scoreSummary, submission.userId]).catch(() => {});
     } else {
       const dbState = loadDb();
       dbState.quizResults.unshift(submission);
+      const u = dbState.users.find((usr) => usr.id === submission.userId);
+      if (u) u.quizScore = scoreSummary;
       saveDb(dbState);
     }
 

@@ -1,4 +1,5 @@
 // Project Controller
+const crypto = require("crypto");
 const { loadDb, saveDb } = require("../models/persistentDb");
 const mockProjects = [
     {
@@ -41,7 +42,7 @@ exports.getProjectById = async (req, res) => {
 exports.submitProject = async (req, res) => {
     const { projectId, code, userId } = req.body;
     const submission = {
-        id: "proj_sub_" + Date.now(),
+        id: "proj_sub_" + Date.now() + "_" + crypto.randomBytes(3).toString("hex"),
         projectId,
         codeLength: String(code || "").length,
         userId: userId || "Mohan",

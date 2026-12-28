@@ -906,6 +906,17 @@
                 };
                 localStorage.setItem('learningUser', JSON.stringify(updatedUser));
                 localStorage.setItem('lastCreatedUser', JSON.stringify({ name: name, email: updatedUser.email, gender: updatedUser.gender, age: age, emoji: selectedProfileEmoji }));
+                if (existingUser && existingUser.id) {
+                    const token = localStorage.getItem('token') || localStorage.getItem('authToken') || '';
+                    fetch('/api/users/' + encodeURIComponent(existingUser.id), {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            ...(token ? { 'Authorization': 'Bearer ' + token } : {})
+                        },
+                        body: JSON.stringify({ name: name, gender: updatedUser.gender, age: age, emoji: selectedProfileEmoji })
+                    }).catch(() => {});
+                }
             } catch (e) {}
 
             updateProfileSummaryUI(name, age, gender);
